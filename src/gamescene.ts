@@ -55,7 +55,12 @@ export class GameScene extends Phaser.Scene {
 
         for(let pID = 0; pID < run.info.playerNum; pID++) {
             for(let i = 0; i < 10; i++) {
-                const card: Card = run.board.createCard(CARD_DATA.sample.info, { isFront: false });
+                const cardState = {
+                    attackPower: 0,
+                    attackDamage: 0,
+                    isFront: false
+                };
+                const card: Card = run.board.createCard(CARD_DATA.sample.info, cardState);
                 const cardObject = new CardObject(run, card);
                 this.add.existing(cardObject);
                 run.cardObjects.add(cardObject);

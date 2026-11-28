@@ -13,6 +13,8 @@ export interface CardInfo {
 
 export type CardState = {
     isFront: boolean;
+    attackPower: number;
+    attackDamage: number;
 }
 
 export type Card = {
