@@ -22,7 +22,11 @@ type BinaryExpression = {
     v1: NumberEntry;
     v2: NumberEntry;
 };
-type Expression = BinaryExpression;
+type UnaryExpression = {
+    type: "cards_length";
+    source: CardEntry;
+};
+type Expression = UnaryExpression | BinaryExpression;
 
 export type NumberEntry = number | MemoryKey | Expression;
 export type NumbersEntry = NumberEntry[] | MemoryKey | {

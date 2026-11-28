@@ -104,6 +104,9 @@ export function getNumber(entry: NumberEntry, memory: FullMemory): number {
     if(typeof entry === "string") return fetchNumber(entry, memory);
     if(typeof entry === "number") return entry;
     switch(entry.type) {
+        case "cards_length":
+            const cards = fetchCards(entry.source, memory);
+            return cards.length;
         case "+":
         case "==":
             return dobinaryOperation(entry.type, getNumber(entry.v1, memory), getNumber(entry.v2, memory));
