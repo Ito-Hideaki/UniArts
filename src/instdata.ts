@@ -73,7 +73,30 @@ export const systemStream: { [k: string]: InstStream } = {
     },
     begin_turn: {
         body: [
-            { type: "call", stream: "common.draw", params: ["r.current_player"] }
+            { type: "save_num", key: "player", value: "r.current_player" },
+            { type: "save_card", key: "deck_cards", value: {
+                type: "pile",
+                pile: {
+                    key: "deck",
+                    player: "player"
+                }
+            } },
+            { type: "if", condition: {
+                type: "==",
+                v1: { type: "cards_length", source: "deck_cards" },
+                v2: 0
+            },  },
+                { type: "save_card", key: "used_cards", value: {
+                    type: "pile",
+                    pile: {
+                        key: "used",
+                        player: "player"
+                    }
+                } },
+                { type: "move", target: "used_cards", to: { key: "deck", player: "player" } },
+                { type: "timeout", duration: 500 },
+            { type: "end_if" },
+            { type: "call", stream: "common.draw", params: ["player"] },
         ]
     },
     deal_hands: {

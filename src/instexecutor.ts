@@ -5,7 +5,7 @@ import { executeChooseCardEffect } from "./effects/choosecard";
 import { RunningEffect } from "./effects/effect";
 import { executeMoveEffect } from "./effects/move";
 import { executeTimeoutEffect } from "./effects/timeout";
-import { isEffect, type CardSelectorEntry, type Control, type Effect, type InstStream, type MemoryKey, type MemoryValue } from "./inst";
+import { isEffect, type CardSelectorEntry, type Control, type ControlType, type Effect, type InstStream, type MemoryKey, type MemoryValue } from "./inst";
 import { fetchCards, getNumArray, getNumber, getStreamKey } from "./instdecoder";
 import { type Memory, FullMemory } from "./instdecoder";
 import type { Run } from "./run";
@@ -103,44 +103,60 @@ export class EffectExecutor {
     }
 }
 
-function findBeginningOfLoop(index: number, stream: InstStream) {
+function findBeginningOfWrap(index: number, type: "if" | "loop", stream: InstStream) {
     let depth = 0;
     for(let i = index - 1; i >= 0; i--) {
         const inst = stream.body[i];
         switch(inst.type) {
             case "loop":
+            case "if":
                 if(depth === 0) {
-                    return i;
+                    if(inst.type === type) return i;
+                    else return undefined;
                 } else {
                     depth--;
                 }
                 break;
+            case "end_if":
             case "end_loop":
                 depth++;
                 break;
         }
     }
-    throw "unable to find the beginnning of the loop";
+    return undefined;
 }
 
-function findEndOfLoop(index: number, stream: InstStream) {
+function findEndOfWrap(index: number, type: "end_if" | "else" | "else_if" | "end_loop", stream: InstStream) {
     let depth = 0;
     for(let i = index + 1; i < stream.body.length; i++) {
         const inst = stream.body[i];
         switch(inst.type) {
             case "loop":
+            case "if":
                 depth++;
                 break;
-            case "end_loop":
+            case "else":
                 if(depth === 0) {
-                    return i;
+                    if(type === "else") return i;
+                }
+                break;
+            case "else_if":
+                if(depth === 0) {
+                    if(type === "else_if") return i;
+                }
+                break;
+            case "end_loop":
+            case "end_if":
+                if(depth === 0) {
+                    if(inst.type === type) return i;
+                    else return undefined;
                 } else {
                     depth--;
                 }
                 break;
         }
     }
-    throw "unable to find the end of the loop";
+    return undefined;
 }
 
 export class RunningInstStream {
@@ -227,18 +243,67 @@ export class RunningInstStream {
                 this.runningIndex++;
                 return this;
             case "end_loop":
-                const beginningIndex = findBeginningOfLoop(this.runningIndex, this.stream);
+                const beginningIndex = findBeginningOfWrap(this.runningIndex, "loop", this.stream);
+                if(beginningIndex === undefined) throw "unable to find the beginning of the loop";
                 this.runningIndex = beginningIndex;
                 return this;
             case "break":
                 if (control.if !== undefined && !getNumber(control.if, this.fullMemory)) {
                     this.runningIndex++;
                 } else {
-                    const endIndex = findEndOfLoop(this.runningIndex, this.stream);
+                    const endIndex = findEndOfWrap(this.runningIndex, "end_loop", this.stream);
+                    if(endIndex === undefined) throw "unable to find the end of the loop";
                     this.runningIndex = endIndex + 1;
                 }
                 return this;
+            case "if":
+                if(getNumber(control.condition, this.fullMemory)) {
+                    this.runningIndex++;
+                    return this;
+                } else {
+                    let stopAtElseIf = false;
+                    while(1) {
+                        const elseIfIndex = findEndOfWrap(this.runningIndex, "else_if", this.stream);
+                        if(elseIfIndex === undefined) break;
+                        this.runningIndex = elseIfIndex;
+                        const elseIf = (this.stream.body[elseIfIndex]) as ControlType["ElseIf"];
+                        if(getNumber(elseIf.condition, this.fullMemory)) {
+                            stopAtElseIf = true;
+                            break;
+                        }
+                    }
+                    if(stopAtElseIf) {
+                        this.runningIndex++;
+                        return this;
+                    }
 
+                    const elseIndex = findEndOfWrap(this.runningIndex, "else", this.stream);
+                    if(elseIndex !== undefined) {
+                        this.runningIndex = elseIndex + 1;
+                        return this;
+                    }
+
+                    const endIndex = findEndOfWrap(this.runningIndex, "end_if", this.stream);
+                    if(endIndex === undefined) {
+                        throw "unable to find the end of the if";
+                    } else {
+                        this.runningIndex = endIndex + 1;
+                        return this;
+                    }
+                }
+                throw "unreachable";
+            case "else":
+            case "else_if":
+                const endIndex = findEndOfWrap(this.runningIndex, "end_if", this.stream);
+                if(endIndex === undefined) {
+                    throw "unable to find the end of the if";
+                } else {
+                    this.runningIndex = endIndex + 1;
+                }
+                return this;
+            case "end_if":
+                this.runningIndex++;
+                return this;
         }
     }
 }

@@ -137,6 +137,20 @@ export type ControlType = {
     Break: {
         type: "break";
         if?: NumberEntry;
+    },
+    If: {
+        type: "if";
+        condition: NumberEntry;
+    },
+    EndIf: {
+        type: "end_if";
+    },
+    Else: {
+        type: "else";
+    },
+    ElseIf: {
+        type: "else_if";
+        condition: NumberEntry;
     }
 }
 export const EFFECT_TYPES: EffectType[keyof EffectType]["type"][] = [
@@ -157,7 +171,11 @@ export const CONTROL_TYPES: ControlType[keyof ControlType]["type"][] = [
     "return",
     "loop",
     "end_loop",
-    "break"
+    "break",
+    "if",
+    "end_if",
+    "else",
+    "else_if"
 ];
 export type Inst = Effect | Control;
 
