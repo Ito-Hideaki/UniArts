@@ -4,6 +4,28 @@ const NULL_STREAM: InstStream = { body: [] };
 
 export const commonStream: { [k: string]: InstStream } = {
     null: NULL_STREAM,
+    "damage": {
+        paramAliases: ["target_p", "amount_num"],
+        body: [
+            { type: "save_num", key: "i", value: 0 },
+            { type: "loop" },
+                { type: "save_card", key: "target", value: {
+                    type: "top",
+                    max: 1,
+                    source: {
+                        type: "pile",
+                        pile: {
+                            key: "used",
+                            player: "target_p"
+                        }
+                    }
+                } },
+                { type: "move", target: "target", to: { key: "discarded", player: "target_p" } },
+                { type: "save_num", key: "i", value: { type: "+", v1: "i", v2: 1 } },
+                { type: "break", if: { type: "==", v1: "i", v2: "amount_num" } },
+            { type: "end_loop" }
+        ]
+    },
     "draw": {
         paramAliases: ["player"],
         body: [

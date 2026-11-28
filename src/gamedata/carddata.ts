@@ -40,5 +40,23 @@ export const CARD_DATA: { [k: string]: CardData } = {
                 ]
             }
         }
+    },
+    "sample2": {
+        info: {
+            id: "sample2",
+            name: "サンプル2",
+            imageFrame: "shuriken",
+            stream: {
+                onUse: "sample2_onUse"
+            }
+        },
+        stream: {
+            onUse: {
+                body: [
+                    { type: "save_num", key: "damage", value: 1 },
+                    { type: "call", stream: "common.damage", params: ["r.current_player", "damage" ] }
+                ]
+            }
+        }
     }
 };

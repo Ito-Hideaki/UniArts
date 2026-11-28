@@ -21,7 +21,7 @@ class RunningCallEffect extends RunningEffect {
 
         const callInfo: CallInfo = {
             params: effect.params.map(key => {
-                const value = this.parentMemory.get(key);
+                const value = FullMemory.get(context.fullMemory, key);
                 if(value === undefined) throw `there was no param value at ${key}`;
                 return value;
             }),
