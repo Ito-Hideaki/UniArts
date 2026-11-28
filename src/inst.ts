@@ -76,6 +76,10 @@ export type EffectType = {
         target: CardEntry;
         to?: PileEntry;
     },
+    Shuffle: {
+        type: "shuffle";
+        pile: PileEntry;
+    },
     ChooseCard: {
         type: "choose_card";
         target: CardEntry;
@@ -155,6 +159,7 @@ export type ControlType = {
 }
 export const EFFECT_TYPES: EffectType[keyof EffectType]["type"][] = [
     "move",
+    "shuffle",
     "choose_card",
     "get_card_state",
     "set_card_state",

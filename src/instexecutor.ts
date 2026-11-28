@@ -4,6 +4,7 @@ import { executeCallEffect } from "./effects/call";
 import { executeChooseCardEffect } from "./effects/choosecard";
 import { RunningEffect } from "./effects/effect";
 import { executeMoveEffect } from "./effects/move";
+import { RunningShuffleEffect } from "./effects/shuffle";
 import { executeTimeoutEffect } from "./effects/timeout";
 import { isEffect, type CardSelectorEntry, type Control, type ControlType, type Effect, type InstStream, type MemoryKey, type MemoryValue } from "./inst";
 import { fetchCards, getNumArray, getNumber, getStreamKey } from "./instdecoder";
@@ -88,6 +89,9 @@ export class EffectExecutor {
                     return false;
                 case "move": {
                     return executeMoveEffect(this.run, effect, context);
+                }
+                case "shuffle": {
+                    return new RunningShuffleEffect(effect, this.run, context);
                 }
                 case "choose_card":
                     return executeChooseCardEffect(this.run, effect, context, fetchCards(effect.target, fullMemory));
