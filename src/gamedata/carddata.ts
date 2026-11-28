@@ -20,21 +20,18 @@ export const CARD_DATA: { [k: string]: CardData } = {
         stream: {
             onUse: {
                 body: [
-                    {
-                        type: "save_card",
-                        value: {
-                            type: "top",
-                            max: 1,
-                            source: {
-                                type: "pile",
-                                pile: {
-                                    key: "deck",
-                                    player: "r.current_player"
-                                }
-                            }
-                        },
-                        key: "card"
-                    },
+                    { type: "save_card", key: "deck_cards", value: {
+                        type: "pile",
+                        pile: {
+                            key: "deck",
+                            player: "r.current_player"
+                        }
+                    } },
+                    { type: "save_card", key: "card", value: {
+                        type: "top",
+                        max: 1,
+                        source: "deck_cards"
+                    } },
                     { type: "set_card_state", target: "card", key: "isFront", value: true },
                     { type: "move", target: "card", to: { key: "used", player: "r.current_player" } },
                 ]

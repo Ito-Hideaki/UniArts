@@ -44,13 +44,14 @@ export type SelectorType = {
     },
     Top: {
         type: "top";
-        source: CardEntry;
+        source: CardSelectorEntry;
         max: NumberEntry;
     }
 }
 
 export type Selector = SelectorType[keyof SelectorType];
-export type CardEntry = Selector | MemoryKey;
+export type CardSelectorEntry = Selector | MemoryKey;
+export type CardEntry = MemoryKey;
 
 export type MemoryKey = string;
 export type MemoryValue = Card[] | number[] | number;
@@ -88,7 +89,7 @@ export type EffectType = {
     SetCardIsFront: SetCardStateEffect<"isFront">;
     SaveCard: {
         type: "save_card";
-        value: CardEntry;
+        value: CardSelectorEntry;
         key: MemoryEntry;
     },
     SaveNumbers: {

@@ -9,16 +9,18 @@ export const commonStream: { [k: string]: InstStream } = {
         body: [
             { type: "save_num", key: "i", value: 0 },
             { type: "loop" },
-                { type: "save_card", key: "target", value: {
-                    type: "top",
-                    max: 1,
-                    source: {
-                        type: "pile",
+                { type: "save_card", key: "used_cards", value: {
+                    type: "pile",
                         pile: {
                             key: "used",
                             player: "target_p"
                         }
                     }
+                },
+                { type: "save_card", key: "target", value: {
+                    type: "top",
+                    max: 1,
+                    source: "used_cards"
                 } },
                 { type: "move", target: "target", to: { key: "discarded", player: "target_p" } },
                 { type: "save_num", key: "i", value: { type: "+", v1: "i", v2: 1 } },
@@ -30,17 +32,20 @@ export const commonStream: { [k: string]: InstStream } = {
         paramAliases: ["player"],
         body: [
             {
+                type: "save_card", key: "deck_cards", value: {
+                    type: "pile",
+                    pile: {
+                        key: "deck",
+                        player: "player"
+                    }
+                }
+            },
+            {
                 type: "save_card",
                 value: {
                     type: "top",
                     max: 1,
-                    source: {
-                        type: "pile",
-                        pile: {
-                            key: "deck",
-                            player: "player"
-                        }
-                    }
+                    source: "deck_cards"
                 },
                 key: "drawn"
             },
@@ -91,13 +96,14 @@ export const systemStream: { [k: string]: InstStream } = {
     },
     play_from_hands: {
         body: [
-            { type: "choose_card", saveTo: "picked", max: 1, target: {
-                type: "pile",
-                pile: {
-                    player: "r.current_player",
-                    key: "hands"
-                }
+            { type: "save_card", key: "hands", value: {
+                    type: "pile",
+                    pile: {
+                        key: "hands",
+                        player: "r.current_player"
+                    }
             } },
+            { type: "choose_card", saveTo: "picked", max: 1, target: "hands" },
             { type: "move", target: "picked", to: { player: "r.current_player", key: "field" } },
             { type: "timeout", duration: 500 },
             { type: "call", stream: { type: "card_stream", card: "picked", stream: "onUse" }, params: [] },

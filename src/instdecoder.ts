@@ -1,7 +1,5 @@
-import type { Board } from "./abstracts/board";
 import type { Card } from "./abstracts/card";
-import type { BinaryExpressionType, CardEntry, MemoryEntry, MemoryKey, MemoryValue, NumberEntry, NumbersEntry, StreamEntry } from "./inst";
-import type { Run } from "./run";
+import type { BinaryExpressionType, MemoryEntry, MemoryKey, MemoryValue, NumberEntry, NumbersEntry, StreamEntry } from "./inst";
 
 export type Memory = Map<MemoryKey, MemoryValue>;
 export type FullMemory = {
@@ -94,27 +92,6 @@ export function getNumArray(entry: NumbersEntry, memory: FullMemory): number[] {
     }
 }
 
-export function getCards(entry: CardEntry, memory: FullMemory, board: Board): Card[] {
-    if(typeof entry === "string") {
-        return fetchCards(entry, memory);
-    }
-    const selector = entry;
-    switch(selector.type) {
-        case "pile":
-            if(typeof selector.pile !== "string" && selector.pile.player !== undefined) {
-                const player = getNumber(selector.pile.player, memory);
-                if(player === undefined) {
-                    console.error("found no player to choose pile from");
-                    return [];
-                }
-                return board.piles[player][selector.pile.key].cards;
-            } else return [];
-        case "top":
-            const sourceCards = getCards(selector.source, memory, board);
-            return sourceCards.slice(-selector.max);
-    }
-}
-
 function dobinaryOperation(type: BinaryExpressionType, v1: number, v2: number): number {
     switch(type) {
         case "+":
@@ -133,11 +110,11 @@ export function getNumber(entry: NumberEntry, memory: FullMemory): number {
     }
 }
 
-export function getStreamKey(entry: StreamEntry, memory: FullMemory, run: Run): string {
+export function getStreamKey(entry: StreamEntry, memory: FullMemory): string {
     if(typeof entry === "object") {
         switch(entry.type) {
             case "card_stream":
-                const card = getCards(entry.card, memory, run.board).at(0);
+                const card = fetchCards(entry.card, memory).at(0);
                 if(!card) throw "error: card to refer stream from was not found";
                 return `${card.info.id}_${entry.stream}`;
             case "nest":

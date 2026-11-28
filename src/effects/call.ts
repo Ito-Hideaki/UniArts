@@ -49,7 +49,7 @@ class RunningCallEffect extends RunningEffect {
 }
 
 export function executeCallEffect(run: Run, effect: EffectType["Call"], context: RunningInstStream): RunningCallEffect | false {
-    const streamKey = getStreamKey(effect.stream, context.fullMemory, run);
+    const streamKey = getStreamKey(effect.stream, context.fullMemory);
     const stream = run.registeredStream.get(streamKey);
     if(stream) {
         return new RunningCallEffect(effect, stream, context, run);

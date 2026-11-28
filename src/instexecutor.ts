@@ -1,10 +1,12 @@
+import type { Board } from "./abstracts/board";
+import type { Card } from "./abstracts/card";
 import { executeCallEffect } from "./effects/call";
 import { executeChooseCardEffect } from "./effects/choosecard";
 import { RunningEffect } from "./effects/effect";
 import { executeMoveEffect } from "./effects/move";
 import { executeTimeoutEffect } from "./effects/timeout";
-import { isEffect, type Control, type Effect, type InstStream, type MemoryKey, type MemoryValue } from "./inst";
-import { getCards, getNumArray, getNumber, getStreamKey } from "./instdecoder";
+import { isEffect, type CardSelectorEntry, type Control, type Effect, type InstStream, type MemoryKey, type MemoryValue } from "./inst";
+import { fetchCards, getNumArray, getNumber, getStreamKey } from "./instdecoder";
 import { type Memory, FullMemory } from "./instdecoder";
 import type { Run } from "./run";
 
@@ -12,6 +14,27 @@ export type CallInfo = {
     params: MemoryValue[]
     return: (value?: MemoryValue) => void;
 };
+
+function getCardsFromSelector(entry: CardSelectorEntry, memory: FullMemory, board: Board): Card[] {
+    if(typeof entry === "string") {
+        return fetchCards(entry, memory);
+    }
+    const selector = entry;
+    switch(selector.type) {
+        case "pile":
+            if(typeof selector.pile !== "string" && selector.pile.player !== undefined) {
+                const player = getNumber(selector.pile.player, memory);
+                if(player === undefined) {
+                    console.error("found no player to choose pile from");
+                    return [];
+                }
+                return board.piles[player][selector.pile.key].cards;
+            } else return [];
+        case "top":
+            const sourceCards = getCardsFromSelector(selector.source, memory, board);
+            return sourceCards.slice(-selector.max);
+    }
+}
 
 export class EffectExecutor {
     scene;
@@ -31,7 +54,7 @@ export class EffectExecutor {
                 case "test":
                     return false;
                 case "get_card_state": {
-                    const card = getCards(effect.source, fullMemory, run.board).at(0);
+                    const card = fetchCards(effect.source, fullMemory).at(0);
                     if(!card) return false;
                     const value = card.state[effect.key];
                     const parsed = typeof value === "boolean" ? +value : value;
@@ -39,7 +62,7 @@ export class EffectExecutor {
                     return false;
                 }
                 case "set_card_state": {
-                    const cards = getCards(effect.target, fullMemory, run.board);
+                    const cards = fetchCards(effect.target, fullMemory);
                     for(const card of cards) {
                         switch(effect.key) {
                             case "attackDamage":
@@ -53,7 +76,7 @@ export class EffectExecutor {
                     return false;
                 }
                 case "save_card":
-                    const cardsToSave = getCards(effect.value, fullMemory, run.board);
+                    const cardsToSave = getCardsFromSelector(effect.value, fullMemory, run.board);
                     FullMemory.set(fullMemory, effect.key, cardsToSave);
                     return false;
                 case "save_numbers":
@@ -67,7 +90,7 @@ export class EffectExecutor {
                     return executeMoveEffect(this.run, effect, context);
                 }
                 case "choose_card":
-                    return executeChooseCardEffect(this.run, effect, context, getCards(effect.target, fullMemory, this.run.board));
+                    return executeChooseCardEffect(this.run, effect, context, fetchCards(effect.target, fullMemory));
                 case "timeout":
                     return executeTimeoutEffect(this.run, effect, context);
                 case "call":
@@ -186,7 +209,7 @@ export class RunningInstStream {
     private executeControl(control: Control): RunningInstStream | undefined {
         switch(control.type) {
             case "jump":
-                const streamKey = getStreamKey(control.stream, this.fullMemory, this.run);
+                const streamKey = getStreamKey(control.stream, this.fullMemory);
                 const stream = this.run.registeredStream.get(streamKey);
                 if(stream) {
                     return new RunningInstStream(this.run, stream);

@@ -2,7 +2,7 @@ import { RunningEffect } from "./effect";
 import { Run } from "../run";
 import type { Card } from "../abstracts/card";
 import { findCardObject } from "../gameobjects/cardobject";
-import { getCards, getNumber } from "../instdecoder";
+import { fetchCards, getNumber } from "../instdecoder";
 import type { EffectType } from "../inst";
 import type { RunningInstStream } from "../instexecutor";
 
@@ -22,7 +22,7 @@ export class RunningMoveEffect extends RunningEffect {
 }
 
 export function executeMoveEffect(run: Run, effect: EffectType["Move"], context: RunningInstStream) {
-    const cards = getCards(effect.target, context.fullMemory, run.board);
+    const cards = fetchCards(effect.target, context.fullMemory);
     for(const card of cards) {
         if(effect.to) {
             const player = effect.to.player !== undefined ? getNumber(effect.to.player, context.fullMemory) : undefined;
