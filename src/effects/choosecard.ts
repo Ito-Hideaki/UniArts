@@ -16,6 +16,7 @@ class RunningChooseCardEffect extends RunningEffect {
     scene;
     max: number | undefined;
     run;
+    registeredClickListeners: (() => void)[] = [];
 
     constructor(run: Run, effect: EffectType["ChooseCard"], context: RunningInstStream, cardObjects: CardObject[]) {
         super();
@@ -29,7 +30,9 @@ class RunningChooseCardEffect extends RunningEffect {
 
         for(const cardObject of cardObjects) {
             cardObject.selectable = true;
-            cardObject.on("click", () => { this.onCardClick(cardObject); });
+            const listener = () => { this.onCardClick(cardObject); };
+            this.registeredClickListeners.push(listener);
+            cardObject.on("click", listener, this);
         }
 
         this.submitCardButton.job = "shiyou";
@@ -55,21 +58,24 @@ class RunningChooseCardEffect extends RunningEffect {
             const unselected = this.selectedCardQueue.splice(index, 1);
             unselected[0].selected = false;
         }
+        console.log(`${this.cardObjects.map(cardObject => cardObject.selected ? "1" : "0").join("")} ${this.selectedCardQueue.length}`);
     }
 
     onSubmit() {
-        const selected = this.cardObjects.filter(cardObject => cardObject.selected);
-        if(selected.length >= 1) {
-            for(const cardObject of this.cardObjects) {
-                cardObject.selectable = false;
-            }
+        if(this.selectedCardQueue.length >= 1) {
             this.submitCardButton.job = "none";
             this.scene.events.off("submit_card_button_clicked", this.onSubmit, this);
             this.submitted = true;
 
-            const submittedCards = selected.map(cardObject => cardObject.card);
+            const submittedCards = this.selectedCardQueue.map(cardObject => cardObject.card);
             const keyToSubmit = FullMemory.getKeyFromEntry(this.context.fullMemory, this.effect.saveTo);
             FullMemory.set(this.context.fullMemory, keyToSubmit, submittedCards);
+
+            this.selectedCardQueue = [];
+            for(const cardObject of this.cardObjects) {
+                cardObject.selectable = false;
+                cardObject.off("click", this.registeredClickListeners.shift(), this);
+            }
         }
     }
 
