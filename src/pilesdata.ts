@@ -2,25 +2,33 @@ import type { GameScene } from "./gamescene";
 import { Pile } from "./abstracts/pile";
 import { PileObject } from "./gameobjects/pileobject";
 
-function createPiles0(scene: GameScene) {
-    const deck = new Pile(0);
-    const deckObject = new PileObject(scene, deck, 400, 800);
+function createPilesX(scene: GameScene, center: { x: number; y: number }, scale: number, player: number) {
+    function X(x: number) {
+        return (x - center.x) * scale + center.x;
+    }
+    function Y(y: number) {
+        return (y - center.y) * scale + center.y;
+    }
+
+    const deck = new Pile(player);
+    const deckObject = new PileObject(scene, deck, X(400), Y(800));
     deckObject.cardGap.y = -5;
 
-    const hands = new Pile(0);
-    const handsObject = new PileObject(scene, hands, 1000, 900);
+    const hands = new Pile(player);
+    const handsObject = new PileObject(scene, hands, X(1000), Y(900));
     handsObject.cardGap.x = 100;
+    handsObject.bottomAdjustment.x = 0.5;
 
-    const used = new Pile(0);
-    const usedObject = new PileObject(scene, used, 1600, 800);
+    const used = new Pile(player);
+    const usedObject = new PileObject(scene, used, X(1600), Y(800));
     usedObject.cardGap.y = -5;
 
-    const discarded = new Pile(0);
-    const discardedObject = new PileObject(scene, discarded, 200, 800);
+    const discarded = new Pile(player);
+    const discardedObject = new PileObject(scene, discarded, X(200), Y(800));
     discardedObject.cardGap.y = -5;
 
-    const field = new Pile(0);
-    const fieldObject = new PileObject(scene, field, 700, 700);
+    const field = new Pile(player);
+    const fieldObject = new PileObject(scene, field, X(700), Y(700));
     fieldObject.cardGap.x = 200;
 
     return {
@@ -41,46 +49,14 @@ function createPiles0(scene: GameScene) {
     }
 }
 
-function createPiles1(scene: GameScene) {
-    const screenW = scene.game.canvas.width;
-    const screenH = scene.game.canvas.height;
-    const deck = new Pile(1);
-    const deckObject = new PileObject(scene, deck, screenW - 400, screenH - 800);
-    deckObject.cardGap.y = 5;
+const screenW = 1920;
+const screenH = 1080;
+const CANVAS_CENTER = { x: screenW / 2, y: screenH / 2 };
 
-    const hands = new Pile(1);
-    const handsObject = new PileObject(scene, hands, screenW - 1000, screenH - 900);
-    handsObject.cardGap.x = -100;
-    handsObject.bottomAdjustment.x = 0.5;
-
-    const used = new Pile(1);
-    const usedObject = new PileObject(scene, used, screenW - 1600, screenH - 800);
-    usedObject.cardGap.y = -5;
-
-    const discarded = new Pile(1);
-    const discardedObject = new PileObject(scene, discarded, screenW - 200, screenH - 800);
-    discardedObject.cardGap.y = -5;
-
-    const field = new Pile(0);
-    const fieldObject = new PileObject(scene, field, screenW - 700, screenH - 700);
-    fieldObject.cardGap.x = -200;
-
-    return {
-        piles: {
-            deck,
-            hands,
-            discarded,
-            used,
-            field
-        },
-        pileObjects: {
-            deck: deckObject,
-            hands: handsObject,
-            used: usedObject,
-            discarded: discardedObject,
-            field: fieldObject
-        }
+export function createPiles(scene: GameScene, player: number) {
+    if(player === 0) {
+        return createPilesX(scene, CANVAS_CENTER, 1, 0);
+    } else {
+        return createPilesX(scene, CANVAS_CENTER, -1, 1);
     }
 }
-
-export const createPilesList = [createPiles0, createPiles1];

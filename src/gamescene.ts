@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import { CardObject } from "./gameobjects/cardobject";
 import type { Card } from "./abstracts/card";
-import { createPilesList } from "./pilesdata";
+import { createPiles } from "./pilesdata";
 import { addCardTextureFrames } from "./texture/cardtexture";
 import { commonStream, systemStream } from "./instdata";
 import { vPath } from "./util";
@@ -46,7 +46,7 @@ export class GameScene extends Phaser.Scene {
         this.run = run;
 
         run.piles.forEach((targetPlayerPiles, pID) => {
-            const { piles: sourcePlayerPiles, pileObjects } = createPilesList[pID](this);
+            const { piles: sourcePlayerPiles, pileObjects } = createPiles(this, pID);
             Object.assign(targetPlayerPiles, sourcePlayerPiles);
             for(const pileObject of Object.values(pileObjects)) {
                 Run.addPileObject(this, run, pileObject);
