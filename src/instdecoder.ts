@@ -18,7 +18,7 @@ export const FullMemory = {
                 }).join(".");
         }
     },
-    get: function(memory: FullMemory, keyEntry: MemoryEntry) {
+    getRaw: function(memory: FullMemory, keyEntry: MemoryEntry) {
         const key = FullMemory.getKeyFromEntry(memory, keyEntry);
         if(key.slice(0, 2) === "r.") {
             return memory.run.get(key.slice(2));
@@ -26,13 +26,22 @@ export const FullMemory = {
             return memory.local.get(key);
         }
     },
-    set: function(memory: FullMemory, keyEntry: MemoryEntry, value: MemoryValue) {
+    get: function(memory: FullMemory, keyEntry: MemoryEntry) {
+        const raw = FullMemory.getRaw(memory, keyEntry);
+        if(Array.isArray(raw)) return raw.slice();
+        else return raw;
+    },
+    setDirectly: function(memory: FullMemory, keyEntry: MemoryEntry, value: MemoryValue) {
         const key = FullMemory.getKeyFromEntry(memory, keyEntry);
         if(key.slice(0, 2) === "r.") {
             return memory.run.set(key.slice(2), value);
         } else {
             return memory.local.set(key, value);
         }
+    },
+    set: function(memory: FullMemory, keyEntry: MemoryEntry, value: MemoryValue) {
+        const copied = Array.isArray(value) ? value.slice() : value;
+        FullMemory.setDirectly(memory, keyEntry, copied);
     }
 };
 
