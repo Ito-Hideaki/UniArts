@@ -74,7 +74,7 @@ export const systemStream: { [k: string]: InstStream } = {
             { type: "timeout", duration: 500 },
             { type: "call", stream: { type: "card_stream", card: "picked", stream: "onUse" }, params: [] },
             { type: "timeout", duration: 500 },
-            { type: "move", target: "picked", to: { player: "r.current_player", key: "discarded" } },
+            { type: "move", target: "picked", to: { player: "r.current_player", key: "used" } },
             { type: "timeout", duration: 500 },
         ]
     }
