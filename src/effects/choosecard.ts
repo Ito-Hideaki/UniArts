@@ -58,7 +58,6 @@ class RunningChooseCardEffect extends RunningEffect {
             const unselected = this.selectedCardQueue.splice(index, 1);
             unselected[0].selected = false;
         }
-        console.log(`${this.cardObjects.map(cardObject => cardObject.selected ? "1" : "0").join("")} ${this.selectedCardQueue.length}`);
     }
 
     onSubmit() {

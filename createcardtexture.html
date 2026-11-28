@@ -9,7 +9,6 @@ addEventListener("DOMContentLoaded", () => {
     new Phaser.Game({
         scene: {
             create: async function() {
-                console.log(this);
                 await createCardTextureImage(this);
                 const canvas = this.textures.get("card").getCanvas();
                 document.body.appendChild(canvas);
