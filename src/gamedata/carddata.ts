@@ -35,7 +35,7 @@ export const CARD_DATA: { [k: string]: CardData } = {
                         },
                         key: "card"
                     },
-                    { type: "flip", target: "card", isFront: 1 },
+                    { type: "set_card_state", target: "card", key: "isFront", value: true },
                     { type: "move", target: "card", to: { key: "discarded", player: "r.current_player" } },
                 ]
             }

@@ -123,7 +123,6 @@ function dobinaryOperation(type: BinaryExpressionType, v1: number, v2: number): 
             return v1 == v2 ? 1 : 0;
     }
 }
-
 export function getNumber(entry: NumberEntry, memory: FullMemory): number {
     if(typeof entry === "string") return fetchNumber(entry, memory);
     if(typeof entry === "number") return entry;

@@ -22,7 +22,7 @@ export const commonStream: { [k: string]: InstStream } = {
                 },
                 key: "drawn"
             },
-            { type: "flip", target: "drawn", isFront: 1 },
+            { type: "set_card_state", target: "drawn", key: "isFront", value: true },
             { type: "move", target: "drawn", to: { key: "hands", player: "player" } },
             { type: "timeout", duration: 300 }
         ]

@@ -1,4 +1,4 @@
-import type { Card } from "./abstracts/card";
+import type { Card, CardState } from "./abstracts/card";
 
 export type StringObject = {
     type: "str";
@@ -23,6 +23,7 @@ type BinaryExpression = {
     v2: NumberEntry;
 };
 type Expression = BinaryExpression;
+
 export type NumberEntry = number | MemoryKey | Expression;
 export type NumbersEntry = NumberEntry[] | MemoryKey | {
     type: "at";
@@ -54,6 +55,12 @@ export type CardEntry = Selector | MemoryKey;
 export type MemoryKey = string;
 export type MemoryValue = Card[] | number[] | number;
 
+type SetCardStateEffect<K extends keyof CardState> = {
+    type: "set_card_state";
+    target: CardEntry;
+    key: K;
+    value: CardState[K];
+};
 export type EffectType = {
     Test: {
         type: "test";
@@ -64,17 +71,21 @@ export type EffectType = {
         target: CardEntry;
         to?: PileEntry;
     },
-    Flip: {
-        type: "flip";
-        target: CardEntry;
-        isFront: NumberEntry;
-    },
     ChooseCard: {
         type: "choose_card";
         target: CardEntry;
         max?: NumberEntry;
         saveTo: MemoryEntry;
     },
+    GetCardState: {
+        type: "get_card_state";
+        source: CardEntry;
+        key: keyof CardState;
+        saveTo: MemoryEntry;
+    },
+    SetCardAttackDamage: SetCardStateEffect<"attackDamage">;
+    SetCardAttackPower: SetCardStateEffect<"attackPower">;
+    SetCardIsFront: SetCardStateEffect<"isFront">;
     SaveCard: {
         type: "save_card";
         value: CardEntry;
@@ -124,9 +135,10 @@ export type ControlType = {
     }
 }
 export const EFFECT_TYPES: EffectType[keyof EffectType]["type"][] = [
-    "flip",
     "move",
     "choose_card",
+    "get_card_state",
+    "set_card_state",
     "save_card",
     "save_numbers",
     "save_num",

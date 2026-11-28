@@ -1,7 +1,6 @@
 import { executeCallEffect } from "./effects/call";
 import { executeChooseCardEffect } from "./effects/choosecard";
 import { RunningEffect } from "./effects/effect";
-import { executeFlipEffect } from "./effects/flip";
 import { executeMoveEffect } from "./effects/move";
 import { executeTimeoutEffect } from "./effects/timeout";
 import { isEffect, type Control, type Effect, type InstStream, type MemoryKey, type MemoryValue } from "./inst";
@@ -31,6 +30,28 @@ export class EffectExecutor {
             switch(effect.type) {
                 case "test":
                     return false;
+                case "get_card_state": {
+                    const card = getCards(effect.source, fullMemory, run.board).at(0);
+                    if(!card) return false;
+                    const value = card.state[effect.key];
+                    const parsed = typeof value === "boolean" ? +value : value;
+                    FullMemory.set(fullMemory, effect.saveTo, parsed);
+                    return false;
+                }
+                case "set_card_state": {
+                    const cards = getCards(effect.target, fullMemory, run.board);
+                    for(const card of cards) {
+                        switch(effect.key) {
+                            case "attackDamage":
+                            case "attackPower":
+                                card.state[effect.key] = effect.value;
+                                return false;
+                            case "isFront":
+                                card.state[effect.key] = effect.value;
+                        }
+                    }
+                    return false;
+                }
                 case "save_card":
                     const cardsToSave = getCards(effect.value, fullMemory, run.board);
                     FullMemory.set(fullMemory, effect.key, cardsToSave);
@@ -45,9 +66,6 @@ export class EffectExecutor {
                 case "move": {
                     return executeMoveEffect(this.run, effect, context);
                 }
-                case "flip":
-                    executeFlipEffect(this.run, effect, context);
-                    return false;
                 case "choose_card":
                     return executeChooseCardEffect(this.run, effect, context, getCards(effect.target, fullMemory, this.run.board));
                 case "timeout":
