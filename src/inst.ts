@@ -1,13 +1,9 @@
 import type { Card, CardState } from "./abstracts/card";
 
-export type StringObject = {
-    type: "str";
-    str: string;
-};
-
 export type MemoryEntry = MemoryKey | {
     type: "nest";
-    keys: (StringObject | NumberEntry)[];
+    head: string;
+    keys: NumberEntry[];
 };
 
 export type StreamEntry = MemoryEntry | {

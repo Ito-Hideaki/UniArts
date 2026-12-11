@@ -11,11 +11,8 @@ export const FullMemory = {
         if(typeof entry === "string") return entry;
         switch(entry.type) {
             case "nest":
-                return entry.keys.map(keyEntry => {
-                    if(typeof keyEntry === "object" && keyEntry.type === "str") {
-                        return keyEntry.str;
-                    } else return getNumber(keyEntry, memory);
-                }).join(".");
+                const numbers = entry.keys.map(keyEntry => getNumber(keyEntry, memory));
+                return [entry.head, ...numbers].join(".");
         }
     },
     getRaw: function(memory: FullMemory, keyEntry: MemoryEntry) {
@@ -129,7 +126,8 @@ export function getStreamKey(entry: StreamEntry, memory: FullMemory): string {
                 const card = fetchCards(entry.card, memory).at(0);
                 if(!card) throw "error: card to refer stream from was not found";
                 return `${card.info.id}_${entry.stream}`;
-            case "nest":
+            default:
+                return FullMemory.getKeyFromEntry(memory, entry);
         }
     }
 
