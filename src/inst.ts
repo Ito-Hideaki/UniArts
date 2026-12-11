@@ -18,9 +18,13 @@ type BinaryExpression = {
     v1: NumberEntry;
     v2: NumberEntry;
 };
+export type UnaryExpressionType = "!";
 type UnaryExpression = {
     type: "cards_length";
     source: CardEntry;
+} | {
+    type: UnaryExpressionType,
+    v: NumberEntry;
 };
 type Expression = UnaryExpression | BinaryExpression;
 

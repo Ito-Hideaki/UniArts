@@ -1,5 +1,5 @@
 import type { Card } from "./abstracts/card";
-import type { BinaryExpressionType, MemoryEntry, MemoryKey, MemoryValue, NumberEntry, NumbersEntry, StreamEntry } from "./inst";
+import type { BinaryExpressionType, MemoryEntry, MemoryKey, MemoryValue, NumberEntry, NumbersEntry, StreamEntry, UnaryExpressionType } from "./inst";
 
 export type Memory = Map<MemoryKey, MemoryValue>;
 export type FullMemory = {
@@ -98,6 +98,12 @@ export function getNumArray(entry: NumbersEntry, memory: FullMemory): number[] {
     }
 }
 
+function doUnaryOperation(type: UnaryExpressionType, v: number): number {
+    switch(type) {
+        case "!":
+            return v ? 0 : 1;
+    }
+}
 function dobinaryOperation(type: BinaryExpressionType, v1: number, v2: number): number {
     switch(type) {
         case "+":
@@ -113,6 +119,8 @@ export function getNumber(entry: NumberEntry, memory: FullMemory): number {
         case "cards_length":
             const cards = fetchCards(entry.source, memory);
             return cards.length;
+        case "!":
+            return doUnaryOperation(entry.type, getNumber(entry.v, memory));
         case "+":
         case "==":
             return dobinaryOperation(entry.type, getNumber(entry.v1, memory), getNumber(entry.v2, memory));
