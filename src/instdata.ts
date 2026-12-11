@@ -14,7 +14,7 @@ export const commonStream: { [k: string]: InstStream } = {
                         player: "target_p"
                     }
             } },
-            { type: "choose_card", target: "enemy_hands", saveTo: "defense" },
+            { type: "choose_card", chooser: "target_p", target: "enemy_hands", saveTo: "defense" },
             { type: "move", target: "defense", to: { player: "target_p", key: "field" } },
             { type: "timeout", duration: 500 },
             { type: "call", stream: "common.damage", params: ["target_p", "damage_num"] },
@@ -148,7 +148,7 @@ export const systemStream: { [k: string]: InstStream } = {
                         player: "r.current_player"
                     }
             } },
-            { type: "choose_card", saveTo: "picked", max: 1, target: "hands" },
+            { type: "choose_card", chooser: "r.current_player", saveTo: "picked", max: 1, target: "hands" },
             { type: "move", target: "picked", to: { player: "r.current_player", key: "field" } },
             { type: "timeout", duration: 500 },
             { type: "call", stream: { type: "card_stream", card: "picked", stream: "onUse" }, params: [] },

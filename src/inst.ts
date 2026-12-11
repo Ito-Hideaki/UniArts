@@ -82,6 +82,7 @@ export type EffectType = {
     },
     ChooseCard: {
         type: "choose_card";
+        chooser: NumberEntry;
         target: CardEntry;
         max?: NumberEntry;
         saveTo: MemoryEntry;

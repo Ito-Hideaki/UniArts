@@ -11,6 +11,8 @@ import { addButtonTexture } from "./texture/buttontexture";
 import { SubmitCardButton } from "./gameobjects/submitcardbutton";
 import { CARD_DATA } from "./gamedata/carddata";
 
+const MAX_PLAYER_NUM = 2;
+
 export class GameScene extends Phaser.Scene {
     constructor() {
         super("game");
@@ -18,7 +20,7 @@ export class GameScene extends Phaser.Scene {
 
     private run: Run | undefined;
     ui: {
-        submitCardButton?: SubmitCardButton
+        submitCardButtons?: SubmitCardButton[]
     } = {};
 
     preload() {
@@ -38,8 +40,11 @@ export class GameScene extends Phaser.Scene {
     }
 
     create() {
-        this.ui.submitCardButton = new SubmitCardButton(this, 1500, 700);
-        this.add.existing(this.ui.submitCardButton);
+        const SUBMIT_CARD_BUTTON_POSITIONS = [{ x: 1500, y: 700 }, { x: 400, y: 400 }];
+        this.ui.submitCardButtons = new Array(MAX_PLAYER_NUM).fill(0).map((_, pID) => {
+            const { x, y } = SUBMIT_CARD_BUTTON_POSITIONS[pID];
+            return this.add.existing(new SubmitCardButton(this, x, y));
+        });
         this.add.existing(new TurnDisplay(this, 200, 500));
 
         const run = startRun(this);

@@ -23,7 +23,7 @@ class RunningChooseCardEffect extends RunningEffect {
         this.effect = effect;
         this.cardObjects = cardObjects;
         this.context = context;
-        this.submitCardButton = run.getUI("submitCardButton");
+        this.submitCardButton = run.getUI("submitCardButtons")[getNumber(effect.chooser, context.fullMemory)];
         this.scene = run.scene;
         this.max = effect.max !== undefined ? getNumber(effect.max, context.fullMemory) : undefined;
         this.run = run;
