@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import { CardObject } from "#gameobjects/cardobject";
 import type { Card } from "#abstracts/card";
-import { createPiles } from "./pilesdata";
+import { createPiles } from "./gameobjects/pilelayout";
 import { addCardTextureFrames } from "#texture/cardtexture";
 import { commonStream, systemStream } from "./instdata";
 import { vPath } from "./util";
@@ -10,6 +10,7 @@ import { Run, startRun } from "./run";
 import { addButtonTexture } from "#texture/buttontexture";
 import { SubmitCardButton } from "#gameobjects/submitcardbutton";
 import { CARD_DATA } from "#gamedata/carddata";
+import { InfoSidePanel } from "#gameobjects/infosidepanel.ts";
 
 const MAX_PLAYER_NUM = 2;
 
@@ -37,15 +38,15 @@ export class GameScene extends Phaser.Scene {
         });
         this.load.image("button", vPath("/image/button.png"));
         this.load.once("complete", () => addButtonTexture(this));
+        this.load.image("info_side_panel_bg", vPath("/image/info_side_panel_bg.png"));
     }
 
     create() {
-        const SUBMIT_CARD_BUTTON_POSITIONS = [{ x: 1500, y: 700 }, { x: 400, y: 400 }];
         this.ui.submitCardButtons = new Array(MAX_PLAYER_NUM).fill(0).map((_, pID) => {
-            const { x, y } = SUBMIT_CARD_BUTTON_POSITIONS[pID];
-            return this.add.existing(new SubmitCardButton(this, x, y));
+            return this.add.existing(new SubmitCardButton(this, [700, 400][pID]));
         });
         this.add.existing(new TurnDisplay(this, 200, 500));
+        this.add.existing(new InfoSidePanel(this, 0, 0));
 
         const run = startRun(this);
         this.run = run;

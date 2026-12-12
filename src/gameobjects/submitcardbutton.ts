@@ -2,6 +2,7 @@ import Phaser from "phaser";
 import type { GameScene } from "#gamescene";
 import { ClickNotifier } from "./clickdetector";
 import { RENDERING_DEPTH } from "./depth";
+import { LAYOUT } from "./layout";
 
 const ButtonJobType = {
     None: "none",
@@ -14,8 +15,8 @@ export class SubmitCardButton extends Phaser.GameObjects.Image {
     job: ButtonJob = "none";
     clickNotifier: ClickNotifier;
 
-    constructor(scene: GameScene, x: number, y: number) {
-        super(scene, x, y, "button");
+    constructor(scene: GameScene, y: number) {
+        super(scene, LAYOUT.CANVAS_WIDTH - 200, y, "button");
         this.setDepth(RENDERING_DEPTH.UI);
         scene.events.on("update", this.update, this);
         this.setInteractive();
