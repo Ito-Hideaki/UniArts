@@ -1,6 +1,6 @@
 import Phaser from "phaser";
-import type { GameScene } from "../gamescene";
-import { Run } from "../run";
+import type { GameScene } from "#gamescene";
+import { Run } from "#run";
 import { RENDERING_DEPTH } from "./depth";
 
 export class TurnDisplay extends Phaser.GameObjects.Image {

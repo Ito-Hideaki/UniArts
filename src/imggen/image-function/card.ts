@@ -1,6 +1,6 @@
-import type { ImageFunctionExport } from "../type";
-import { CARD_TEXTURE_DATA } from "../data/cardtexture";
-import { vPath } from "../../util";
+import type { ImageFunctionExport } from "#imggen/type";
+import { CARD_TEXTURE_DATA } from "#imggen/data/cardtexture";
+import { vPath } from "#util";
 
 const w = CARD_TEXTURE_DATA.cardWidth;
 const h = CARD_TEXTURE_DATA.cardHeight;

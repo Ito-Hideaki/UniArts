@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import type { GameScene } from "../gamescene";
+import type { GameScene } from "#gamescene";
 import { ClickNotifier } from "./clickdetector";
 import { RENDERING_DEPTH } from "./depth";
 

@@ -1,4 +1,4 @@
-import type { ImageFunctionExport } from "../type";
+import type { ImageFunctionExport } from "#imggen/type";
 
 const w = 200;
 const h = 100;

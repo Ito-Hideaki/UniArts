@@ -1,4 +1,4 @@
-import type { Card } from "./abstracts/card";
+import type { Card } from "#abstracts/card";
 import type { BinaryExpressionType, MemoryEntry, MemoryKey, MemoryValue, NumberEntry, NumbersEntry, StreamEntry, UnaryExpressionType } from "./inst";
 
 export type Memory = Map<MemoryKey, MemoryValue>;

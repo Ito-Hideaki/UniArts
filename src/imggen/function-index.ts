@@ -1,4 +1,4 @@
-import { vPath } from "../util";
+import { vPath } from "#util";
 import type { ImageFunctionExport } from "./type";
 
 const fileNames = [

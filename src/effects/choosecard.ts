@@ -1,10 +1,10 @@
 import { RunningEffect } from "./effect";
-import { Run } from "../run";
-import type { Card } from "../abstracts/card";
-import { CardObject, findCardObject } from "../gameobjects/cardobject";
-import type { EffectType } from "../inst";
-import type { RunningInstStream } from "../instexecutor";
-import { FullMemory, getNumber } from "../instdecoder";
+import { Run } from "#run";
+import type { Card } from "#abstracts/card";
+import { CardObject, findCardObject } from "#gameobjects/cardobject";
+import type { EffectType } from "#inst";
+import type { RunningInstStream } from "#instexecutor";
+import { FullMemory, getNumber } from "#instdecoder";
 
 class RunningChooseCardEffect extends RunningEffect {
     submitted = false;

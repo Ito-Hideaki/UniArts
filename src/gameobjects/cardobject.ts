@@ -1,8 +1,8 @@
 import Phaser from "phaser";
-import type { Card } from "../abstracts/card";
+import type { Card } from "#abstracts/card";
 import { findPileObject } from "./pileobject";
-import type { Pile } from "../abstracts/pile";
-import type { Run } from "../run";
+import type { Pile } from "#abstracts/pile";
+import type { Run } from "#run";
 import { ClickNotifier } from "./clickdetector";
 
 export type CardSelectionListener = (card: Card) => void;

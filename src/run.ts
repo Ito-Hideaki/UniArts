@@ -1,8 +1,8 @@
-import { Board } from "./abstracts/board";
-import type { Pile } from "./abstracts/pile";
+import { Board } from "#abstracts/board";
+import type { Pile } from "#abstracts/pile";
 import type { GameInfo } from "./gameinfo";
-import type { CardObject } from "./gameobjects/cardobject";
-import type { PileObject } from "./gameobjects/pileobject";
+import type { CardObject } from "#gameobjects/cardobject";
+import type { PileObject } from "#gameobjects/pileobject";
 import type { GameScene } from "./gamescene";
 import { EffectExecutor, InstStreamManager } from "./instexecutor";
 import { isMemoryNumber, type Memory } from "./instdecoder";

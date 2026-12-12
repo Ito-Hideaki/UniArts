@@ -1,8 +1,8 @@
 import { RunningEffect } from "./effect";
-import { Run } from "../run";
-import type { EffectType, InstStream, MemoryValue } from "../inst";
-import { RunningInstStream, type CallInfo } from "../instexecutor";
-import { FullMemory, getStreamKey } from "../instdecoder";
+import { Run } from "#run";
+import type { EffectType, InstStream, MemoryValue } from "#inst";
+import { RunningInstStream, type CallInfo } from "#instexecutor";
+import { FullMemory, getStreamKey } from "#instdecoder";
 
 class RunningCallEffect extends RunningEffect {
     subRunning: RunningInstStream;

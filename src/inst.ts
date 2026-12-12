@@ -1,4 +1,4 @@
-import type { Card, CardState } from "./abstracts/card";
+import type { Card, CardState } from "#abstracts/card";
 
 export type MemoryEntry = MemoryKey | {
     type: "nest";

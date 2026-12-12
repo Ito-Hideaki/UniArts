@@ -1,6 +1,6 @@
 import Phaser from "phaser";
-import { CARD_TEXTURE_DATA } from "../imggen/data/cardtexture";
-import { getCardXY } from "../imggen/image-function/cardsheet";
+import { CARD_TEXTURE_DATA } from "#imggen/data/cardtexture";
+import { getCardXY } from "#imggen/image-function/cardsheet";
 
 export function addCardTextureFrames(texture: Phaser.Textures.Texture) {
     CARD_TEXTURE_DATA.keys.forEach((key, i) => {

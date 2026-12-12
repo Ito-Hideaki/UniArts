@@ -1,6 +1,6 @@
-import type { EffectType } from "../inst";
-import type { RunningInstStream } from "../instexecutor";
-import type { Run } from "../run";
+import type { EffectType } from "#inst";
+import type { RunningInstStream } from "#instexecutor";
+import type { Run } from "#run";
 import { RunningEffect } from "./effect";
 import { getPile } from "./getpile";
 import Phaser from "phaser";

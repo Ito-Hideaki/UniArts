@@ -1,15 +1,15 @@
 import Phaser from "phaser";
-import { CardObject } from "./gameobjects/cardobject";
-import type { Card } from "./abstracts/card";
+import { CardObject } from "#gameobjects/cardobject";
+import type { Card } from "#abstracts/card";
 import { createPiles } from "./pilesdata";
-import { addCardTextureFrames } from "./texture/cardtexture";
+import { addCardTextureFrames } from "#texture/cardtexture";
 import { commonStream, systemStream } from "./instdata";
 import { vPath } from "./util";
-import { TurnDisplay } from "./gameobjects/turndisplay";
+import { TurnDisplay } from "#gameobjects/turndisplay";
 import { Run, startRun } from "./run";
-import { addButtonTexture } from "./texture/buttontexture";
-import { SubmitCardButton } from "./gameobjects/submitcardbutton";
-import { CARD_DATA } from "./gamedata/carddata";
+import { addButtonTexture } from "#texture/buttontexture";
+import { SubmitCardButton } from "#gameobjects/submitcardbutton";
+import { CARD_DATA } from "#gamedata/carddata";
 
 const MAX_PLAYER_NUM = 2;
 

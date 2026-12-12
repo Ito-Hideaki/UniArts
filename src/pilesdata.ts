@@ -1,6 +1,6 @@
-import type { GameScene } from "./gamescene";
-import { Pile } from "./abstracts/pile";
-import { PileObject } from "./gameobjects/pileobject";
+import type { GameScene } from "#gamescene";
+import { Pile } from "#abstracts/pile";
+import { PileObject } from "#gameobjects/pileobject";
 
 function createPilesX(scene: GameScene, center: { x: number; y: number }, scale: number, player: number) {
     function X(x: number) {
