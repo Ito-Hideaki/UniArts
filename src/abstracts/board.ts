@@ -8,54 +8,23 @@ export type CardMoveEvent = {
 }
 type CardMoveListener = (event: CardMoveEvent) => void;
 
-class BoardEventEmitter {
-    private cardMoveListeners = new Map<Card, Set<CardMoveListener>>();
-
-    onCardMove(card: Card, listener: CardMoveListener) {
-        let listeners = this.cardMoveListeners.get(card);
-
-        if(!listeners) {
-            listeners = new Set();
-            this.cardMoveListeners.set(card, listeners);
-        }
-
-        listeners.add(listener);
-    }
-
-    offCardMove(card: Card, listener: CardMoveListener) {
-        const listeners = this.cardMoveListeners.get(card);
-        if(!listeners) return;
-
-        listeners.delete(listener);
-
-        if(listeners.size === 0) this.cardMoveListeners.delete(card);
-    }
-
-    emitCardMove(event: CardMoveEvent) {
-        const listeners = this.cardMoveListeners.get(event.card);
-        if(!listeners) return;
-
-        listeners.forEach(listener => listener(event));
-    }
-}
-
 export class Board {
 
     cards: Set<Card> = new Set();
     piles;
-    private event;
+    private scene;
 
-    constructor(piles: { [k: string]: Pile }[] = []) {
+    constructor(scene: Phaser.Scene, piles: { [k: string]: Pile }[] = []) {
+        this.scene = scene;
         this.piles = piles;
-        this.event = new BoardEventEmitter();
     }
 
-    onCardMove(card: Card, listener: CardMoveListener) {
-        this.event.onCardMove(card, listener);
+    onCardMove(listener: CardMoveListener, context: any) {
+        this.scene.events.on("cardmove", listener, context);
     }
 
-    offCardMove(card: Card, listener: CardMoveListener) {
-        this.event.offCardMove(card, listener);
+    offCardMove(listener: CardMoveListener, context: any) {
+        this.scene.events.off("cardmove", listener, context);
     }
 
     createCard(info: CardInfo, state: CardState) {
@@ -85,6 +54,6 @@ export class Board {
         if(dest && !dest.cards.includes(card)) dest.cards.push(card);
         card.pile = dest;
 
-        this.event.emitCardMove({ card, from, to: dest });
+        this.scene.events.emit("cardmove", { card, from, to: dest });
     }
 }
