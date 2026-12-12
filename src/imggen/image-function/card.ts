@@ -19,6 +19,11 @@ async function generate(ctx: CanvasRenderingContext2D, key: string) {
         image.addEventListener("load", res);
     });
 
+    ctx.strokeStyle = "#8787878c";
+    const edge = 2;
+    ctx.lineWidth = edge;
+    ctx.strokeRect(edge/2, edge/2, w - edge, h - edge);
+
     ctx.drawImage(image, 0, 0, w, h);
 }
 
