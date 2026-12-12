@@ -3,6 +3,7 @@ import type { ImageFunctionExport } from "./type";
 
 const fileNames = [
     "button",
+    "card"
 ];
 
 export type ImageFunctionIndex = Record<string, ImageFunctionExport>;
