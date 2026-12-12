@@ -1,0 +1,59 @@
+import { getIndex, type ImageFunctionIndex } from "./function-index";
+interface Context {
+  index: ImageFunctionIndex;
+}
+
+function result(result: string, color: string) {
+  const resultElm = document.getElementById("result");
+  if (resultElm) {
+    resultElm.innerHTML = `<span style="color: ${color}">${result}</span>`;
+  }
+}
+
+function output(canvas: HTMLElement) {
+  const outputBox = document.getElementById("output-box");
+  if (outputBox) {
+    outputBox.insertBefore(document.createElement("br"), outputBox.firstChild);
+    outputBox.insertBefore(canvas, outputBox.firstChild);
+  }
+}
+
+function runImageFunction(context: Context, key: string) {
+  const data = context.index[key];
+  const canvas = document.createElement("canvas");
+  canvas.width = data.width;
+  canvas.height = data.height;
+  data.generate(canvas.getContext("2d")!, key);
+  output(canvas);
+}
+
+function onFuncInput(context: Context, value: string) {
+  try {
+    if (context.index.hasOwnProperty(value)) {
+      runImageFunction(context, value);
+      result("successfully generated", "black");
+    } else {
+      throw new Error("error: undefined function name");
+    }
+  } catch (e) {
+    if (e instanceof Error) {
+      result(e.message, "red");
+    }
+  }
+}
+
+addEventListener("DOMContentLoaded", async () => {
+  const index = await getIndex();
+  const context: Context = {
+    index,
+  };
+
+  const funcInput = document.getElementById("func-input") as HTMLInputElement;
+  if (!funcInput) throw "element not enough";
+  funcInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      onFuncInput(context, funcInput.value);
+    }
+  });
+});
