@@ -1,7 +1,8 @@
-import type { ImageFunctionExport } from "../type";
+import type { ImageFunctionExport } from "#imggen/type";
+import { GAME_DATA } from "#imggen/data/game";
 
 const w = 400;
-const h = 1080;
+const h = GAME_DATA.height;
 const cornerRadius = 24;
 
 async function generate(ctx: CanvasRenderingContext2D, _: string) {
