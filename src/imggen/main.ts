@@ -18,19 +18,19 @@ function output(canvas: HTMLElement) {
   }
 }
 
-function runImageFunction(context: Context, key: string) {
+async function runImageFunction(context: Context, key: string) {
   const data = context.index[key];
   const canvas = document.createElement("canvas");
   canvas.width = data.width;
   canvas.height = data.height;
-  data.generate(canvas.getContext("2d")!, key);
+  await data.generate(canvas.getContext("2d")!, key);
   output(canvas);
 }
 
-function onFuncInput(context: Context, value: string) {
+async function onFuncInput(context: Context, value: string) {
   try {
     if (context.index.hasOwnProperty(value)) {
-      runImageFunction(context, value);
+      await runImageFunction(context, value);
       result("successfully generated", "black");
     } else {
       throw new Error("error: undefined function name");

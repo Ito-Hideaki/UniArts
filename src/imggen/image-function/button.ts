@@ -3,7 +3,7 @@ import type { ImageFunctionExport } from "../type";
 const w = 200;
 const h = 100;
 
-function generate(ctx: CanvasRenderingContext2D, _: string) {
+async function generate(ctx: CanvasRenderingContext2D, _: string) {
 
     const bg = ctx.createLinearGradient(0, 0, 0, h);
     bg.addColorStop(0, "#739abb");
