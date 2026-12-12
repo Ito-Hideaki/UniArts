@@ -5,16 +5,18 @@ import type { Card } from "#abstracts/card";
 export class PileObject extends Phaser.GameObjects.Image {
     pile;
     cardGap: { x: number; y: number; } = { x: 0, y: 0 };
+    direction: 1 | -1;
     /** adjustment amount for the bottom card position relative to the pile wideness */
     bottomAdjustment: { x: number; y: number; } = { x: 0, y: 0 };
-    constructor(scene: Phaser.Scene, pile: Pile, x: number, y: number) {
+    constructor(scene: Phaser.Scene, pile: Pile, x: number, y: number, direction: 1 | -1) {
         super(scene, x, y, "__DEFAULT");
         this.pile = pile;
+        this.direction = direction;
     }
 
     getBottomCardXY() {
         return {
-            x: this.x - this.bottomAdjustment.x * (this.cardGap.x * (this.pile.cards.length - 1)),
+            x: this.x - this.direction * this.bottomAdjustment.x * (this.cardGap.x * (this.pile.cards.length - 1)),
             y: this.y - this.bottomAdjustment.y * (this.cardGap.y * (this.pile.cards.length - 1))
         }
     }
@@ -24,8 +26,8 @@ export class PileObject extends Phaser.GameObjects.Image {
         if(index === -1) throw "the card was not in the pile";
         const { x: bottomX, y: bottomY } = this.getBottomCardXY();
         return {
-            x: bottomX + this.cardGap.x * index,
-            y: bottomY + this.cardGap.y * index
+            x: bottomX + this.cardGap.x * index * this.direction,
+            y: bottomY + this.cardGap.y * index,
         };
     }
 

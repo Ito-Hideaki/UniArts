@@ -44,6 +44,7 @@ export class CardObject extends Phaser.GameObjects.Image {
     isMovingBetweenPile = false;
     selectable = false;
     selected = false;
+    direction: 1 | -1 = 1;
     clickNotifier;
     run: Run;
 
@@ -84,15 +85,22 @@ export class CardObject extends Phaser.GameObjects.Image {
         this.updateFrame();
 
         if(this.card.pile) {
+            const pileObject = findPileObject(this.card.pile, this.run.pileObjects);
+            if(pileObject) {
+                this.direction = pileObject.direction;
+            }
+
             const baseDest = this.getDestinationFromPile(this.card.pile);
             if(baseDest) {
-                const destVec = new Phaser.Math.Vector3(baseDest.x, baseDest.y + (this.selected ? -50 : 0), baseDest.relativeDepth);
+                const destVec = new Phaser.Math.Vector3(baseDest.x, baseDest.y + (this.selected ? -50 * this.direction : 0), baseDest.relativeDepth);
                 this.updatePosition(delta_ms, destVec);
             }
         }
         const SCALE_CALCULATION_FACTOR = new Phaser.Math.Vector3(0.2, 0.2, 1);
         const scaleIncrease = this.isMovingBetweenPile ? this.velocity.clone().multiply(SCALE_CALCULATION_FACTOR).length() / 10000 : 0;
         this.setScale(2 + scaleIncrease);
+
+        this.angle = this.direction === 1 ? 0 : 180;
     }
 
     private updateFrame() {
