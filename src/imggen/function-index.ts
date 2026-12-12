@@ -5,6 +5,7 @@ const fileNames = [
     "button",
     "card",
     "cardsheet",
+    "infosidepanelbg",
 ];
 
 export type ImageFunctionIndex = Record<string, ImageFunctionExport>;
