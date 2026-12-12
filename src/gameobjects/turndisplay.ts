@@ -2,11 +2,12 @@ import Phaser from "phaser";
 import type { GameScene } from "#gamescene";
 import { Run } from "#run";
 import { RENDERING_DEPTH } from "./depth";
+import { LAYOUT } from "./layout";
 
 export class TurnDisplay extends Phaser.GameObjects.Image {
     scene: GameScene;
-    constructor(scene: GameScene, x: number, y: number) {
-        super(scene, x, y, "turn_display", "you");
+    constructor(scene: GameScene) {
+        super(scene, 200, LAYOUT.CANVAS_HEIGHT / 2, "turn_display", "you");
         this.setDepth(RENDERING_DEPTH.UI);
         scene.events.on("update", this.update, this);
         this.scene = scene;
