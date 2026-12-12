@@ -38,7 +38,7 @@ export class GameScene extends Phaser.Scene {
         });
         this.load.image("button", vPath("/image/button.png"));
         this.load.once("complete", () => addButtonTexture(this));
-        this.load.image("info_side_panel_bg", vPath("/image/info_side_panel_bg.png"));
+        this.load.image("info_side_panel_bg", vPath("/image/info_side_panel_bg.svg"));
     }
 
     create() {

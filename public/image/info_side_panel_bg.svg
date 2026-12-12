@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="1080" viewBox="0 0 400 1080">
+  <defs>
+    <linearGradient id="edge-shade" x1="0" y1="0" x2="400" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.333333"/>
+      <stop offset="0.02" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0.98" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.266667"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="1080" fill="#4b4b4b"/>
+  <rect width="400" height="1080" fill="url(#edge-shade)"/>
+  <line x1="398" y1="0" x2="398" y2="1080" stroke="#dedede" stroke-opacity="0.533333" stroke-width="4"/>
+</svg>
