@@ -5,6 +5,7 @@ import type { Pile } from "#abstracts/pile";
 import type { Run } from "#run";
 import { ClickNotifier } from "./clickdetector";
 import { RENDERING_DEPTH } from "./depth";
+import type { CardMoveEvent } from "#abstracts/board.ts";
 
 export type CardSelectionListener = (card: Card) => void;
 
@@ -40,6 +41,7 @@ export class CardObject extends Phaser.GameObjects.Image {
     velocity = new Phaser.Math.Vector3();
     depthVelocity = 0;
     isMoving = false;
+    isMovingBetweenPile = false;
     selectable = false;
     selected = false;
     clickNotifier;
@@ -60,6 +62,16 @@ export class CardObject extends Phaser.GameObjects.Image {
         this.on("destroy", () => {
             this.clickNotifier.removeEvents();
         }, this);
+
+        run.board.onCardMove(this.onCardMoveListener, this);
+        this.once("destroy", () => {
+            run.board.offCardMove(this.onCardMoveListener, this);
+        });
+    }
+
+    onCardMoveListener(event: CardMoveEvent) {
+        if(event.card !== this.card) return;
+        if(event.from) this.isMovingBetweenPile = true;
     }
 
     onClick() {
@@ -78,6 +90,9 @@ export class CardObject extends Phaser.GameObjects.Image {
                 this.updatePosition(delta_ms, destVec);
             }
         }
+        const SCALE_CALCULATION_FACTOR = new Phaser.Math.Vector3(0.2, 0.2, 1);
+        const scaleIncrease = this.isMovingBetweenPile ? this.velocity.clone().multiply(SCALE_CALCULATION_FACTOR).length() / 10000 : 0;
+        this.setScale(2 + scaleIncrease);
     }
 
     private updateFrame() {
@@ -87,7 +102,7 @@ export class CardObject extends Phaser.GameObjects.Image {
     }
 
     private updatePosition(delta_ms: number, destVec: Phaser.Math.Vector3) {
-        const baseDepth = this.isMoving ? RENDERING_DEPTH.MOVING_CARD : RENDERING_DEPTH.CARD;
+        const baseDepth = this.isMovingBetweenPile ? RENDERING_DEPTH.MOVING_CARD : RENDERING_DEPTH.CARD;
         const posVec = new Phaser.Math.Vector3(this.x, this.y, this.depth - baseDepth);
         calcNextFramePosition(posVec, this.velocity, destVec, delta_ms);
 
@@ -96,6 +111,7 @@ export class CardObject extends Phaser.GameObjects.Image {
         this.depth = posVec.z + baseDepth;
         if(posVec.distance(destVec) === 0 && this.velocity.lengthSq() === 0) {
             this.isMoving = false;
+            this.isMovingBetweenPile = false;
         } else {
             this.isMoving = true;
         }
