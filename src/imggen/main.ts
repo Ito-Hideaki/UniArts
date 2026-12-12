@@ -23,11 +23,12 @@ async function runImageFunction(context: Context, key: string) {
   const canvas = document.createElement("canvas");
   canvas.width = data.width;
   canvas.height = data.height;
-  await data.generate(canvas.getContext("2d")!, key);
   output(canvas);
+  await data.generate(canvas.getContext("2d")!, key);
 }
 
 async function onFuncInput(context: Context, value: string) {
+  result("Generating...", "black");
   try {
     if (context.index.hasOwnProperty(value)) {
       await runImageFunction(context, value);

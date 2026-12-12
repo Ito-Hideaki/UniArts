@@ -15,8 +15,9 @@ async function generate(ctx: CanvasRenderingContext2D, key: string) {
     image.height = h;
     image.style.height = "10px";
     document.body.appendChild(image);
-    await new Promise(res => {
+    await new Promise((res, rej) => {
         image.addEventListener("load", res);
+        setTimeout(() => rej(new Error(`error: unable to load image "${key}"`)), 5000);
     });
 
     ctx.strokeStyle = "#8787878c";
@@ -27,9 +28,13 @@ async function generate(ctx: CanvasRenderingContext2D, key: string) {
     ctx.drawImage(image, 0, 0, w, h);
 }
 
+export function getKeyFromCardKey(key: string) {
+    return `card_${key}`;
+}
+
 export default {
     width: w,
     height: h,
     generate,
-    getKeys: () => CARD_TEXTURE_DATA.keys.map(key => `card_${key}`),
+    getKeys: () => CARD_TEXTURE_DATA.keys.map(getKeyFromCardKey),
 } satisfies ImageFunctionExport;
