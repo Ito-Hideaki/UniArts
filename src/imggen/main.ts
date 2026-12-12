@@ -57,4 +57,10 @@ addEventListener("DOMContentLoaded", async () => {
       onFuncInput(context, funcInput.value);
     }
   });
+
+
+  const keyFromQuery = new URL(window.location.href).searchParams.get("key");
+  if(keyFromQuery) {
+    onFuncInput(context, keyFromQuery);
+  }
 });
