@@ -28,7 +28,9 @@ function calcNextFramePosition(pos: Phaser.Math.Vector3, velocity: Phaser.Math.V
         const acceleration = posDiff.scale(CARD_ACCELERATION_FACTOR);
         velocity.add(acceleration.clone().scale(delta));
 
+        const CARD_VELOCITY_DECREASE_FACTOR = 1;
         const CARD_VELOCITY_DAMPING = 20;
+        velocity.subtract(velocity.clone().scale(Math.pow(posDiff2d.length(), -2)).scale(delta * CARD_VELOCITY_DECREASE_FACTOR));
         velocity.scale(1 - CARD_VELOCITY_DAMPING * delta);
 
         pos.add(velocity.clone().scale(delta));
@@ -45,6 +47,7 @@ export class CardObject extends Phaser.GameObjects.Image {
     selectable = false;
     selected = false;
     direction: 1 | -1 = 1;
+    relativeDepth = 0;
     clickNotifier;
     run: Run;
 
@@ -96,8 +99,8 @@ export class CardObject extends Phaser.GameObjects.Image {
                 this.updatePosition(delta_ms, destVec);
             }
         }
-        const SCALE_CALCULATION_FACTOR = new Phaser.Math.Vector3(0.2, 0.2, 1);
-        const scaleIncrease = this.isMovingBetweenPile ? this.velocity.clone().multiply(SCALE_CALCULATION_FACTOR).length() / 10000 : 0;
+        const SCALE_CALCULATION_FACTOR = new Phaser.Math.Vector3(2**-12, 2**-12, 2**-16);
+        const scaleIncrease = this.isMovingBetweenPile ? this.velocity.clone().multiply(SCALE_CALCULATION_FACTOR).length() : 0;
         this.setScale(2 + scaleIncrease);
 
         this.angle = this.direction === 1 ? 0 : 180;
@@ -111,12 +114,13 @@ export class CardObject extends Phaser.GameObjects.Image {
 
     private updatePosition(delta_ms: number, destVec: Phaser.Math.Vector3) {
         const baseDepth = this.isMovingBetweenPile ? RENDERING_DEPTH.MOVING_CARD : RENDERING_DEPTH.CARD;
-        const posVec = new Phaser.Math.Vector3(this.x, this.y, this.depth - baseDepth);
+        const posVec = new Phaser.Math.Vector3(this.x, this.y, this.relativeDepth);
         calcNextFramePosition(posVec, this.velocity, destVec, delta_ms);
 
         this.x = posVec.x;
         this.y = posVec.y;
-        this.depth = posVec.z + baseDepth;
+        this.relativeDepth = posVec.z;
+        this.depth = baseDepth + this.relativeDepth;
         if(posVec.distance(destVec) === 0 && this.velocity.lengthSq() === 0) {
             this.isMoving = false;
             this.isMovingBetweenPile = false;
