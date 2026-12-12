@@ -1,5 +1,5 @@
 import type { ImageFunctionExport } from "../type";
-import { CARD_TEXTURE_DATA } from "../../texture/cardtexture";
+import { CARD_TEXTURE_DATA } from "../data/cardtexture";
 import { vPath } from "../../util";
 
 const w = CARD_TEXTURE_DATA.cardWidth;

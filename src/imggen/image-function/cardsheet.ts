@@ -1,8 +1,8 @@
 import type { ImageFunctionExport } from "../type";
-import { CARD_TEXTURE_DATA } from "../../texture/cardtexture";
 import cardImageFunctionModule, { getKeyFromCardKey } from "./card";
+import { CARD_TEXTURE_DATA } from "../data/cardtexture";
 
-export const  sheetWidth = CARD_TEXTURE_DATA.cardWidth * CARD_TEXTURE_DATA.cardsPerRow;
+export const sheetWidth = CARD_TEXTURE_DATA.cardWidth * CARD_TEXTURE_DATA.cardsPerRow;
 export const sheetHeight = CARD_TEXTURE_DATA.cardHeight * Math.ceil(CARD_TEXTURE_DATA.keys.length / CARD_TEXTURE_DATA.cardsPerRow);
 
 export function getCardXY(i: number) {
