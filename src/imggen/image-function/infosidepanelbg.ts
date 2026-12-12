@@ -8,7 +8,7 @@ async function generate(ctx: CanvasRenderingContext2D, _: string) {
     ctx.clearRect(0, 0, w, h);
     ctx.save();
 
-    ctx.fillStyle = "#063a65";
+    ctx.fillStyle = "#4b4b4b";
     ctx.fillRect(0, 0, w, h);
 
     const edgeShade = ctx.createLinearGradient(0, 0, w, 0);
@@ -24,7 +24,7 @@ async function generate(ctx: CanvasRenderingContext2D, _: string) {
     ctx.beginPath();
     ctx.moveTo(w - 2, 0);
     ctx.lineTo(w - 2, h);
-    ctx.strokeStyle = "#a9c7dc88";
+    ctx.strokeStyle = "#dedede88";
     ctx.lineWidth = 4;
     ctx.stroke();
 
