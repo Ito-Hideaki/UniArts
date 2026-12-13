@@ -3,7 +3,6 @@ import { CardObject } from "#gameobjects/cardobject";
 import type { Card } from "#abstracts/card";
 import { createPiles } from "./gameobjects/pilelayout";
 import { addCardTextureFrames } from "#texture/cardtexture";
-import { commonStream, systemStream } from "./gamedata/instdata";
 import { vPath } from "./util";
 import { TurnDisplay } from "#gameobjects/turndisplay";
 import { Run, startRun } from "./run";
@@ -11,6 +10,8 @@ import { addButtonTexture } from "#texture/buttontexture";
 import { SubmitCardButton } from "#gameobjects/submitcardbutton";
 import { CARD_DATA } from "#gamedata/carddata";
 import { InfoSidePanel } from "#gameobjects/infosidepanel.ts";
+import { commonStream } from "#gamedata/common.instdata.ts";
+import { systemStream } from "#gamedata/system.instdata.ts";
 
 const MAX_PLAYER_NUM = 2;
 
