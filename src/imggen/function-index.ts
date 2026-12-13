@@ -5,6 +5,7 @@ const fileNames = [
     "button",
     "card",
     "cardsheet",
+    "trumppattern",
 ];
 
 export type ImageFunctionIndex = Record<string, ImageFunctionExport>;
