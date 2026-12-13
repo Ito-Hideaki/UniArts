@@ -1,15 +1,16 @@
-import type { ImageFunctionExport } from "#imggen/type";
+import type { Context, ImageFunctionExport } from "#imggen/type";
 import { CARD_TEXTURE_DATA } from "#imggen/data/cardtexture";
-import { loadImage } from "#imggen/util";
+import { getPatternKeyFromFrameKey } from "./imagecardpattern";
 
 const w = CARD_TEXTURE_DATA.cardWidth;
 const h = CARD_TEXTURE_DATA.cardHeight;
 
-async function generate(ctx: CanvasRenderingContext2D, key: string) {
+async function generate(ctx: CanvasRenderingContext2D, key: string, context: Context) {
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, w, h);
 
-    ctx.drawImage(await loadImage(w, h, `assets/${key}.png`), 0, 0, w, h);
+    const textureKey = getFrameKeyFromCardKey(key);
+    await context.draw(ctx, getPatternKeyFromFrameKey(textureKey), context);
 
     if(key !== "card_back") {
         ctx.strokeStyle = "#8787878c";
@@ -19,13 +20,17 @@ async function generate(ctx: CanvasRenderingContext2D, key: string) {
     }
 }
 
-export function getKeyFromCardKey(key: string) {
+export function getCardKeyFromFrameKey(key: string) {
     return `card_${key}`;
+}
+const prefixLength = "card_".length;
+function getFrameKeyFromCardKey(key: string) {
+    return key.slice(prefixLength);
 }
 
 export default {
     width: w,
     height: h,
     generate,
-    getKeys: () => CARD_TEXTURE_DATA.keys.map(getKeyFromCardKey),
+    getKeys: () => CARD_TEXTURE_DATA.keys.map(getCardKeyFromFrameKey),
 } satisfies ImageFunctionExport;

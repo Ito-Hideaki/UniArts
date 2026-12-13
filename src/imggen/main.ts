@@ -1,7 +1,5 @@
-import { getIndex, type ImageFunctionIndex } from "./function-index";
-interface Context {
-  index: ImageFunctionIndex;
-}
+import { getIndex } from "./function-index";
+import type { Context } from "./type";
 
 function result(result: string, color: string) {
   const resultElm = document.getElementById("result");
@@ -18,13 +16,18 @@ function output(canvas: HTMLElement) {
   }
 }
 
+async function draw(ctx: CanvasRenderingContext2D, key: string, context: Context) {
+  const data = context.index[key];
+  await data.generate(ctx, key, context);
+}
+
 async function runImageFunction(context: Context, key: string) {
   const data = context.index[key];
   const canvas = document.createElement("canvas");
   canvas.width = data.width;
   canvas.height = data.height;
   output(canvas);
-  await data.generate(canvas.getContext("2d")!, key);
+  draw(canvas.getContext("2d")!, key, context);
 }
 
 async function onFuncInput(context: Context, value: string) {
@@ -47,6 +50,7 @@ addEventListener("DOMContentLoaded", async () => {
   const index = await getIndex();
   const context: Context = {
     index,
+    draw
   };
 
   const funcInput = document.getElementById("func-input") as HTMLInputElement;

@@ -1,7 +1,8 @@
 import type { ImageFunctionExport } from "#imggen/type";
-import { CARD_TEXTURE_DATA } from "#imggen/data/cardtexture";
+import { CARD_TEXTURE_DATA, trumpcardKeys } from "#imggen/data/cardtexture";
 import { loadImage } from "#imggen/util";
-import { TRUMP_CARD_DATA, type Suit } from "#gamedata/trump.carddata";
+import { type Suit } from "#gamedata/trump.carddata";
+import { getPatternKeyFromFrameKey, getFrameKeyFromPatternKey } from "./imagecardpattern";
 
 const w = CARD_TEXTURE_DATA.cardWidth;
 const h = CARD_TEXTURE_DATA.cardHeight;
@@ -39,7 +40,7 @@ async function generate(ctx: CanvasRenderingContext2D, key: string) {
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, w, h);
 
-    const id = key.split("_")[1];
+    const id = getFrameKeyFromPatternKey(key);
     if(id.slice(0, 5) === "joker") {
         const color = id[5] === "1" ? COLOR.black : COLOR.red;
         ctx.save();
@@ -66,11 +67,5 @@ export default {
     width: w,
     height: h,
     generate,
-    getKeys: () => {
-        const keys = [];
-        for(const key in TRUMP_CARD_DATA) {
-            keys.push(`trumppattern_${TRUMP_CARD_DATA[key].info.id}`);
-        }
-        return keys;
-    },
+    getKeys: () => trumpcardKeys.map(getPatternKeyFromFrameKey),
 } satisfies ImageFunctionExport;

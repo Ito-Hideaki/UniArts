@@ -1,14 +1,14 @@
 import { vPath } from "#util";
-import type { ImageFunctionExport } from "./type";
+import type { ImageFunctionIndex, ImageFunctionExport } from "./type";
 
 const fileNames = [
     "button",
     "card",
     "cardsheet",
     "trumppattern",
+    "imagecardpattern",
 ];
 
-export type ImageFunctionIndex = Record<string, ImageFunctionExport>;
 export async function getIndex() {
 
     const object: ImageFunctionIndex = {};
@@ -23,5 +23,6 @@ export async function getIndex() {
 
     await Promise.all(fileNames.map(fileName => setFuncForEachKey(fileName)));
 
+    console.log(object);
     return object;
 }

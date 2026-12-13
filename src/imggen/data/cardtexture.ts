@@ -1,6 +1,19 @@
+import { TRUMP_CARD_DATA } from "#gamedata/trump.carddata";
+
+export const trumpcardKeys = (() => {
+  const keys = [];
+  for (const key in TRUMP_CARD_DATA) {
+    keys.push(`${TRUMP_CARD_DATA[key].info.id}`);
+  }
+  return keys;
+})();
+
+export const imagecardKeys = ["back", "sword", "shuriken"];
+
+
 export const CARD_TEXTURE_DATA = {
-    cardWidth: 70,
-    cardHeight: 100,
-    cardsPerRow: 10,
-    keys: ["back", "sword", "shuriken"]
+  cardWidth: 70,
+  cardHeight: 100,
+  cardsPerRow: 10,
+  keys: [...imagecardKeys, ...trumpcardKeys],
 };
