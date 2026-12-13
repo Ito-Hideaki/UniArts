@@ -8,13 +8,15 @@ const w = CARD_TEXTURE_DATA.cardWidth;
 const h = CARD_TEXTURE_DATA.cardHeight;
 const COLOR = {
     black: "#000000",
-    red: "#d70000ff",
+    red: "#d70048ff",
+    blue: "#004096ff",
+    yellow: "#cc9d00ff",
 };
 const suitColor: { [s in Suit]: string } = {
     s: COLOR.black,
     h: COLOR.red,
-    c: COLOR.black,
-    d: COLOR.red,
+    c: COLOR.blue,
+    d: COLOR.yellow,
 };
 
 function drawVerticalText(ctx: CanvasRenderingContext2D, text: string, color: string, startY: number) {
