@@ -1,6 +1,6 @@
 import type { ImageFunctionExport } from "#imggen/type";
 import { CARD_TEXTURE_DATA } from "#imggen/data/cardtexture";
-import { vPath } from "#util";
+import { loadImage } from "#imggen/util";
 
 const w = CARD_TEXTURE_DATA.cardWidth;
 const h = CARD_TEXTURE_DATA.cardHeight;
@@ -9,17 +9,7 @@ async function generate(ctx: CanvasRenderingContext2D, key: string) {
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, w, h);
 
-    const image = document.createElement("img");
-    image.src = vPath(`assets/${key}.png`);
-    image.width = w;
-    image.height = h;
-    image.style.height = "10px";
-    document.body.appendChild(image);
-    await new Promise((res, rej) => {
-        image.addEventListener("load", res);
-        setTimeout(() => rej(new Error(`error: unable to load image "${key}"`)), 5000);
-    });
-    ctx.drawImage(image, 0, 0, w, h);
+    ctx.drawImage(await loadImage(w, h, `assets/${key}.png`), 0, 0, w, h);
 
     if(key !== "card_back") {
         ctx.strokeStyle = "#8787878c";
