@@ -18,13 +18,14 @@ const suitColor: { [s in Suit]: string } = {
 };
 
 function drawVerticalText(ctx: CanvasRenderingContext2D, text: string, color: string, startY: number) {
+    const splitted = text.split("\n");
     ctx.save();
     ctx.fillStyle = color;
     ctx.font = "20px Arial";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    for(let i = 0; i < text.length; i++) {
-        ctx.fillText(text[i], (20 + 2)/2, startY + 20 * i + 20/2);
+    for(let i = 0; i < splitted.length; i++) {
+        ctx.fillText(splitted[i], (20 + 2)/2, startY + 20 * i + 20/2);
     }
     ctx.restore();
 }
@@ -44,11 +45,11 @@ async function generate(ctx: CanvasRenderingContext2D, key: string) {
     if(id.slice(0, 5) === "joker") {
         const color = id[5] === "1" ? COLOR.black : COLOR.red;
         ctx.save();
-        drawVerticalText(ctx, "JOKER", color, 2);
+        drawVerticalText(ctx, "J\nO\nK\nE\nR", color, 2);
         ctx.translate(w/2, h/2);
         ctx.rotate(Math.PI);
         ctx.translate(-w/2, -h/2);
-        drawVerticalText(ctx, "JOKER", color, 2);
+        drawVerticalText(ctx, "J\nO\nK\nE\nR", color, 2);
         ctx.restore();
     } else {
         const suit = id.slice(0, 1) as Suit;
