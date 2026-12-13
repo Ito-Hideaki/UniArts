@@ -87,6 +87,12 @@ export type EffectType = {
         max?: NumberEntry;
         saveTo: MemoryEntry;
     },
+    CreateCard: {
+        type: "create_card";
+        id: string;
+        pile: PileEntry;
+        saveTo: MemoryEntry;
+    },
     GetCardState: {
         type: "get_card_state";
         source: CardEntry;
@@ -162,6 +168,7 @@ export const EFFECT_TYPES: EffectType[keyof EffectType]["type"][] = [
     "move",
     "shuffle",
     "choose_card",
+    "create_card",
     "get_card_state",
     "set_card_state",
     "save_card",

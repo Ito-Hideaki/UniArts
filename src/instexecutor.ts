@@ -2,6 +2,7 @@ import type { Board } from "#abstracts/board";
 import type { Card } from "#abstracts/card";
 import { executeCallEffect } from "#effects/call";
 import { executeChooseCardEffect } from "#effects/choosecard";
+import { executeCreateCardEffect } from "#effects/createcard";
 import { RunningEffect } from "#effects/effect";
 import { executeMoveEffect } from "#effects/move";
 import { RunningShuffleEffect } from "#effects/shuffle";
@@ -95,6 +96,8 @@ export class EffectExecutor {
                 }
                 case "choose_card":
                     return executeChooseCardEffect(this.run, effect, context, fetchCards(effect.target, fullMemory));
+                case "create_card":
+                    return executeCreateCardEffect(this.run, effect, context);
                 case "timeout":
                     return executeTimeoutEffect(this.run, effect, context);
                 case "call":

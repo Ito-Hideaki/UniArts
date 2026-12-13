@@ -1,0 +1,24 @@
+import { Run } from "#run";
+import type { Card } from "#abstracts/card";
+import { CardObject } from "#gameobjects/cardobject";
+import type { EffectType } from "#inst";
+import type { RunningInstStream } from "#instexecutor";
+import { FullMemory, getNumber } from "#instdecoder";
+import { CARD_DATA } from "#gamedata/carddata";
+
+export function executeCreateCardEffect(run: Run, effect: EffectType["CreateCard"], context: RunningInstStream): false {
+    const cardState = {
+        attackPower: 0,
+        attackDamage: 0,
+        isFront: false
+    };
+    const card: Card = run.board.createCard(CARD_DATA[effect.id].info, cardState);
+    FullMemory.set(context.fullMemory, effect.saveTo, [card]);
+    const cardObject = new CardObject(run, card);
+    run.scene.add.existing(cardObject);
+    run.cardObjects.add(cardObject);
+    run.board.moveCard(card, { key: effect.pile.key, player: getNumber(effect.pile.player, context.fullMemory) });
+    cardObject.warpToDestination();
+
+    return false;
+}

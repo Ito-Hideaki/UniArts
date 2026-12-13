@@ -145,6 +145,16 @@ export class CardObject extends Phaser.GameObjects.Image {
         const relativeDepth = pileObject.getCardRelativeDepth(this.card);
         return { x, y, relativeDepth };
     }
+
+    warpToDestination() {
+        if(!this.card.pile) return;
+        const dest = this.getDestinationFromPile(this.card.pile);
+        if(!dest) return;
+        this.x = dest.x;
+        this.y = dest.y;
+        this.relativeDepth = dest.relativeDepth;
+        this.update(0, 0);
+    }
 }
 
 export function findCardObject(card: Card, cards: Set<CardObject>) {

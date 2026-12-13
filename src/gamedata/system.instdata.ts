@@ -3,6 +3,7 @@ import type { InstStream } from "#inst";
 export const systemStream: { [k: string]: InstStream } = {
     start: {
         body: [
+            { type: "call", stream: "system.create_decks", params: [] },
             { type: "call", stream: "system.deal_hands", params: [] },
             { type: "loop" },
                 { type: "save_num", value: 0, key: "r.current_player" },
@@ -44,6 +45,24 @@ export const systemStream: { [k: string]: InstStream } = {
                 { type: "timeout", duration: 500 },
             { type: "end_if" },
             { type: "call", stream: "common.draw", params: ["player"] },
+        ]
+    },
+    create_decks: {
+        body: [
+            { type: "save_num", value: 0, key: "pi" },
+            { type: "loop" },
+                { type: "save_num", value: 0, key: "i" },
+                { type: "loop" },
+                    { type: "save_num", key: "player", value: "pi" },
+                    { type: "create_card", saveTo: "card", id: "sample", pile: { key: "deck", player: "pi" } },
+                    { type: "set_card_state", target: "card", key: "isFront", value: false },
+                    { type: "save_num", key: "i", value: { type: "+", v1: "i", v2: 1 } },
+                    { type: "break", if: { type: "==", v1: "i", v2: 10 } },
+                { type: "end_loop" },
+
+                { type: "save_num", key: "pi", value: { type: "+", v1: "pi", v2: 1 } },
+                { type: "break", if: { type: "==", v1: "pi", v2: 2 } },
+            { type: "end_loop" },
         ]
     },
     deal_hands: {

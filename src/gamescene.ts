@@ -1,6 +1,4 @@
 import Phaser from "phaser";
-import { CardObject } from "#gameobjects/cardobject";
-import type { Card } from "#abstracts/card";
 import { createPiles } from "./gameobjects/pilelayout";
 import { addCardTextureFrames } from "#texture/cardtexture";
 import { vPath } from "./util";
@@ -59,21 +57,6 @@ export class GameScene extends Phaser.Scene {
                 Run.addPileObject(this, run, pileObject);
             }
         });
-
-        for(let pID = 0; pID < run.info.playerNum; pID++) {
-            for(let i = 0; i < 10; i++) {
-                const cardState = {
-                    attackPower: 0,
-                    attackDamage: 0,
-                    isFront: false
-                };
-                const card: Card = run.board.createCard(CARD_DATA.sample.info, cardState);
-                const cardObject = new CardObject(run, card);
-                this.add.existing(cardObject);
-                run.cardObjects.add(cardObject);
-                run.board.moveCard(card, { key: "deck", player: pID });
-            }
-        }
 
         for(const key in commonStream) {
             run.registeredStream.set("common." + key, commonStream[key]);
