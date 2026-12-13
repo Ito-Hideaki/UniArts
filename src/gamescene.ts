@@ -9,9 +9,9 @@ import { Run, startRun } from "./run";
 import { addButtonTexture } from "#texture/buttontexture";
 import { SubmitCardButton } from "#gameobjects/submitcardbutton";
 import { CARD_DATA } from "#gamedata/carddata";
-import { InfoSidePanel } from "#gameobjects/infosidepanel.ts";
-import { commonStream } from "#gamedata/common.instdata.ts";
-import { systemStream } from "#gamedata/system.instdata.ts";
+import { InfoSidePanel } from "#gameobjects/infosidepanel";
+import { commonStream } from "#gamedata/common.instdata";
+import { systemStream } from "#gamedata/system.instdata";
 
 const MAX_PLAYER_NUM = 2;
 
