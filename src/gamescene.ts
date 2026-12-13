@@ -3,7 +3,7 @@ import { CardObject } from "#gameobjects/cardobject";
 import type { Card } from "#abstracts/card";
 import { createPiles } from "./gameobjects/pilelayout";
 import { addCardTextureFrames } from "#texture/cardtexture";
-import { commonStream, systemStream } from "./instdata";
+import { commonStream, systemStream } from "./gamedata/instdata";
 import { vPath } from "./util";
 import { TurnDisplay } from "#gameobjects/turndisplay";
 import { Run, startRun } from "./run";

@@ -1,4 +1,4 @@
-import type { InstStream } from "./inst";
+import type { InstStream } from "../inst";
 
 const NULL_STREAM: InstStream = { body: [] };
 
