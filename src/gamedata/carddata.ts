@@ -1,5 +1,6 @@
 import type { CardInfo } from "#abstracts/card";
 import type { InstStream } from "#inst";
+import { TRUMP_CARD_DATA } from "./trump.carddata";
 
 
 interface CardData {
@@ -44,5 +45,6 @@ export const CARD_DATA: { [k: string]: CardData } = {
                 ]
             }
         }
-    }
+    },
+    ...TRUMP_CARD_DATA,
 };
