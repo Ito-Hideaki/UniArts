@@ -10,8 +10,8 @@ import type { CardMoveEvent } from "#abstracts/board.ts";
 export type CardSelectionListener = (card: Card) => void;
 
 function calcNextFramePosition(pos: Phaser.Math.Vector3, velocity: Phaser.Math.Vector3, dest: Phaser.Math.Vector3, delta_ms: number) {
-    const MIN_DISTANCE_SQ = 10;
     const MIN_SPEED_SQ = 10;
+    const MIN_DISTANCE_SQ = 10;
 
     const posDiff = dest.clone().subtract(pos);
 
@@ -99,9 +99,17 @@ export class CardObject extends Phaser.GameObjects.Image {
                 this.updatePosition(delta_ms, destVec);
             }
         }
-        const SCALE_CALCULATION_FACTOR = new Phaser.Math.Vector3(2**-12, 2**-12, 2**-16);
-        const scaleIncrease = this.isMovingBetweenPile ? this.velocity.clone().multiply(SCALE_CALCULATION_FACTOR).length() : 0;
-        this.setScale(2 + scaleIncrease);
+
+        if(this.isMovingBetweenPile) {
+            const MAX_SPEED = 1000;
+            const MAX_SCALE_INCREASE = 0.5;
+            const speed = new Phaser.Math.Vector2(this.velocity).length();
+            const rangedSpeed = Math.min(1, speed / MAX_SPEED);
+            const scaleIncrease = MAX_SCALE_INCREASE * Phaser.Math.Easing.Quadratic.Out(rangedSpeed);
+            this.setScale(2 + scaleIncrease);
+        } else {
+            this.setScale(2);
+        }
 
         this.angle = this.direction === 1 ? 0 : 180;
     }
