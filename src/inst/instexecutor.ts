@@ -60,13 +60,33 @@ function getCardsFromSelector(
                 }
                 return board.piles[player][selector.pile.key].cards;
             } else return [];
-        case "top":
+        case "top": {
             const sourceCards = getCardsFromSelector(
                 selector.source,
                 memory,
                 board,
             );
             return sourceCards.slice(-selector.max);
+        }
+        case "filter": {
+            const sourceCards = getCardsFromSelector(
+                selector.source,
+                memory,
+                board,
+            );
+            const evaluator = getNumArray(selector.evaluator, memory);
+            return sourceCards.filter((_, i) => evaluator.at(i));
+        }
+        case "at": {
+            const sourceCards = getCardsFromSelector(
+                selector.source,
+                memory,
+                board,
+            );
+            const index = getNumber(selector.index, memory);
+            const at = sourceCards.at(index);
+            return at !== undefined ? [at] : [];
+        }
     }
 }
 

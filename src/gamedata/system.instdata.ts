@@ -76,12 +76,21 @@ export const systemStream: { [k: string]: InstStream } = {
             { type: "state_iteration", var: "pi", initAs: 0, until: 2 },
             { type: "loop" },
             { type: "state_iteration", var: "i", initAs: 0, until: 10 },
+            { type: "if", condition: { type: "==", v1: "i", v2: 9 } },
+            {
+                type: "create_card",
+                saveTo: "card",
+                id: "sample2",
+                pile: { key: "deck", player: "pi" },
+            },
+            { type: "else" },
             {
                 type: "create_card",
                 saveTo: "card",
                 id: "sample",
                 pile: { key: "deck", player: "pi" },
             },
+            { type: "end_if" },
             {
                 type: "set_card_state",
                 target: "card",

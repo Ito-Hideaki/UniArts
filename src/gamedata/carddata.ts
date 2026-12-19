@@ -13,9 +13,6 @@ export const CARD_DATA: { [k: string]: CardData } = {
             id: "sample",
             name: "サンプル",
             imageFrame: "sword",
-            stream: {
-                onUse: "sample_onUse",
-            },
         },
         stream: {
             onUse: {
@@ -34,7 +31,7 @@ export const CARD_DATA: { [k: string]: CardData } = {
                 ],
             },
             defendable: {
-                body: [{ type: "return", value: 0 }],
+                body: [{ type: "return", value: 1 }],
             },
         },
     },
@@ -43,9 +40,6 @@ export const CARD_DATA: { [k: string]: CardData } = {
             id: "sample2",
             name: "サンプル2",
             imageFrame: "shuriken",
-            stream: {
-                onUse: "sample2_onUse",
-            },
         },
         stream: {
             onUse: {
@@ -57,6 +51,9 @@ export const CARD_DATA: { [k: string]: CardData } = {
                         params: ["r.current_player", "damage"],
                     },
                 ],
+            },
+            defendable: {
+                body: [{ type: "return", value: 0 }],
             },
         },
     },

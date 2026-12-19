@@ -32,18 +32,20 @@ type UnaryExpression =
     | {
           type: UnaryExpressionType;
           v: NumberEntry;
-      };
-type Expression = UnaryExpression | BinaryExpression;
-
-export type NumberEntry = number | MemoryKey | Expression;
-export type NumbersEntry =
-    | NumberEntry[]
-    | MemoryKey
+      }
     | {
           type: "at";
           source: NumbersEntry;
           index: NumberEntry;
       };
+type Expression = UnaryExpression | BinaryExpression;
+
+export type NumberEntry = number | MemoryKey | Expression;
+type NumbersExpression = {
+    type: "flat";
+    source: NumbersEntry[];
+};
+export type NumbersEntry = NumberEntry[] | MemoryKey | NumbersExpression;
 
 export type PileSelector = {
     player: NumberEntry;
@@ -60,6 +62,16 @@ export type SelectorType = {
         type: "top";
         source: CardSelectorEntry;
         max: NumberEntry;
+    };
+    At: {
+        type: "at";
+        source: CardSelectorEntry;
+        index: NumberEntry;
+    };
+    Filter: {
+        type: "filter";
+        source: CardSelectorEntry;
+        evaluator: NumbersEntry;
     };
 };
 

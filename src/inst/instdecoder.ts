@@ -104,12 +104,11 @@ export function getNumArray(entry: NumbersEntry, memory: FullMemory): number[] {
         return entry.map((numEntry) => getNumber(numEntry, memory));
     } else {
         switch (entry.type) {
-            case "at":
-                const source = getNumArray(entry.source, memory);
-                const index = getNumber(entry.index, memory);
-                const result = source.at(index);
-                if (result === undefined) throw "index is not valid";
-                return [result];
+            case "flat":
+                const arrays = entry.source.map((entry) =>
+                    getNumArray(entry, memory),
+                );
+                return arrays.flat();
         }
     }
 }
@@ -139,6 +138,13 @@ export function getNumber(entry: NumberEntry, memory: FullMemory): number {
         case "cards_length":
             const cards = fetchCards(entry.source, memory);
             return cards.length;
+        case "at": {
+            const source = getNumArray(entry.source, memory);
+            const index = getNumber(entry.index, memory);
+            const result = source.at(index);
+            if (result === undefined) throw "index is not valid";
+            return result;
+        }
         case "!":
             return doUnaryOperation(entry.type, getNumber(entry.v, memory));
         case "+":
