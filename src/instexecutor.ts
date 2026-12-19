@@ -90,25 +90,19 @@ export class EffectExecutor {
             case "test":
                 return new DoneEffect();
             case "get_card_state": {
-                const card = fetchCards(effect.source, fullMemory).at(0);
-                if (card) {
+                const cards = fetchCards(effect.source, fullMemory);
+                const states = cards.map((card) => {
                     const value = card.state[effect.key];
                     const parsed = typeof value === "boolean" ? +value : value;
-                    FullMemory.set(fullMemory, effect.saveTo, parsed);
-                }
+                    return parsed;
+                });
+                FullMemory.set(fullMemory, effect.saveTo, states);
                 return new DoneEffect();
             }
             case "set_card_state": {
                 const cards = fetchCards(effect.target, fullMemory);
                 for (const card of cards) {
                     switch (effect.key) {
-                        case "attackDamage":
-                        case "attackPower":
-                            card.state[effect.key] = getNumber(
-                                effect.value,
-                                context.fullMemory,
-                            );
-                            break;
                         case "isFront":
                             card.state[effect.key] = !!getNumber(
                                 effect.value,
