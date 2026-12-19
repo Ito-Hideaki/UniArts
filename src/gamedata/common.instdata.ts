@@ -46,12 +46,25 @@ export const commonStream: { [k: string]: InstStream } = {
                 type: "move",
                 target: "defense",
                 to: { player: "target_p", key: "field" },
+                waitCompletion: true,
             },
-            { type: "timeout", duration: 500 },
+            {
+                type: "start_card_visual_effect",
+                effect: "defending",
+                target: "defense",
+                power: 0,
+            },
+            { type: "timeout", duration: 300 },
             {
                 type: "call",
                 stream: "common.damage",
                 params: ["target_p", "damage_num"],
+            },
+            { type: "timeout", duration: 300 },
+            {
+                type: "stop_card_visual_effect",
+                effect: "defending",
+                target: "defense",
             },
             {
                 type: "move",

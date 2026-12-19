@@ -2,12 +2,15 @@ import { Run } from "#run";
 import { type EffectType, type StartCardVisualEffectEffect } from "#inst";
 import { type Card } from "#abstracts/card";
 import { CardObject, findCardObject } from "#gameobjects/cardobject";
-import { AttackInfo } from "#gameobjects/attackinfo";
+import { AttackInfo, DefenseInfo } from "#gameobjects/attackinfo";
 
 export type CardVisualEffectData = {
     attacking: {
         power: number;
         damage: number;
+    };
+    defending: {
+        power: number;
     };
 };
 
@@ -36,6 +39,29 @@ export function executeStartAttackingVisualCardEffect(
         run.cardEffectEntities.add({
             parent: cardObject,
             effectType: "attacking",
+            terminate: () => object.destroy(),
+        });
+    }
+}
+
+export function executeStartDefendingVisualCardEffect(
+    run: Run,
+    _: StartCardVisualEffectEffect<"defending">,
+    cards: Card[],
+    power: number,
+) {
+    const cardObjects = cards
+        .map((card) => {
+            return findCardObject(card, run.cardObjects);
+        })
+        .filter((obj) => obj !== undefined);
+
+    for (const cardObject of cardObjects) {
+        const object = new DefenseInfo(run.scene, cardObject, power);
+        run.scene.add.existing(object);
+        run.cardEffectEntities.add({
+            parent: cardObject,
+            effectType: "defending",
             terminate: () => object.destroy(),
         });
     }

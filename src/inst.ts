@@ -93,11 +93,13 @@ type SetCardStateEffect<K extends keyof CardState> = {
     value: Entry<CardState[K]>;
 };
 export type StartCardVisualEffectEffect<K extends keyof CardVisualEffectData> =
-    {
-        type: "start_card_visual_effect";
-        target: CardEntry;
-        effect: K;
-    } & Entry<CardVisualEffectData[K]>;
+    K extends unknown
+        ? {
+              type: "start_card_visual_effect";
+              target: CardEntry;
+              effect: K;
+          } & Entry<CardVisualEffectData[K]>
+        : never;
 
 export type EffectType = {
     Test: {
@@ -108,6 +110,7 @@ export type EffectType = {
         type: "move";
         target: CardEntry;
         to?: PileEntry;
+        waitCompletion?: boolean;
     };
     Shuffle: {
         type: "shuffle";

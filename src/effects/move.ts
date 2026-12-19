@@ -8,18 +8,25 @@ import type { RunningInstStream } from "#instexecutor";
 
 export class RunningMoveEffect extends RunningEffect {
     cardObjects;
+    waitCompletion;
 
-    constructor(run: Run, cards: Card[]) {
+    constructor(run: Run, cards: Card[], waitCompletion: boolean) {
         super();
         this.cardObjects = cards.map((card) =>
             findCardObject(card, run.cardObjects),
         );
+        this.waitCompletion = waitCompletion;
     }
 
     progress() {
-        // const movingCard = this.cardObjects.find(cardObject => cardObject?.isMoving);
-        // return Boolean(movingCard);
-        return false;
+        if (this.waitCompletion) {
+            const movingCard = this.cardObjects.find(
+                (cardObject) => cardObject?.isMoving,
+            );
+            return Boolean(movingCard);
+        } else {
+            return false;
+        }
     }
 }
 
@@ -40,5 +47,5 @@ export function executeMoveEffect(
             run.board.moveCard(card);
         }
     }
-    return new RunningMoveEffect(run, cards);
+    return new RunningMoveEffect(run, cards, effect.waitCompletion ?? false);
 }

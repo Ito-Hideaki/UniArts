@@ -9,7 +9,9 @@ import { executeMoveEffect } from "#effects/move";
 import { RunningShuffleEffect } from "#effects/shuffle";
 import {
     executeStartAttackingVisualCardEffect,
+    executeStartDefendingVisualCardEffect,
     executeStopVisualCardEffect,
+    type CardVisualEffectData,
 } from "#effects/cardvisualeffect";
 import { executeTimeoutEffect } from "#effects/timeout";
 import { ExhaustiveError } from "#util";
@@ -22,6 +24,7 @@ import {
     type InstStream,
     type MemoryKey,
     type MemoryValue,
+    type StartCardVisualEffectEffect,
 } from "./inst";
 import {
     fetchCards,
@@ -118,26 +121,37 @@ export class EffectExecutor {
                 }
                 return new DoneEffect();
             }
-            case "start_card_visual_effect":
+            case "start_card_visual_effect": {
+                const cards = getCardsFromSelector(
+                    effect.target,
+                    fullMemory,
+                    run.board,
+                );
                 switch (effect.effect) {
                     case "attacking": {
                         const damage = getNumber(effect.damage, fullMemory);
                         const power = getNumber(effect.power, fullMemory);
-                        const cards = getCardsFromSelector(
-                            effect.target,
-                            fullMemory,
-                            run.board,
-                        );
                         executeStartAttackingVisualCardEffect(
                             run,
                             effect,
                             cards,
+                            power,
                             damage,
+                        );
+                        break;
+                    }
+                    case "defending":
+                        const power = getNumber(effect.power, fullMemory);
+                        executeStartDefendingVisualCardEffect(
+                            run,
+                            effect,
+                            cards,
                             power,
                         );
-                    }
+                        break;
                 }
                 return new DoneEffect();
+            }
             case "stop_card_visual_effect": {
                 const cards = getCardsFromSelector(
                     effect.target,
