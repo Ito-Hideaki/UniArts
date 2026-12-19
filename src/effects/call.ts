@@ -25,7 +25,8 @@ class RunningCallEffect extends RunningEffect {
             : undefined;
         this.returnFunction = (value?: MemoryValue) => {
             if (saveTo) {
-                if (value) Memory.set(this.parentMemory, saveTo, value);
+                if (value !== undefined)
+                    Memory.set(this.parentMemory, saveTo, value);
             }
         };
 
