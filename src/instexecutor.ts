@@ -7,7 +7,10 @@ import { DoneEffect } from "#effects/done";
 import { RunningEffect } from "#effects/effect";
 import { executeMoveEffect } from "#effects/move";
 import { RunningShuffleEffect } from "#effects/shuffle";
-import { executeStartAttackingVisualCardEffect } from "#effects/startcardvisualeffect";
+import {
+    executeStartAttackingVisualCardEffect,
+    executeStopVisualCardEffect,
+} from "#effects/cardvisualeffect";
 import { executeTimeoutEffect } from "#effects/timeout";
 import { ExhaustiveError } from "#util";
 import {
@@ -135,6 +138,15 @@ export class EffectExecutor {
                     }
                 }
                 return new DoneEffect();
+            case "stop_card_visual_effect": {
+                const cards = getCardsFromSelector(
+                    effect.target,
+                    fullMemory,
+                    run.board,
+                );
+                executeStopVisualCardEffect(run, effect, cards);
+                return new DoneEffect();
+            }
             case "save_card":
                 const cardsToSave = getCardsFromSelector(
                     effect.value,

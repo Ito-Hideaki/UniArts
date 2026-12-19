@@ -1,5 +1,5 @@
 import type { Card, CardState } from "#abstracts/card";
-import type { CardVisualEffectData } from "#effects/startcardvisualeffect";
+import type { CardVisualEffectData } from "#effects/cardvisualeffect";
 
 export type MemoryEntry =
     | MemoryKey
@@ -71,7 +71,10 @@ export type MemoryKey = string;
 export type MemoryValue = Card[] | number[] | number;
 
 type AcceptableType =
-    number | string | boolean | { [k: string]: AcceptableType };
+    | number
+    | string
+    | boolean
+    | { [k: string]: AcceptableType };
 type EntryValue<T> = T extends number | boolean
     ? NumberEntry
     : T extends string
@@ -133,6 +136,11 @@ export type EffectType = {
     StartCardVisualEffect: StartCardVisualEffectEffect<
         keyof CardVisualEffectData
     >;
+    StopCardVisualEffect: {
+        type: "stop_card_visual_effect";
+        target: CardEntry;
+        effect: keyof CardVisualEffectData;
+    };
     SaveCard: {
         type: "save_card";
         value: CardSelectorEntry;
@@ -215,6 +223,7 @@ export function CategorizeInst(
         case "set_card_state":
         case "shuffle":
         case "start_card_visual_effect":
+        case "stop_card_visual_effect":
         case "test":
         case "timeout":
             return { category: "effect", inst: inst };

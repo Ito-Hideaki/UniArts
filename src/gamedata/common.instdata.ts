@@ -58,7 +58,11 @@ export const commonStream: { [k: string]: InstStream } = {
                 target: "defense",
                 to: { player: "target_p", key: "used" },
             },
-            { type: "timeout", duration: 500 },
+            {
+                type: "stop_card_visual_effect",
+                effect: "attacking",
+                target: "attacking_card",
+            },
         ],
     },
     damage: {

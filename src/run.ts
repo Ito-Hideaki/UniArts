@@ -7,6 +7,7 @@ import type { GameScene } from "./gamescene";
 import { EffectExecutor, InstStreamManager } from "./instexecutor";
 import { isMemoryNumber, type Memory } from "./instdecoder";
 import type { InstStream, MemoryKey } from "./inst";
+import type { CardVisualEffectEntity } from "#effects/cardvisualeffect";
 
 type PlayerPiles = { [k: string]: Pile };
 
@@ -26,6 +27,7 @@ export const Run = {
 export interface Run {
     pileObjects: Set<PileObject>;
     cardObjects: Set<CardObject>;
+    cardEffectEntities: Set<CardVisualEffectEntity>;
     piles: PlayerPiles[];
     board: Board;
     info: GameInfo;
@@ -59,6 +61,7 @@ export function startRun(scene: GameScene): Run {
         info,
         pileObjects: new Set(),
         cardObjects: new Set(),
+        cardEffectEntities: new Set(),
         piles,
         board,
         registeredStream,
