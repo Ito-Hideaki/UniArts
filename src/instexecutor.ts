@@ -311,7 +311,6 @@ export class RunningInstStream {
         const { category, inst } = CategorizeInst(
             this.stream.body[this.runningIndex],
         );
-        console.log(this.runningIndex, inst.type);
         if (category === "effect") {
             this.runningEffect = this.run.get
                 .effectExecutor()
