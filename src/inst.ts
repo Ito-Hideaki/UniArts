@@ -71,7 +71,10 @@ export type MemoryKey = string;
 export type MemoryValue = Card[] | number[] | number;
 
 type AcceptableType =
-    number | string | boolean | { [k: string]: AcceptableType };
+    | number
+    | string
+    | boolean
+    | { [k: string]: AcceptableType };
 type EntryValue<T> = T extends number | boolean
     ? NumberEntry
     : T extends string
@@ -178,6 +181,12 @@ export type ControlType = {
     Loop: {
         type: "loop";
     };
+    StateIteration: {
+        type: "state_iteration";
+        var: MemoryEntry;
+        initAs: NumberEntry;
+        until: NumberEntry;
+    };
     EndLoop: {
         type: "end_loop";
     };
@@ -232,6 +241,7 @@ export function CategorizeInst(
         case "if":
         case "jump":
         case "loop":
+        case "state_iteration":
         case "return":
             return { category: "control", inst: inst };
     }

@@ -341,9 +341,49 @@ export class RunningInstStream {
                     this.callInfo.return(returnValue);
                 }
                 return undefined;
-            case "loop":
+            case "loop": {
+                const nextInst = this.stream.body[this.runningIndex + 1];
+                if (nextInst.type === "state_iteration") {
+                    const statement = nextInst;
+                    const varKey = FullMemory.getKeyFromEntry(
+                        this.fullMemory,
+                        statement.var,
+                    );
+                    FullMemory.set(
+                        this.fullMemory,
+                        varKey,
+                        getNumber(statement.initAs, this.fullMemory),
+                    );
+                }
                 this.runningIndex++;
                 return this;
+            }
+            case "state_iteration": {
+                const loopIndex = this.runningIndex - 1;
+                const loop = this.stream.body[loopIndex];
+                if (loop.type !== "loop")
+                    throw "statement position is invalid; previous instruction is not loop";
+                const endloopIndex = findEndOfWrap(
+                    this.runningIndex,
+                    "end_loop",
+                    this.stream,
+                );
+                if (!endloopIndex) throw "unable to find the end of the loop";
+
+                const varKey = FullMemory.getKeyFromEntry(
+                    this.fullMemory,
+                    control.var,
+                );
+                if (
+                    getNumber(varKey, this.fullMemory) >=
+                    getNumber(control.until, this.fullMemory)
+                ) {
+                    this.runningIndex = endloopIndex + 1;
+                } else {
+                    this.runningIndex++;
+                }
+                return this;
+            }
             case "end_loop":
                 const beginningIndex = findBeginningOfWrap(
                     this.runningIndex,
@@ -352,7 +392,20 @@ export class RunningInstStream {
                 );
                 if (beginningIndex === undefined)
                     throw "unable to find the beginning of the loop";
-                this.runningIndex = beginningIndex;
+                const mayStatement = this.stream.body[beginningIndex + 1];
+                if (mayStatement.type === "state_iteration") {
+                    const statement = mayStatement;
+                    const varKey = FullMemory.getKeyFromEntry(
+                        this.fullMemory,
+                        statement.var,
+                    );
+                    FullMemory.set(
+                        this.fullMemory,
+                        varKey,
+                        getNumber(varKey, this.fullMemory) + 1,
+                    );
+                }
+                this.runningIndex = beginningIndex + 1;
                 return this;
             case "break":
                 if (

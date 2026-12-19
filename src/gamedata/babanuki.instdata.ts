@@ -3,27 +3,12 @@ import type { InstStream } from "#inst.ts";
 export const babanukiStream: { [k: string]: InstStream } = {
     deal_hands: {
         body: [
-            { type: "save_num", value: 0, key: "pi" },
             { type: "loop" },
-            { type: "save_num", value: 0, key: "i" },
+            { type: "state_iteration", var: "pi", initAs: 0, until: 2 },
             { type: "loop" },
-            { type: "save_num", key: "player", value: "pi" },
-            { type: "call", stream: "common.draw", params: ["player"] },
-
-            {
-                type: "save_num",
-                key: "i",
-                value: { type: "+", v1: "i", v2: 1 },
-            },
-            { type: "break", if: { type: "==", v1: "i", v2: 3 } },
+            { type: "state_iteration", var: "i", initAs: 0, until: 3 },
+            { type: "call", stream: "common.draw", params: ["pi"] },
             { type: "end_loop" },
-
-            {
-                type: "save_num",
-                key: "pi",
-                value: { type: "+", v1: "pi", v2: 1 },
-            },
-            { type: "break", if: { type: "==", v1: "pi", v2: 2 } },
             { type: "end_loop" },
         ],
     },
@@ -31,19 +16,15 @@ export const babanukiStream: { [k: string]: InstStream } = {
         body: [
             { type: "call", stream: "babanuki.deal_hands", params: [] },
             { type: "loop" },
-            { type: "save_num", value: 0, key: "r.current_player" },
             { type: "loop" },
+            {
+                type: "state_iteration",
+                var: "r.current_player",
+                initAs: 0,
+                until: 2,
+            },
             { type: "call", stream: "system.begin_turn", params: [] },
             { type: "call", stream: "system.play_from_hands", params: [] },
-            {
-                type: "save_num",
-                key: "r.current_player",
-                value: { type: "+", v1: "r.current_player", v2: 1 },
-            },
-            {
-                type: "break",
-                if: { type: "==", v1: "r.current_player", v2: 2 },
-            },
             { type: "end_loop" },
             { type: "end_loop" },
         ],

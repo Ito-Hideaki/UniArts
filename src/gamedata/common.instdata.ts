@@ -68,8 +68,13 @@ export const commonStream: { [k: string]: InstStream } = {
     damage: {
         paramAliases: ["target_p", "amount_num"],
         body: [
-            { type: "save_num", key: "i", value: 0 },
             { type: "loop" },
+            {
+                type: "state_iteration",
+                var: "i",
+                initAs: 0,
+                until: "amount_num",
+            },
             {
                 type: "save_card",
                 key: "used_cards",
@@ -95,12 +100,6 @@ export const commonStream: { [k: string]: InstStream } = {
                 target: "target",
                 to: { key: "discarded", player: "target_p" },
             },
-            {
-                type: "save_num",
-                key: "i",
-                value: { type: "+", v1: "i", v2: 1 },
-            },
-            { type: "break", if: { type: "==", v1: "i", v2: "amount_num" } },
             { type: "end_loop" },
             { type: "timeout", duration: 500 },
         ],
