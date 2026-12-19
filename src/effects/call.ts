@@ -2,7 +2,7 @@ import { RunningEffect } from "./effect";
 import { Run } from "#run";
 import type { EffectType, InstStream, MemoryValue } from "#inst";
 import { RunningInstStream, type CallInfo } from "#instexecutor";
-import { FullMemory, getStreamKey } from "#instdecoder";
+import { FullMemory, getStreamKey, Memory } from "#instdecoder";
 import { DoneEffect } from "./done";
 
 class RunningCallEffect extends RunningEffect {
@@ -24,7 +24,9 @@ class RunningCallEffect extends RunningEffect {
             ? FullMemory.getKeyFromEntry(context.fullMemory, effect.saveTo)
             : undefined;
         this.returnFunction = (value?: MemoryValue) => {
-            if (value && saveTo) this.parentMemory.set(saveTo, value);
+            if (saveTo) {
+                if (value) Memory.set(this.parentMemory, saveTo, value);
+            }
         };
 
         const callInfo: CallInfo = {
@@ -64,6 +66,14 @@ export function executeCallEffect(
 ): RunningEffect {
     const streamKey = getStreamKey(effect.stream, context.fullMemory);
     const stream = run.registeredStream.get(streamKey);
+
+    if (effect.saveTo) {
+        const key = FullMemory.getKeyFromEntry(
+            context.fullMemory,
+            effect.saveTo,
+        );
+        context.localMemory.delete(key);
+    }
     if (stream) {
         return new RunningCallEffect(effect, stream, context, run);
     } else {

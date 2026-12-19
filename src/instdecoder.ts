@@ -11,6 +11,17 @@ import type {
 } from "./inst";
 
 export type Memory = Map<MemoryKey, MemoryValue>;
+export const Memory = {
+    set: function (memory: Memory, key: MemoryKey, value: MemoryValue) {
+        const copied = Array.isArray(value) ? value.slice() : value;
+        memory.set(key, copied);
+    },
+    get: function (memory: Memory, key: MemoryKey) {
+        const raw = memory.get(key);
+        if (Array.isArray(raw)) return raw.slice();
+        else return raw;
+    },
+};
 export type FullMemory = {
     local: Memory;
     run: Memory;
@@ -26,29 +37,12 @@ export const FullMemory = {
                 return [entry.head, ...numbers].join(".");
         }
     },
-    getRaw: function (memory: FullMemory, keyEntry: MemoryEntry) {
-        const key = FullMemory.getKeyFromEntry(memory, keyEntry);
-        if (key.slice(0, 2) === "r.") {
-            return memory.run.get(key.slice(2));
-        } else {
-            return memory.local.get(key);
-        }
-    },
     get: function (memory: FullMemory, keyEntry: MemoryEntry) {
-        const raw = FullMemory.getRaw(memory, keyEntry);
-        if (Array.isArray(raw)) return raw.slice();
-        else return raw;
-    },
-    setDirectly: function (
-        memory: FullMemory,
-        keyEntry: MemoryEntry,
-        value: MemoryValue,
-    ) {
         const key = FullMemory.getKeyFromEntry(memory, keyEntry);
         if (key.slice(0, 2) === "r.") {
-            return memory.run.set(key.slice(2), value);
+            return Memory.get(memory.run, key.slice(2));
         } else {
-            return memory.local.set(key, value);
+            return Memory.get(memory.local, key);
         }
     },
     set: function (
@@ -56,8 +50,12 @@ export const FullMemory = {
         keyEntry: MemoryEntry,
         value: MemoryValue,
     ) {
-        const copied = Array.isArray(value) ? value.slice() : value;
-        FullMemory.setDirectly(memory, keyEntry, copied);
+        const key = FullMemory.getKeyFromEntry(memory, keyEntry);
+        if (key.slice(0, 2) === "r.") {
+            return Memory.set(memory.run, key.slice(2), value);
+        } else {
+            return Memory.set(memory.local, key, value);
+        }
     },
 };
 
