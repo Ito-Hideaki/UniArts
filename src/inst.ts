@@ -135,7 +135,7 @@ export type EffectType = {
         key: keyof CardState;
         saveTo: MemoryEntry;
     };
-    SetCardAttackDamage: SetCardStateEffect<keyof CardState>;
+    SetCardState: SetCardStateEffect<keyof CardState>;
     StartCardVisualEffect: StartCardVisualEffectEffect<
         keyof CardVisualEffectData
     >;
