@@ -5,11 +5,10 @@ export type CardMoveEvent = {
     card: Card;
     from?: Pile;
     to?: Pile;
-}
+};
 type CardMoveListener = (event: CardMoveEvent) => void;
 
 export class Board {
-
     cards: Set<Card> = new Set();
     piles;
     private scene;
@@ -43,15 +42,19 @@ export class Board {
         return this.piles[player] && this.piles[player][key];
     }
 
-    moveCard(card: Card, to?: { key: string, player?: number}) {
+    moveCard(card: Card, to?: { key: string; player?: number }) {
         const from = card.pile;
-        if(from) {
+        if (from) {
             const index = from.cards.indexOf(card);
-            if(index !== -1) from.cards.splice(index, 1);
+            if (index !== -1) from.cards.splice(index, 1);
         }
         const targetPlayer = to?.player ?? from?.pID;
-        const dest = (to !== undefined && targetPlayer !== undefined && this.getPile(to.key, targetPlayer)) || undefined;
-        if(dest && !dest.cards.includes(card)) dest.cards.push(card);
+        const dest =
+            (to !== undefined &&
+                targetPlayer !== undefined &&
+                this.getPile(to.key, targetPlayer)) ||
+            undefined;
+        if (dest && !dest.cards.includes(card)) dest.cards.push(card);
         card.pile = dest;
 
         this.scene.events.emit("cardmove", { card, from, to: dest });

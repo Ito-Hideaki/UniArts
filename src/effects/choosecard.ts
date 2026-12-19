@@ -18,19 +18,32 @@ class RunningChooseCardEffect extends RunningEffect {
     run;
     registeredClickListeners: (() => void)[] = [];
 
-    constructor(run: Run, effect: EffectType["ChooseCard"], context: RunningInstStream, cardObjects: CardObject[]) {
+    constructor(
+        run: Run,
+        effect: EffectType["ChooseCard"],
+        context: RunningInstStream,
+        cardObjects: CardObject[],
+    ) {
         super();
         this.effect = effect;
         this.cardObjects = cardObjects;
         this.context = context;
-        this.submitCardButton = run.getUI("submitCardButtons")[getNumber(effect.chooser, context.fullMemory)];
+        this.submitCardButton =
+            run.getUI("submitCardButtons")[
+                getNumber(effect.chooser, context.fullMemory)
+            ];
         this.scene = run.scene;
-        this.max = effect.max !== undefined ? getNumber(effect.max, context.fullMemory) : undefined;
+        this.max =
+            effect.max !== undefined
+                ? getNumber(effect.max, context.fullMemory)
+                : undefined;
         this.run = run;
 
-        for(const cardObject of cardObjects) {
+        for (const cardObject of cardObjects) {
             cardObject.selectable = true;
-            const listener = () => { this.onCardClick(cardObject); };
+            const listener = () => {
+                this.onCardClick(cardObject);
+            };
             this.registeredClickListeners.push(listener);
             cardObject.on("click", listener, this);
         }
@@ -40,13 +53,14 @@ class RunningChooseCardEffect extends RunningEffect {
     }
 
     onCardClick(cardObject: CardObject) {
-
         const nextSelected = !cardObject.selected;
-        if(nextSelected) {
+        if (nextSelected) {
             const canAddCard = this.max === undefined || this.max > 0;
-            if(canAddCard) {
-                const selectedQueueIsFull = this.max !== undefined && this.selectedCardQueue.length >= this.max;
-                if(selectedQueueIsFull) {
+            if (canAddCard) {
+                const selectedQueueIsFull =
+                    this.max !== undefined &&
+                    this.selectedCardQueue.length >= this.max;
+                if (selectedQueueIsFull) {
                     const unselected = this.selectedCardQueue.splice(0, 1);
                     unselected[0].selected = false;
                 }
@@ -61,19 +75,36 @@ class RunningChooseCardEffect extends RunningEffect {
     }
 
     onSubmit() {
-        if(this.selectedCardQueue.length >= 1) {
+        if (this.selectedCardQueue.length >= 1) {
             this.submitCardButton.job = "none";
-            this.scene.events.off("submit_card_button_clicked", this.onSubmit, this);
+            this.scene.events.off(
+                "submit_card_button_clicked",
+                this.onSubmit,
+                this,
+            );
             this.submitted = true;
 
-            const submittedCards = this.selectedCardQueue.map(cardObject => cardObject.card);
-            const keyToSubmit = FullMemory.getKeyFromEntry(this.context.fullMemory, this.effect.saveTo);
-            FullMemory.set(this.context.fullMemory, keyToSubmit, submittedCards);
+            const submittedCards = this.selectedCardQueue.map(
+                (cardObject) => cardObject.card,
+            );
+            const keyToSubmit = FullMemory.getKeyFromEntry(
+                this.context.fullMemory,
+                this.effect.saveTo,
+            );
+            FullMemory.set(
+                this.context.fullMemory,
+                keyToSubmit,
+                submittedCards,
+            );
 
             this.selectedCardQueue = [];
-            for(const cardObject of this.cardObjects) {
+            for (const cardObject of this.cardObjects) {
                 cardObject.selectable = false;
-                cardObject.off("click", this.registeredClickListeners.shift(), this);
+                cardObject.off(
+                    "click",
+                    this.registeredClickListeners.shift(),
+                    this,
+                );
             }
         }
     }
@@ -83,10 +114,17 @@ class RunningChooseCardEffect extends RunningEffect {
     }
 }
 
-export function executeChooseCardEffect(run: Run, effect: EffectType["ChooseCard"], context: RunningInstStream, cards: Card[]): RunningChooseCardEffect {
-    const cardObjects = cards.map(card => {
-        return findCardObject(card, run.cardObjects);
-    }).filter(obj => obj !== undefined);
+export function executeChooseCardEffect(
+    run: Run,
+    effect: EffectType["ChooseCard"],
+    context: RunningInstStream,
+    cards: Card[],
+): RunningChooseCardEffect {
+    const cardObjects = cards
+        .map((card) => {
+            return findCardObject(card, run.cardObjects);
+        })
+        .filter((obj) => obj !== undefined);
 
     return new RunningChooseCardEffect(run, effect, context, cardObjects);
 }

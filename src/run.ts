@@ -11,17 +11,17 @@ import type { InstStream, MemoryKey } from "./inst";
 type PlayerPiles = { [k: string]: Pile };
 
 export const Run = {
-    addPileObject: function(scene: Phaser.Scene, run: Run, pile: PileObject) {
+    addPileObject: function (scene: Phaser.Scene, run: Run, pile: PileObject) {
         scene.add.existing(pile);
         run.pileObjects.add(pile);
     },
-    progress: function(run: Run) {
+    progress: function (run: Run) {
         const instStreamManager = run.get.instStreamManager();
         instStreamManager.progress();
     },
-    getNumberState: function(run: Run, key: MemoryKey) {
+    getNumberState: function (run: Run, key: MemoryKey) {
         return isMemoryNumber(run.state.get(key));
-    }
+    },
 };
 export interface Run {
     pileObjects: Set<PileObject>;
@@ -45,9 +45,11 @@ export function startRun(scene: GameScene): Run {
         effectExecutor?: EffectExecutor;
     } = {};
     const info: GameInfo = {
-        playerNum: 2
+        playerNum: 2,
     };
-    const piles: PlayerPiles[] = new Array(info.playerNum).fill(0).map(() => { return {}; });
+    const piles: PlayerPiles[] = new Array(info.playerNum).fill(0).map(() => {
+        return {};
+    });
     const board = new Board(scene, piles);
     const state: Memory = new Map();
     state.set("current_player", 0);
@@ -62,17 +64,19 @@ export function startRun(scene: GameScene): Run {
         registeredStream,
         get: {
             instStreamManager: () => {
-                if(!getFrom.instStreamManager) throw "getFrom.instStreamManager is not initialized";
+                if (!getFrom.instStreamManager)
+                    throw "getFrom.instStreamManager is not initialized";
                 return getFrom.instStreamManager;
             },
             effectExecutor: () => {
-                if(!getFrom.effectExecutor) throw "getFrom.effectExecutor is not initialized";
+                if (!getFrom.effectExecutor)
+                    throw "getFrom.effectExecutor is not initialized";
                 return getFrom.effectExecutor;
             },
         },
         getUI: scene.getUI.bind(scene),
         state,
-        scene
+        scene,
     };
 
     getFrom.effectExecutor = new EffectExecutor(run);

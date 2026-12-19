@@ -3,7 +3,13 @@ import { Pile } from "#abstracts/pile";
 import { PileObject } from "#gameobjects/pileobject";
 import { LAYOUT } from "./layout";
 
-function createPilesX(scene: GameScene, center: { x: number; y: number }, scale: number, player: number, direction: 1 | -1) {
+function createPilesX(
+    scene: GameScene,
+    center: { x: number; y: number },
+    scale: number,
+    player: number,
+    direction: 1 | -1,
+) {
     function X(x: number) {
         return (x - center.x) * scale + center.x;
     }
@@ -16,7 +22,13 @@ function createPilesX(scene: GameScene, center: { x: number; y: number }, scale:
     deckObject.cardGap.y = -5;
 
     const hands = new Pile(player);
-    const handsObject = new PileObject(scene, hands, X(1200), Y(900), direction);
+    const handsObject = new PileObject(
+        scene,
+        hands,
+        X(1200),
+        Y(900),
+        direction,
+    );
     handsObject.cardGap.x = 100;
     handsObject.bottomAdjustment.x = 0.5;
 
@@ -25,7 +37,13 @@ function createPilesX(scene: GameScene, center: { x: number; y: number }, scale:
     usedObject.cardGap.y = -5;
 
     const discarded = new Pile(player);
-    const discardedObject = new PileObject(scene, discarded, X(500), Y(800), direction);
+    const discardedObject = new PileObject(
+        scene,
+        discarded,
+        X(500),
+        Y(800),
+        direction,
+    );
     discardedObject.cardGap.y = -5;
 
     const field = new Pile(player);
@@ -38,25 +56,25 @@ function createPilesX(scene: GameScene, center: { x: number; y: number }, scale:
             hands,
             used,
             discarded,
-            field
+            field,
         },
         pileObjects: {
             deck: deckObject,
             hands: handsObject,
             used: usedObject,
             discarded: discardedObject,
-            field: fieldObject
+            field: fieldObject,
         },
-    }
+    };
 }
 
 const boardCenter = {
     x: (LAYOUT.CANVAS_WIDTH + LAYOUT.PLAY.BOARD_LEFT) / 2,
-    y: LAYOUT.CANVAS_HEIGHT / 2
+    y: LAYOUT.CANVAS_HEIGHT / 2,
 };
 
 export function createPiles(scene: GameScene, player: number) {
-    if(player === 0) {
+    if (player === 0) {
         return createPilesX(scene, boardCenter, 1, 0, 1);
     } else {
         return createPilesX(scene, boardCenter, -1, 1, -1);

@@ -11,7 +11,9 @@ export class RunningMoveEffect extends RunningEffect {
 
     constructor(run: Run, cards: Card[]) {
         super();
-        this.cardObjects = cards.map(card => findCardObject(card, run.cardObjects));
+        this.cardObjects = cards.map((card) =>
+            findCardObject(card, run.cardObjects),
+        );
     }
 
     progress() {
@@ -21,12 +23,19 @@ export class RunningMoveEffect extends RunningEffect {
     }
 }
 
-export function executeMoveEffect(run: Run, effect: EffectType["Move"], context: RunningInstStream) {
+export function executeMoveEffect(
+    run: Run,
+    effect: EffectType["Move"],
+    context: RunningInstStream,
+) {
     const cards = fetchCards(effect.target, context.fullMemory);
-    for(const card of cards) {
-        if(effect.to) {
-            const player = effect.to.player !== undefined ? getNumber(effect.to.player, context.fullMemory) : undefined;
-            run.board.moveCard(card, { key: effect.to.key, player});
+    for (const card of cards) {
+        if (effect.to) {
+            const player =
+                effect.to.player !== undefined
+                    ? getNumber(effect.to.player, context.fullMemory)
+                    : undefined;
+            run.board.moveCard(card, { key: effect.to.key, player });
         } else {
             run.board.moveCard(card);
         }

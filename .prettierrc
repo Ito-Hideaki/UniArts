@@ -1,0 +1,13 @@
+{
+    "bracketSpacing": true,
+    "tabWidth": 4,
+    "trailingComma": "all",
+    "overrides": [
+        {
+            "files": ["**/*.html"],
+            "options": {
+                "tabWidth": 2
+            }
+        }
+    ]
+}

@@ -3,15 +3,14 @@ import Phaser from "phaser";
 export class ClickDetector {
     pressed: boolean = false;
 
-    constructor() {
-    }
+    constructor() {}
 
     onPointerDown() {
         this.pressed = true;
     }
 
     onPointerUp(): boolean {
-        if(this.pressed) {
+        if (this.pressed) {
             this.pressed = false;
             return true;
         }
@@ -28,13 +27,16 @@ export class ClickNotifier {
     onPointerUp: () => void;
     gameObject: Phaser.GameObjects.GameObject;
 
-    constructor(gameObject: Phaser.GameObjects.GameObject, listener: () => any) {
+    constructor(
+        gameObject: Phaser.GameObjects.GameObject,
+        listener: () => any,
+    ) {
         this.detector = new ClickDetector();
         this.gameObject = gameObject;
         const detector = this.detector;
         this.onPointerUp = () => {
             const clicked = detector.onPointerUp();
-            if(clicked) {
+            if (clicked) {
                 listener();
             }
         };
@@ -44,8 +46,16 @@ export class ClickNotifier {
     }
 
     removeEvents() {
-        this.gameObject.off("pointerdown", this.detector.onPointerDown, this.detector);
+        this.gameObject.off(
+            "pointerdown",
+            this.detector.onPointerDown,
+            this.detector,
+        );
         this.gameObject.off("pointerup", this.onPointerUp, this);
-        this.gameObject.off("pointerout", this.detector.onPointerOut, this.detector);
+        this.gameObject.off(
+            "pointerout",
+            this.detector.onPointerOut,
+            this.detector,
+        );
     }
 }

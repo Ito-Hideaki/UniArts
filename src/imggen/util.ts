@@ -12,6 +12,9 @@ export function loadImage(width: number, height: number, filePath: string) {
             document.body.removeChild(image);
             res(image);
         });
-        setTimeout(() => rej(new Error(`error: unable to load image "${filePath}"`)), 5000);
+        setTimeout(
+            () => rej(new Error(`error: unable to load image "${filePath}"`)),
+            5000,
+        );
     });
 }

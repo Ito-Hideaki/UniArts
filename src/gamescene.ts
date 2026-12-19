@@ -20,7 +20,7 @@ export class GameScene extends Phaser.Scene {
 
     private run: Run | undefined;
     ui: {
-        submitCardButtons?: SubmitCardButton[]
+        submitCardButtons?: SubmitCardButton[];
     } = {};
 
     preload() {
@@ -37,13 +37,20 @@ export class GameScene extends Phaser.Scene {
         });
         this.load.image("button", vPath("/image/button.png"));
         this.load.once("complete", () => addButtonTexture(this));
-        this.load.image("info_side_panel_bg", vPath("/image/info_side_panel_bg.svg"));
+        this.load.image(
+            "info_side_panel_bg",
+            vPath("/image/info_side_panel_bg.svg"),
+        );
     }
 
     create() {
-        this.ui.submitCardButtons = new Array(MAX_PLAYER_NUM).fill(0).map((_, pID) => {
-            return this.add.existing(new SubmitCardButton(this, [700, 400][pID]));
-        });
+        this.ui.submitCardButtons = new Array(MAX_PLAYER_NUM)
+            .fill(0)
+            .map((_, pID) => {
+                return this.add.existing(
+                    new SubmitCardButton(this, [700, 400][pID]),
+                );
+            });
         this.add.existing(new TurnDisplay(this));
         this.add.existing(new InfoSidePanel(this, 0, 0));
 
@@ -51,40 +58,46 @@ export class GameScene extends Phaser.Scene {
         this.run = run;
 
         run.piles.forEach((targetPlayerPiles, pID) => {
-            const { piles: sourcePlayerPiles, pileObjects } = createPiles(this, pID);
+            const { piles: sourcePlayerPiles, pileObjects } = createPiles(
+                this,
+                pID,
+            );
             Object.assign(targetPlayerPiles, sourcePlayerPiles);
-            for(const pileObject of Object.values(pileObjects)) {
+            for (const pileObject of Object.values(pileObjects)) {
                 Run.addPileObject(this, run, pileObject);
             }
         });
 
-        for(const key in commonStream) {
+        for (const key in commonStream) {
             run.registeredStream.set("common." + key, commonStream[key]);
         }
-        for(const key in systemStream) {
+        for (const key in systemStream) {
             run.registeredStream.set("system." + key, systemStream[key]);
         }
-        for(const key in CARD_DATA) {
+        for (const key in CARD_DATA) {
             const data = CARD_DATA[key];
-            for(const streamKey in data.stream) {
-                run.registeredStream.set(`${key}_${streamKey}`, data.stream[streamKey]);
+            for (const streamKey in data.stream) {
+                run.registeredStream.set(
+                    `${key}_${streamKey}`,
+                    data.stream[streamKey],
+                );
             }
         }
 
         this.input.keyboard?.on("keydown", (e: KeyboardEvent) => {
-            if(e.key.toLowerCase() === "k") {
+            if (e.key.toLowerCase() === "k") {
                 run.get.instStreamManager().executeStream({
                     body: [
                         {
                             type: "call",
                             stream: "system.start",
-                            params: []
-                        }
-                    ]
+                            params: [],
+                        },
+                    ],
                 });
             }
 
-            if(e.key.toLowerCase() === "r") {
+            if (e.key.toLowerCase() === "r") {
                 this.scene.start("game");
             }
         });
@@ -96,16 +109,16 @@ export class GameScene extends Phaser.Scene {
     }
 
     update() {
-        if(this.run) Run.progress(this.run);
+        if (this.run) Run.progress(this.run);
     }
 
     getRun() {
-        if(!this.run) throw "run is not set";
+        if (!this.run) throw "run is not set";
         return this.run;
     }
     getUI<T extends keyof GameScene["ui"]>(key: T) {
         const ui = this.ui[key];
-        if(!ui) {
+        if (!ui) {
             throw `scene UI ${key} is not initialized`;
         }
         return ui;

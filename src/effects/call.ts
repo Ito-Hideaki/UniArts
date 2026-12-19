@@ -3,6 +3,7 @@ import { Run } from "#run";
 import type { EffectType, InstStream, MemoryValue } from "#inst";
 import { RunningInstStream, type CallInfo } from "#instexecutor";
 import { FullMemory, getStreamKey } from "#instdecoder";
+import { DoneEffect } from "./done";
 
 class RunningCallEffect extends RunningEffect {
     subRunning: RunningInstStream;
@@ -10,30 +11,38 @@ class RunningCallEffect extends RunningEffect {
     private returnFunction;
     private run;
 
-    constructor(effect: EffectType["Call"], stream: InstStream, context: RunningInstStream, run: Run) {
+    constructor(
+        effect: EffectType["Call"],
+        stream: InstStream,
+        context: RunningInstStream,
+        run: Run,
+    ) {
         super();
         this.parentMemory = context.localMemory;
         this.run = run;
-        const saveTo = effect.saveTo ? FullMemory.getKeyFromEntry(context.fullMemory, effect.saveTo) : undefined;
+        const saveTo = effect.saveTo
+            ? FullMemory.getKeyFromEntry(context.fullMemory, effect.saveTo)
+            : undefined;
         this.returnFunction = (value?: MemoryValue) => {
-            if(value && saveTo) this.parentMemory.set(saveTo, value);
+            if (value && saveTo) this.parentMemory.set(saveTo, value);
         };
 
         const callInfo: CallInfo = {
-            params: effect.params.map(key => {
+            params: effect.params.map((key) => {
                 const value = FullMemory.get(context.fullMemory, key);
-                if(value === undefined) throw `there was no param value at ${key}`;
+                if (value === undefined)
+                    throw `there was no param value at ${key}`;
                 return value;
             }),
-            return: this.returnFunction
+            return: this.returnFunction,
         };
         this.subRunning = new RunningInstStream(this.run, stream, callInfo);
     }
 
     progress(): boolean {
-        while(true) {
+        while (true) {
             const result = this.subRunning.progress();
-                switch(result) {
+            switch (result) {
                 case 1:
                     break;
                 case 2:
@@ -48,13 +57,17 @@ class RunningCallEffect extends RunningEffect {
     }
 }
 
-export function executeCallEffect(run: Run, effect: EffectType["Call"], context: RunningInstStream): RunningCallEffect | false {
+export function executeCallEffect(
+    run: Run,
+    effect: EffectType["Call"],
+    context: RunningInstStream,
+): RunningEffect {
     const streamKey = getStreamKey(effect.stream, context.fullMemory);
     const stream = run.registeredStream.get(streamKey);
-    if(stream) {
+    if (stream) {
         return new RunningCallEffect(effect, stream, context, run);
     } else {
         console.error(`stream ${streamKey} was not found`);
-        return false;
+        return new DoneEffect();
     }
 }

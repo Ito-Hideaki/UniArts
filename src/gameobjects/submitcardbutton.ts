@@ -6,12 +6,11 @@ import { LAYOUT } from "./layout";
 
 const ButtonJobType = {
     None: "none",
-    Shiyou: "shiyou"
+    Shiyou: "shiyou",
 } as const;
-type ButtonJob = typeof ButtonJobType[keyof typeof ButtonJobType];
+type ButtonJob = (typeof ButtonJobType)[keyof typeof ButtonJobType];
 
 export class SubmitCardButton extends Phaser.GameObjects.Image {
-
     job: ButtonJob = "none";
     clickNotifier: ClickNotifier;
 
@@ -21,19 +20,25 @@ export class SubmitCardButton extends Phaser.GameObjects.Image {
         scene.events.on("update", this.update, this);
         this.setInteractive();
         this.clickNotifier = new ClickNotifier(this, this.onClick.bind(this));
-        this.once("destroy", () => {
-            this.clickNotifier.removeEvents();
-        }, this);
+        this.once(
+            "destroy",
+            () => {
+                this.clickNotifier.removeEvents();
+            },
+            this,
+        );
     }
 
     update() {
-        if(this.job === "none") {
+        if (this.job === "none") {
             this.setVisible(false);
         } else {
             this.setVisible(true);
-            this.setFrame({
-                "shiyou": "submit_card_button_shiyou"
-            }[this.job]);
+            this.setFrame(
+                {
+                    shiyou: "submit_card_button_shiyou",
+                }[this.job],
+            );
         }
     }
 

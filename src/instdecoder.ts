@@ -1,5 +1,14 @@
 import type { Card } from "#abstracts/card";
-import type { BinaryExpressionType, MemoryEntry, MemoryKey, MemoryValue, NumberEntry, NumbersEntry, StreamEntry, UnaryExpressionType } from "./inst";
+import type {
+    BinaryExpressionType,
+    MemoryEntry,
+    MemoryKey,
+    MemoryValue,
+    NumberEntry,
+    NumbersEntry,
+    StreamEntry,
+    UnaryExpressionType,
+} from "./inst";
 
 export type Memory = Map<MemoryKey, MemoryValue>;
 export type FullMemory = {
@@ -8,56 +17,66 @@ export type FullMemory = {
 };
 export const FullMemory = {
     getKeyFromEntry(memory: FullMemory, entry: MemoryEntry): MemoryKey {
-        if(typeof entry === "string") return entry;
-        switch(entry.type) {
+        if (typeof entry === "string") return entry;
+        switch (entry.type) {
             case "nest":
-                const numbers = entry.keys.map(keyEntry => getNumber(keyEntry, memory));
+                const numbers = entry.keys.map((keyEntry) =>
+                    getNumber(keyEntry, memory),
+                );
                 return [entry.head, ...numbers].join(".");
         }
     },
-    getRaw: function(memory: FullMemory, keyEntry: MemoryEntry) {
+    getRaw: function (memory: FullMemory, keyEntry: MemoryEntry) {
         const key = FullMemory.getKeyFromEntry(memory, keyEntry);
-        if(key.slice(0, 2) === "r.") {
+        if (key.slice(0, 2) === "r.") {
             return memory.run.get(key.slice(2));
         } else {
             return memory.local.get(key);
         }
     },
-    get: function(memory: FullMemory, keyEntry: MemoryEntry) {
+    get: function (memory: FullMemory, keyEntry: MemoryEntry) {
         const raw = FullMemory.getRaw(memory, keyEntry);
-        if(Array.isArray(raw)) return raw.slice();
+        if (Array.isArray(raw)) return raw.slice();
         else return raw;
     },
-    setDirectly: function(memory: FullMemory, keyEntry: MemoryEntry, value: MemoryValue) {
+    setDirectly: function (
+        memory: FullMemory,
+        keyEntry: MemoryEntry,
+        value: MemoryValue,
+    ) {
         const key = FullMemory.getKeyFromEntry(memory, keyEntry);
-        if(key.slice(0, 2) === "r.") {
+        if (key.slice(0, 2) === "r.") {
             return memory.run.set(key.slice(2), value);
         } else {
             return memory.local.set(key, value);
         }
     },
-    set: function(memory: FullMemory, keyEntry: MemoryEntry, value: MemoryValue) {
+    set: function (
+        memory: FullMemory,
+        keyEntry: MemoryEntry,
+        value: MemoryValue,
+    ) {
         const copied = Array.isArray(value) ? value.slice() : value;
         FullMemory.setDirectly(memory, keyEntry, copied);
-    }
+    },
 };
 
 export function isMemoryCards(raw: MemoryValue | undefined): Card[] {
     if (!Array.isArray(raw)) throw "value is not array";
-    const filtered = raw.filter(value => typeof value === "object");
-    if(filtered.length !== raw.length) throw "value is not object array";
+    const filtered = raw.filter((value) => typeof value === "object");
+    if (filtered.length !== raw.length) throw "value is not object array";
     return filtered;
-};
+}
 
 export function isMemoryNumArray(raw: MemoryValue | undefined): number[] {
     if (!Array.isArray(raw)) throw "value is not array";
-    const filtered = raw.filter(value => typeof value === "number");
-    if(filtered.length !== raw.length) throw "value is not number array";
+    const filtered = raw.filter((value) => typeof value === "number");
+    if (filtered.length !== raw.length) throw "value is not number array";
     return filtered;
 }
 
 export function isMemoryNumber(raw: MemoryValue | undefined): number {
-    if(typeof raw !== "number") throw "value is not number";
+    if (typeof raw !== "number") throw "value is not number";
     return raw;
 }
 
@@ -69,7 +88,6 @@ function getCardsFromMemory(key: MemoryKey, memory: FullMemory): Card[] {
 function getNumbersFromMemory(key: MemoryKey, memory: FullMemory): number[] {
     const raw = FullMemory.get(memory, key);
     return isMemoryNumArray(raw);
-
 }
 
 function getNumberFromMemory(key: MemoryKey, memory: FullMemory): number {
@@ -84,28 +102,32 @@ export const fetchNumArray = getNumbersFromMemory;
 export function getNumArray(entry: NumbersEntry, memory: FullMemory): number[] {
     if (typeof entry === "string") {
         return fetchNumArray(entry, memory);
-    } else if(Array.isArray(entry)) {
-        return entry.map(numEntry => getNumber(numEntry, memory));
+    } else if (Array.isArray(entry)) {
+        return entry.map((numEntry) => getNumber(numEntry, memory));
     } else {
-        switch(entry.type) {
+        switch (entry.type) {
             case "at":
                 const source = getNumArray(entry.source, memory);
                 const index = getNumber(entry.index, memory);
                 const result = source.at(index);
-                if(result === undefined) throw "index is not valid";
+                if (result === undefined) throw "index is not valid";
                 return [result];
         }
     }
 }
 
 function doUnaryOperation(type: UnaryExpressionType, v: number): number {
-    switch(type) {
+    switch (type) {
         case "!":
             return v ? 0 : 1;
     }
 }
-function dobinaryOperation(type: BinaryExpressionType, v1: number, v2: number): number {
-    switch(type) {
+function dobinaryOperation(
+    type: BinaryExpressionType,
+    v1: number,
+    v2: number,
+): number {
+    switch (type) {
         case "+":
             return v1 + v2;
         case "==":
@@ -113,9 +135,9 @@ function dobinaryOperation(type: BinaryExpressionType, v1: number, v2: number): 
     }
 }
 export function getNumber(entry: NumberEntry, memory: FullMemory): number {
-    if(typeof entry === "string") return fetchNumber(entry, memory);
-    if(typeof entry === "number") return entry;
-    switch(entry.type) {
+    if (typeof entry === "string") return fetchNumber(entry, memory);
+    if (typeof entry === "number") return entry;
+    switch (entry.type) {
         case "cards_length":
             const cards = fetchCards(entry.source, memory);
             return cards.length;
@@ -123,16 +145,21 @@ export function getNumber(entry: NumberEntry, memory: FullMemory): number {
             return doUnaryOperation(entry.type, getNumber(entry.v, memory));
         case "+":
         case "==":
-            return dobinaryOperation(entry.type, getNumber(entry.v1, memory), getNumber(entry.v2, memory));
+            return dobinaryOperation(
+                entry.type,
+                getNumber(entry.v1, memory),
+                getNumber(entry.v2, memory),
+            );
     }
 }
 
 export function getStreamKey(entry: StreamEntry, memory: FullMemory): string {
-    if(typeof entry === "object") {
-        switch(entry.type) {
+    if (typeof entry === "object") {
+        switch (entry.type) {
             case "card_stream":
                 const card = fetchCards(entry.card, memory).at(0);
-                if(!card) throw "error: card to refer stream from was not found";
+                if (!card)
+                    throw "error: card to refer stream from was not found";
                 return `${card.info.id}_${entry.stream}`;
             default:
                 return FullMemory.getKeyFromEntry(memory, entry);

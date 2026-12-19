@@ -18,7 +18,11 @@ class RunningTimeoutEffect extends RunningEffect {
     }
 }
 
-export function executeTimeoutEffect(run: Run, effect: EffectType["Timeout"], context: RunningInstStream): RunningTimeoutEffect | false {
+export function executeTimeoutEffect(
+    run: Run,
+    effect: EffectType["Timeout"],
+    context: RunningInstStream,
+): RunningTimeoutEffect {
     const duration = getNumber(effect.duration, context.fullMemory);
     return new RunningTimeoutEffect(run, duration);
 }

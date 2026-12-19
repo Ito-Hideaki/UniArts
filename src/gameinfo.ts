@@ -1,3 +1,3 @@
 export type GameInfo = {
-    playerNum: number
+    playerNum: number;
 };

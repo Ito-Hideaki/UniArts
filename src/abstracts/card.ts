@@ -8,18 +8,18 @@ export interface CardInfo {
     imageFrame: string;
     stream: {
         [k in TriggerString]?: string;
-    }
+    };
 }
 
 export type CardState = {
     isFront: boolean;
     attackPower: number;
     attackDamage: number;
-}
+};
 
 export type Card = {
     info: CardInfo;
     board: Board;
     pile?: Pile;
     state: CardState;
-}
+};

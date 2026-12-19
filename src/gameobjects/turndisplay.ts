@@ -14,7 +14,10 @@ export class TurnDisplay extends Phaser.GameObjects.Image {
     }
 
     update() {
-        const currentPlayer = Run.getNumberState(this.scene.getRun(), "current_player");
+        const currentPlayer = Run.getNumberState(
+            this.scene.getRun(),
+            "current_player",
+        );
         this.setFrame(currentPlayer === 0 ? "you" : "opponent");
     }
 }

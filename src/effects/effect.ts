@@ -1,6 +1,5 @@
 export class RunningEffect {
-    constructor() {
-    }
+    constructor() {}
 
     /** @return if it's still running or not */
     progress(): boolean {

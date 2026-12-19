@@ -7,7 +7,11 @@ import Phaser from "phaser";
 
 export class RunningShuffleEffect extends RunningEffect {
     pile;
-    constructor(effect: EffectType["Shuffle"], run: Run, context: RunningInstStream) {
+    constructor(
+        effect: EffectType["Shuffle"],
+        run: Run,
+        context: RunningInstStream,
+    ) {
         super();
         this.pile = getPile(run, context.fullMemory, effect.pile);
         Phaser.Utils.Array.Shuffle(this.pile.cards);

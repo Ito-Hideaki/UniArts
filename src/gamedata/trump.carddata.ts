@@ -12,7 +12,7 @@ const suits = [
     { id: "d", name: "ダイヤ" },
     { id: "c", name: "クラブ" },
 ] as const;
-export type Suit = typeof suits[number]["id"];
+export type Suit = (typeof suits)[number]["id"];
 
 const ranks = [
     { id: "A", name: "A" },
@@ -31,8 +31,8 @@ const ranks = [
 ] as const;
 
 const cardInfos: CardInfo[] = [
-    ...suits.flatMap(suit =>
-        ranks.map(rank => {
+    ...suits.flatMap((suit) =>
+        ranks.map((rank) => {
             const id = `${suit.id}${rank.id}`;
             return {
                 id,
@@ -42,7 +42,7 @@ const cardInfos: CardInfo[] = [
             };
         }),
     ),
-    ...["joker1", "joker2"].map(id => ({
+    ...["joker1", "joker2"].map((id) => ({
         id,
         name: "ジョーカー",
         imageFrame: id,
@@ -51,5 +51,5 @@ const cardInfos: CardInfo[] = [
 ];
 
 export const TRUMP_CARD_DATA: { [k: string]: CardData } = Object.fromEntries(
-    cardInfos.map(info => [info.id, { info, stream: {} }] as const),
+    cardInfos.map((info) => [info.id, { info, stream: {} }] as const),
 );

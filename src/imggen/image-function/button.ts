@@ -4,7 +4,6 @@ const w = 200;
 const h = 100;
 
 async function generate(ctx: CanvasRenderingContext2D, _: string) {
-
     const bg = ctx.createLinearGradient(0, 0, 0, h);
     bg.addColorStop(0, "#739abb");
     bg.addColorStop(0.05, "#6a92b6");
@@ -21,7 +20,6 @@ async function generate(ctx: CanvasRenderingContext2D, _: string) {
     ctx.fillStyle = horizontal;
     ctx.globalCompositeOperation = "multiply";
     ctx.fillRect(0, 0, w, h);
-
 
     ctx.globalCompositeOperation = "source-over";
     ctx.fillStyle = "#fff";
