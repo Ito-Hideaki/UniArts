@@ -1,4 +1,4 @@
-import type { InstStream } from "#inst.ts";
+import type { InstStream } from "#inst/inst";
 
 export const babanukiStream: { [k: string]: InstStream } = {
     deal_hands: {

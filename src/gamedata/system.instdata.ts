@@ -1,4 +1,4 @@
-import type { InstStream } from "#inst";
+import type { InstStream } from "#inst/inst";
 
 export const systemStream: { [k: string]: InstStream } = {
     start: {

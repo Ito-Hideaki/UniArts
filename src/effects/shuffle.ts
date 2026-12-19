@@ -1,5 +1,5 @@
-import type { EffectType } from "#inst";
-import type { RunningInstStream } from "#instexecutor";
+import type { EffectType } from "#inst/inst";
+import type { RunningInstStream } from "#inst/instexecutor";
 import type { Run } from "#run";
 import { RunningEffect } from "./effect";
 import { getPile } from "./getpile";

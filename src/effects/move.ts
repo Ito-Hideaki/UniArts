@@ -2,9 +2,9 @@ import { RunningEffect } from "./effect";
 import { Run } from "#run";
 import type { Card } from "#abstracts/card";
 import { findCardObject } from "#gameobjects/cardobject";
-import { fetchCards, getNumber } from "#instdecoder";
-import type { EffectType } from "#inst";
-import type { RunningInstStream } from "#instexecutor";
+import { fetchCards, getNumber } from "#inst/instdecoder";
+import type { EffectType } from "#inst/inst";
+import type { RunningInstStream } from "#inst/instexecutor";
 
 export class RunningMoveEffect extends RunningEffect {
     cardObjects;

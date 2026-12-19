@@ -1,5 +1,5 @@
 import { Run } from "#run";
-import { type EffectType, type StartCardVisualEffectEffect } from "#inst";
+import { type EffectType, type StartCardVisualEffectEffect } from "#inst/inst";
 import { type Card } from "#abstracts/card";
 import { CardObject, findCardObject } from "#gameobjects/cardobject";
 import { AttackInfo, DefenseInfo } from "#gameobjects/attackinfo";

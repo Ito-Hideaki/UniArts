@@ -31,7 +31,7 @@ import {
     getStreamKey,
 } from "./instdecoder";
 import { type Memory, FullMemory } from "./instdecoder";
-import type { Run } from "./run";
+import type { Run } from "../run";
 
 export type CallInfo = {
     params: MemoryValue[];

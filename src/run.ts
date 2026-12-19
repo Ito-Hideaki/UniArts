@@ -4,9 +4,9 @@ import type { GameInfo } from "./gameinfo";
 import type { CardObject } from "#gameobjects/cardobject";
 import type { PileObject } from "#gameobjects/pileobject";
 import type { GameScene } from "./gamescene";
-import { EffectExecutor, InstStreamManager } from "./instexecutor";
-import { isMemoryNumber, type Memory } from "./instdecoder";
-import type { InstStream, MemoryKey } from "./inst";
+import { EffectExecutor, InstStreamManager } from "./inst/instexecutor";
+import { isMemoryNumber, type Memory } from "./inst/instdecoder";
+import type { InstStream, MemoryKey } from "./inst/inst";
 import type { CardVisualEffectEntity } from "#effects/cardvisualeffect";
 
 type PlayerPiles = { [k: string]: Pile };

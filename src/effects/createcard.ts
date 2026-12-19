@@ -1,9 +1,9 @@
 import { Run } from "#run";
 import type { Card } from "#abstracts/card";
 import { CardObject } from "#gameobjects/cardobject";
-import type { EffectType } from "#inst";
-import type { RunningInstStream } from "#instexecutor";
-import { FullMemory, getNumber } from "#instdecoder";
+import type { EffectType } from "#inst/inst";
+import type { RunningInstStream } from "#inst/instexecutor";
+import { FullMemory, getNumber } from "#inst/instdecoder";
 import { CARD_DATA } from "#gamedata/carddata";
 import { DoneEffect } from "./done";
 

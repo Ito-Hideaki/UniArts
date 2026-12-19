@@ -1,5 +1,5 @@
 import type { CardInfo } from "#abstracts/card";
-import type { InstStream } from "#inst";
+import type { InstStream } from "#inst/inst";
 import { TRUMP_CARD_DATA } from "./trump.carddata";
 
 interface CardData {
@@ -32,6 +32,9 @@ export const CARD_DATA: { [k: string]: CardData } = {
                         params: ["enemy_p", "damage_num"],
                     },
                 ],
+            },
+            defendable: {
+                body: [{ type: "return", value: 0 }],
             },
         },
     },

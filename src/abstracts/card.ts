@@ -1,7 +1,7 @@
 import type { Board } from "./board";
 import type { Pile } from "./pile";
 
-export type TriggerString = "onUse";
+export type TriggerString = "onUse" | "onDefend" | "defendable";
 export interface CardInfo {
     id: string;
     name: string;
@@ -13,8 +13,6 @@ export interface CardInfo {
 
 export type CardState = {
     isFront: boolean;
-    attackPower: number;
-    attackDamage: number;
 };
 
 export type Card = {

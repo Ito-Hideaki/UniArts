@@ -1,8 +1,8 @@
 import { RunningEffect } from "./effect";
 import { Run } from "#run";
-import type { EffectType } from "#inst";
-import { RunningInstStream } from "#instexecutor";
-import { getNumber } from "#instdecoder";
+import type { EffectType } from "#inst/inst";
+import { RunningInstStream } from "#inst/instexecutor";
+import { getNumber } from "#inst/instdecoder";
 
 class RunningTimeoutEffect extends RunningEffect {
     expired = false;

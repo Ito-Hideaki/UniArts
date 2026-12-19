@@ -1,5 +1,5 @@
 import type { CardInfo } from "#abstracts/card";
-import type { InstStream } from "#inst";
+import type { InstStream } from "#inst/inst";
 
 interface CardData {
     info: CardInfo;
