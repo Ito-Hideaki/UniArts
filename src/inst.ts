@@ -71,10 +71,7 @@ export type MemoryKey = string;
 export type MemoryValue = Card[] | number[] | number;
 
 type AcceptableType =
-    | number
-    | string
-    | boolean
-    | { [k: string]: AcceptableType };
+    number | string | boolean | { [k: string]: AcceptableType };
 type EntryValue<T> = T extends number | boolean
     ? NumberEntry
     : T extends string
