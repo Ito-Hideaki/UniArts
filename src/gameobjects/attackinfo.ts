@@ -9,10 +9,16 @@ export class AttackInfo extends Phaser.GameObjects.Text {
         damage: number,
     ) {
         const text = `PW: ${power}\nDM: ${damage}`;
-        super(scene, cardObject.x, cardObject.y, text, {
-            color: "red",
-            font: "bold 50px serif",
-        });
-        this.setOrigin(-1, 0.5);
+        super(
+            scene,
+            cardObject.x + cardObject.direction * 200,
+            cardObject.y,
+            text,
+            {
+                color: "red",
+                font: "bold 50px serif",
+            },
+        );
+        this.setOrigin(0.5, 0.5);
     }
 }
