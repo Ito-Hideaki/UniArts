@@ -19,7 +19,7 @@ export type CardVisualEffectEntity = {
 
 export function executeStartAttackingVisualCardEffect(
     run: Run,
-    effect: StartCardVisualEffectEffect<"attacking">,
+    _: StartCardVisualEffectEffect<"attacking">,
     cards: Card[],
     power: number,
     damage: number,
