@@ -11,7 +11,6 @@ import {
     executeStartAttackingVisualCardEffect,
     executeStartDefendingVisualCardEffect,
     executeStopVisualCardEffect,
-    type CardVisualEffectData,
 } from "#effects/cardvisualeffect";
 import { executeTimeoutEffect } from "#effects/timeout";
 import { ExhaustiveError } from "#util";
@@ -24,7 +23,6 @@ import {
     type InstStream,
     type MemoryKey,
     type MemoryValue,
-    type StartCardVisualEffectEffect,
 } from "./inst";
 import {
     fetchCards,
@@ -349,9 +347,10 @@ export class RunningInstStream {
                 }
             case "return":
                 if (this.callInfo) {
-                    const returnValue = control.return
-                        ? this.localMemory.get(control.return)
-                        : undefined;
+                    const returnValue: MemoryValue | undefined =
+                        typeof control.value === "string"
+                            ? FullMemory.get(this.fullMemory, control.value)
+                            : control.value;
                     this.callInfo.return(returnValue);
                 }
                 return undefined;

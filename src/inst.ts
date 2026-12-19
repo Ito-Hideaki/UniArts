@@ -179,7 +179,7 @@ export type ControlType = {
     };
     Return: {
         type: "return";
-        return?: MemoryKey;
+        value?: MemoryKey | number;
     };
     Loop: {
         type: "loop";
