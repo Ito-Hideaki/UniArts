@@ -72,6 +72,7 @@ export class CardObject extends Phaser.GameObjects.Image {
     direction: 1 | -1 = 1;
     relativeDepth = 0;
     clickNotifier;
+    darkenColorMatrix;
     run: Run;
 
     constructor(run: Run, card: Card) {
@@ -81,6 +82,9 @@ export class CardObject extends Phaser.GameObjects.Image {
 
         this.setOrigin(0.5, 0.5);
         this.setScale(2);
+        this.enableFilters();
+        this.darkenColorMatrix = this.filters?.internal.addColorMatrix();
+        this.darkenColorMatrix?.colorMatrix.brightness(0.75);
 
         run.scene.events.on("update", this.update, this);
 
@@ -113,6 +117,12 @@ export class CardObject extends Phaser.GameObjects.Image {
         if (!this.selectable) this.selected = false;
 
         this.updateFrame();
+
+        if (this.darkenColorMatrix) {
+            const isDarkened =
+                !!this.run.exoListener.submitCards && !this.selectable;
+            this.darkenColorMatrix.active = isDarkened;
+        }
 
         const pileObject = this.getPileObject();
 

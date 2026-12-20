@@ -5,6 +5,9 @@ import { CardObject, findCardObject } from "#gameobjects/cardobject";
 import type { EffectType } from "#inst/inst";
 import type { RunningInstStream } from "#inst/instexecutor";
 import { FullMemory, getNumber } from "#inst/instdecoder";
+import { ExoObject } from "#exolistener";
+
+export type SubmitCardsExoListener = () => void;
 
 class RunningChooseCardEffect extends RunningEffect {
     submitted = false;
@@ -49,7 +52,7 @@ class RunningChooseCardEffect extends RunningEffect {
         }
 
         this.submitCardButton.job = "shiyou";
-        this.scene.events.on("submit_card_button_click", this.onSubmit, this);
+        ExoObject.addSubmitCard(run.exoListener, this.onSubmit.bind(this));
     }
 
     onCardClick(cardObject: CardObject) {
@@ -77,11 +80,6 @@ class RunningChooseCardEffect extends RunningEffect {
     onSubmit() {
         if (this.selectedCardQueue.length >= 1) {
             this.submitCardButton.job = "none";
-            this.scene.events.off(
-                "submit_card_button_clicked",
-                this.onSubmit,
-                this,
-            );
             this.submitted = true;
 
             const submittedCards = this.selectedCardQueue.map(
@@ -106,6 +104,11 @@ class RunningChooseCardEffect extends RunningEffect {
                     this,
                 );
             }
+        } else {
+            ExoObject.addSubmitCard(
+                this.run.exoListener,
+                this.onSubmit.bind(this),
+            );
         }
     }
 

@@ -3,6 +3,8 @@ import type { GameScene } from "#gamescene";
 import { ClickNotifier } from "./clickdetector";
 import { RENDERING_DEPTH } from "./depth";
 import { LAYOUT } from "./layout";
+import type { Run } from "#run";
+import { ExoObject } from "#exolistener";
 
 const ButtonJobType = {
     None: "none",
@@ -13,9 +15,11 @@ type ButtonJob = (typeof ButtonJobType)[keyof typeof ButtonJobType];
 export class SubmitCardButton extends Phaser.GameObjects.Image {
     job: ButtonJob = "none";
     clickNotifier: ClickNotifier;
+    run;
 
-    constructor(scene: GameScene, y: number) {
+    constructor(scene: GameScene, run: Run, y: number) {
         super(scene, LAYOUT.CANVAS_WIDTH - 200, y, "button");
+        this.run = run;
         this.setDepth(RENDERING_DEPTH.UI);
         scene.events.on("update", this.update, this);
         this.setInteractive();
@@ -43,6 +47,6 @@ export class SubmitCardButton extends Phaser.GameObjects.Image {
     }
 
     onClick() {
-        this.scene.events.emit("submit_card_button_click");
+        ExoObject.activateSubmitCard(this.run.exoListener);
     }
 }

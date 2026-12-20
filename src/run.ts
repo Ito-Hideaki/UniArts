@@ -9,6 +9,7 @@ import { InstStreamManager } from "./inst/instexecutor";
 import { isMemoryNumber, type Memory } from "./inst/instdecoder";
 import type { InstStream, MemoryKey } from "./inst/inst";
 import type { CardVisualEffectEntity } from "#effects/cardvisualeffect";
+import type { ExoObject } from "#exolistener";
 
 type PlayerPiles = { [k: string]: Pile };
 
@@ -37,6 +38,8 @@ export interface Run {
         effectExecutor: () => EffectExecutor;
     };
     getUI: GameScene["getUI"];
+    /** Explicit One and Only Listener */
+    exoListener: ExoObject;
     state: Memory;
     scene: Phaser.Scene;
     registeredStream: Map<string, InstStream>;
@@ -77,6 +80,9 @@ export function startRun(scene: GameScene): Run {
                     throw "getFrom.effectExecutor is not initialized";
                 return getFrom.effectExecutor;
             },
+        },
+        exoListener: {
+            submitCards: undefined,
         },
         getUI: scene.getUI.bind(scene),
         state,

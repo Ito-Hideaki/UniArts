@@ -48,13 +48,6 @@ export class GameScene extends Phaser.Scene {
 
     create() {
         this.add.existing(new Background(this));
-        this.ui.submitCardButtons = new Array(MAX_PLAYER_NUM)
-            .fill(0)
-            .map((_, pID) => {
-                return this.add.existing(
-                    new SubmitCardButton(this, [700, 400][pID]),
-                );
-            });
         this.add.existing(new TurnDisplay(this));
         this.add.existing(new InfoSidePanel(this, 0, 0));
 
@@ -71,6 +64,14 @@ export class GameScene extends Phaser.Scene {
                 Run.addPileObject(this, run, pileObject);
             }
         });
+
+        this.ui.submitCardButtons = new Array(MAX_PLAYER_NUM)
+            .fill(0)
+            .map((_, pID) => {
+                return this.add.existing(
+                    new SubmitCardButton(this, run, [700, 400][pID]),
+                );
+            });
 
         for (const key in commonStream) {
             run.registeredStream.set("common." + key, commonStream[key]);
