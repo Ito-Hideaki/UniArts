@@ -73,6 +73,13 @@ function getCardsFromSelector(
             const at = sourceCards.at(index);
             return at !== undefined ? [at] : [];
         }
+        case "or": {
+            const arrays = selector.source.map((entry) =>
+                getCardsFromSelector(entry, memory, board),
+            );
+            const set = new Set<Card>(arrays.flat());
+            return [...set];
+        }
         default:
             throw new ExhaustiveError(selector);
     }

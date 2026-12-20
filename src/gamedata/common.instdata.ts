@@ -27,6 +27,12 @@ export const commonStream: { [k: string]: InstStream } = {
             },
             {
                 type: "save_card",
+                value: { type: "or", source: [] },
+                key: "defense",
+            },
+            { type: "loop" },
+            {
+                type: "save_card",
                 key: "enemy_hands",
                 value: {
                     type: "pile",
@@ -46,14 +52,27 @@ export const commonStream: { [k: string]: InstStream } = {
                 type: "choose_card",
                 chooser: "target_p",
                 target: "defendable_enemy_hands",
-                saveTo: "defense",
+                max: 1,
+                saveTo: "picked_defense",
+            },
+            {
+                type: "break",
+                if: {
+                    type: "!",
+                    v: { type: "cards_length", source: "picked_defense" },
+                },
+            },
+            {
+                type: "save_card",
+                key: "defense",
+                value: { type: "or", source: ["defense", "picked_defense"] },
             },
             {
                 type: "move",
-                target: "defense",
+                target: "picked_defense",
                 to: { player: "target_p", key: "field" },
-                waitCompletion: true,
             },
+            { type: "end_loop" },
             {
                 type: "start_card_visual_effect",
                 effect: "defending",

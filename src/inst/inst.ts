@@ -73,6 +73,10 @@ export type SelectorType = {
         source: CardSelectorEntry;
         evaluator: NumbersEntry;
     };
+    Or: {
+        type: "or";
+        source: CardSelectorEntry[];
+    };
 };
 
 export type Selector = SelectorType[keyof SelectorType];
