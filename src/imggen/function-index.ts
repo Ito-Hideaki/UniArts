@@ -7,6 +7,7 @@ const fileNames = [
     "cardsheet",
     "trumppattern",
     "imagecardpattern",
+    "grid",
 ];
 
 export async function getIndex() {

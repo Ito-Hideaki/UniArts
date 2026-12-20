@@ -10,6 +10,7 @@ import { CARD_DATA } from "#gamedata/carddata";
 import { InfoSidePanel } from "#gameobjects/infosidepanel";
 import { commonStream } from "#gamedata/common.instdata";
 import { systemStream } from "#gamedata/system.instdata";
+import { Background } from "#gameobjects/background";
 
 const MAX_PLAYER_NUM = 2;
 
@@ -24,6 +25,8 @@ export class GameScene extends Phaser.Scene {
     } = {};
 
     preload() {
+        this.load.image("grid_rb", vPath("/image/grid_rb.png"));
+        this.load.image("grid_gray", vPath("/image/grid_gray.png"));
         this.load.image("card", vPath("/image/card.png"));
         this.load.once("complete", () => {
             const cardTexture = this.textures.get("card");
@@ -44,6 +47,7 @@ export class GameScene extends Phaser.Scene {
     }
 
     create() {
+        this.add.existing(new Background(this));
         this.ui.submitCardButtons = new Array(MAX_PLAYER_NUM)
             .fill(0)
             .map((_, pID) => {
