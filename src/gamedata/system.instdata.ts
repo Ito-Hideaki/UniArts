@@ -14,7 +14,10 @@ export const systemStream: { [k: string]: InstStream } = {
                 until: 2,
             },
             { type: "call", stream: "system.begin_turn", params: [] },
+            { type: "loop" },
+            { type: "break", if: "r.end_turn" },
             { type: "call", stream: "system.play_from_hands", params: [] },
+            { type: "end_loop" },
             { type: "end_loop" },
             { type: "end_loop" },
         ],
@@ -22,6 +25,7 @@ export const systemStream: { [k: string]: InstStream } = {
     begin_turn: {
         body: [
             { type: "save_num", key: "player", value: "r.current_player" },
+            { type: "save_num", key: "r.end_turn", value: 0 },
             {
                 type: "save_card",
                 key: "deck_cards",
@@ -136,6 +140,10 @@ export const systemStream: { [k: string]: InstStream } = {
                 target: "hands",
             },
             {
+                type: "if",
+                condition: { type: "cards_length", source: "picked" },
+            },
+            {
                 type: "move",
                 target: "picked",
                 to: { player: "r.current_player", key: "field" },
@@ -157,6 +165,9 @@ export const systemStream: { [k: string]: InstStream } = {
                 to: { player: "r.current_player", key: "used" },
             },
             { type: "timeout", duration: 500 },
+            { type: "else" },
+            { type: "save_num", key: "r.end_turn", value: 1 },
+            { type: "end_if" },
         ],
     },
 };
