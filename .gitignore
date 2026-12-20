@@ -24,7 +24,7 @@ dist-ssr
 *.sw?
 
 # Planning
-plans/*
+plans
 
 # Creating
-assets/*
+assets
