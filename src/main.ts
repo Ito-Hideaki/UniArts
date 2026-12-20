@@ -13,3 +13,16 @@ addEventListener("DOMContentLoaded", () => {
         scene: GameScene,
     });
 });
+
+const gameOuterBox = document.getElementById("game-outer-box");
+
+function isFullscreen() {
+    return document.fullscreenElement === gameOuterBox;
+}
+document.getElementById("fullscreen-button")?.addEventListener("click", () => {
+    if (isFullscreen()) {
+        document.exitFullscreen();
+    } else {
+        gameOuterBox?.requestFullscreen();
+    }
+});
