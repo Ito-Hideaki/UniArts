@@ -80,6 +80,10 @@ function getCardsFromSelector(
             const set = new Set<Card>(arrays.flat());
             return [...set];
         }
+        case "var": {
+            const key = FullMemory.getKeyFromEntry(memory, selector.key);
+            return fetchCards(key, memory);
+        }
         default:
             throw new ExhaustiveError(selector);
     }

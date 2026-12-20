@@ -109,6 +109,9 @@ export function getNumArray(entry: NumbersEntry, memory: FullMemory): number[] {
                     getNumArray(entry, memory),
                 );
                 return arrays.flat();
+            case "var":
+                const key = FullMemory.getKeyFromEntry(memory, entry.key);
+                return fetchNumArray(key, memory);
         }
     }
 }
@@ -154,6 +157,9 @@ export function getNumber(entry: NumberEntry, memory: FullMemory): number {
                 getNumber(entry.v1, memory),
                 getNumber(entry.v2, memory),
             );
+        case "var":
+            const key = FullMemory.getKeyFromEntry(memory, entry.key);
+            return fetchNumber(key, memory);
     }
 }
 

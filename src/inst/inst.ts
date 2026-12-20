@@ -40,12 +40,26 @@ type UnaryExpression =
       };
 type Expression = UnaryExpression | BinaryExpression;
 
-export type NumberEntry = number | MemoryKey | Expression;
+export type NumberEntry =
+    | number
+    | MemoryKey
+    | Expression
+    | {
+          type: "var";
+          key: MemoryEntry;
+      };
 type NumbersExpression = {
     type: "flat";
     source: NumbersEntry[];
 };
-export type NumbersEntry = NumberEntry[] | MemoryKey | NumbersExpression;
+export type NumbersEntry =
+    | NumberEntry[]
+    | MemoryKey
+    | NumbersExpression
+    | {
+          type: "var";
+          key: MemoryEntry;
+      };
 
 export type PileSelector = {
     player: NumberEntry;
@@ -80,7 +94,13 @@ export type SelectorType = {
 };
 
 export type Selector = SelectorType[keyof SelectorType];
-export type CardSelectorEntry = Selector | MemoryKey;
+export type CardSelectorEntry =
+    | Selector
+    | MemoryKey
+    | {
+          type: "var";
+          key: MemoryEntry;
+      };
 export type CardEntry = MemoryKey;
 
 export type MemoryKey = string;
