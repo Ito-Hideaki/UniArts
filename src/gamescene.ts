@@ -89,6 +89,17 @@ export class GameScene extends Phaser.Scene {
             }
         }
 
+        run.get.instStreamManager().executeStream({
+            body: [
+                {
+                    type: "call",
+                    stream: "system.init",
+                    params: [],
+                },
+            ],
+        });
+        run.get.instStreamManager().progress();
+
         this.input.keyboard?.on("keydown", (e: KeyboardEvent) => {
             if (e.key.toLowerCase() === "k") {
                 run.get.instStreamManager().executeStream({

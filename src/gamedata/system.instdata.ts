@@ -112,6 +112,9 @@ export const systemStream: { [k: string]: InstStream } = {
             { type: "end_loop" },
         ],
     },
+    init: {
+        body: [{ type: "save_num", key: "r.current_player", value: 0 }],
+    },
     play_from_hands: {
         body: [
             {

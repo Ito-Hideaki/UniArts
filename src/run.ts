@@ -58,7 +58,6 @@ export function startRun(scene: GameScene): Run {
     });
     const board = new Board(scene, piles);
     const state: Memory = new Map();
-    state.set("current_player", 0);
     const registeredStream: Map<string, InstStream> = new Map();
 
     const run: Run = {
