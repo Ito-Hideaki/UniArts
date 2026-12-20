@@ -120,7 +120,7 @@ export class CardObject extends Phaser.GameObjects.Image {
 
         if (this.darkenColorMatrix) {
             const isDarkened =
-                !!this.run.exoListener.submitCards && !this.selectable;
+                !!this.run.exoListener.selectCardsJob && !this.selectable;
             this.darkenColorMatrix.active = isDarkened;
         }
 

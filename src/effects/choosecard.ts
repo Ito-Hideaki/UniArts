@@ -5,18 +5,16 @@ import { CardObject, findCardObject } from "#gameobjects/cardobject";
 import type { EffectType } from "#inst/inst";
 import type { RunningInstStream } from "#inst/instexecutor";
 import { FullMemory, getNumber } from "#inst/instdecoder";
-import { ExoObject } from "#exolistener";
-
-export type SubmitCardsExoListener = () => void;
 
 class RunningChooseCardEffect extends RunningEffect {
     submitted = false;
-    effect;
     selectedCardQueue: CardObject[] = [];
     cardObjects;
     context;
-    submitCardButton;
+    selectCardsJob;
+    finishJob;
     scene;
+    keyToSubmit;
     max: number | undefined;
     run;
     registeredClickListeners: (() => void)[] = [];
@@ -28,19 +26,19 @@ class RunningChooseCardEffect extends RunningEffect {
         cardObjects: CardObject[],
     ) {
         super();
-        this.effect = effect;
         this.cardObjects = cardObjects;
         this.context = context;
-        this.submitCardButton =
-            run.getUI("submitCardButtons")[
-                getNumber(effect.chooser, context.fullMemory)
-            ];
         this.scene = run.scene;
         this.max =
             effect.max !== undefined
                 ? getNumber(effect.max, context.fullMemory)
                 : undefined;
         this.run = run;
+
+        this.keyToSubmit = FullMemory.getKeyFromEntry(
+            this.context.fullMemory,
+            effect.saveTo,
+        );
 
         for (const cardObject of cardObjects) {
             cardObject.selectable = true;
@@ -50,9 +48,19 @@ class RunningChooseCardEffect extends RunningEffect {
             this.registeredClickListeners.push(listener);
             cardObject.on("click", listener, this);
         }
-
-        this.submitCardButton.job = "shiyou";
-        ExoObject.addSubmitCard(run.exoListener, this.onSubmit.bind(this));
+        const chooser = getNumber(effect.chooser, context.fullMemory);
+        this.selectCardsJob = {
+            submitListener: this.onSubmit.bind(this),
+            destroyed: false,
+            player: chooser,
+        };
+        run.exoListener.selectCardsJob = this.selectCardsJob;
+        this.finishJob = {
+            listener: this.onFinish.bind(this),
+            destroyed: false,
+            player: chooser,
+        };
+        run.exoListener.finishJob = this.finishJob;
     }
 
     onCardClick(cardObject: CardObject) {
@@ -79,35 +87,35 @@ class RunningChooseCardEffect extends RunningEffect {
 
     onSubmit() {
         if (this.selectedCardQueue.length >= 1) {
-            this.submitCardButton.job = "none";
-            this.submitted = true;
-
             const submittedCards = this.selectedCardQueue.map(
                 (cardObject) => cardObject.card,
             );
-            const keyToSubmit = FullMemory.getKeyFromEntry(
-                this.context.fullMemory,
-                this.effect.saveTo,
-            );
-            FullMemory.set(
-                this.context.fullMemory,
-                keyToSubmit,
-                submittedCards,
-            );
+            this.submitAndTerminate(submittedCards);
+        }
+    }
 
-            this.selectedCardQueue = [];
-            for (const cardObject of this.cardObjects) {
-                cardObject.selectable = false;
-                cardObject.off(
-                    "click",
-                    this.registeredClickListeners.shift(),
-                    this,
-                );
-            }
-        } else {
-            ExoObject.addSubmitCard(
-                this.run.exoListener,
-                this.onSubmit.bind(this),
+    onFinish() {
+        this.submitAndTerminate([]);
+    }
+
+    private submitAndTerminate(cardsToSubmit: Card[]) {
+        this.submitted = true;
+        this.finishJob.destroyed = true;
+        this.selectCardsJob.destroyed = true;
+
+        FullMemory.set(
+            this.context.fullMemory,
+            this.keyToSubmit,
+            cardsToSubmit,
+        );
+
+        this.selectedCardQueue = [];
+        for (const cardObject of this.cardObjects) {
+            cardObject.selectable = false;
+            cardObject.off(
+                "click",
+                this.registeredClickListeners.shift(),
+                this,
             );
         }
     }

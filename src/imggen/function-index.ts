@@ -3,6 +3,7 @@ import type { ImageFunctionIndex, ImageFunctionExport } from "./type";
 
 const fileNames = [
     "button",
+    "buttonsheet",
     "card",
     "cardsheet",
     "trumppattern",

@@ -1,28 +1,34 @@
-import type { SubmitCardsExoListener } from "#effects/choosecard";
-
-type ExoListenerType = {
-    submitCards: {
-        listener: SubmitCardsExoListener;
-    };
-};
-
-/** Explicit Once and Only Listener */
-export interface ExoObject {
-    submitCards: SubmitCardsExoListener | undefined;
+interface SelectCardsJob {
+    submitListener: () => void;
+    player: number;
+    destroyed: boolean;
+}
+interface FinishJob {
+    listener: () => void;
+    player: number;
+    destroyed: boolean;
 }
 
-export const ExoObject = {
-    activateSubmitCard: function (exo: ExoObject) {
-        const func = exo.submitCards;
-        if (func) {
-            exo.submitCards = undefined;
-            func();
+/** Explicit Only Listener */
+export class ExoObject {
+    selectCardsJob: SelectCardsJob | undefined = undefined;
+    finishJob: FinishJob | undefined = undefined;
+    submitCards() {
+        if (this.selectCardsJob) {
+            this.selectCardsJob.submitListener();
         }
-    },
-    addSubmitCard: function (
-        exo: ExoObject,
-        listener: ExoListenerType["submitCards"]["listener"],
-    ) {
-        exo.submitCards = listener;
-    },
-};
+    }
+    finish() {
+        if (this.finishJob) {
+            this.finishJob.listener();
+        }
+    }
+    update() {
+        if (this.selectCardsJob?.destroyed) {
+            this.selectCardsJob = undefined;
+        }
+        if (this.finishJob?.destroyed) {
+            this.finishJob = undefined;
+        }
+    }
+}

@@ -1,7 +1,12 @@
 import Phaser from "phaser";
 
+export const variationOrder = ["submit", "finish"];
+export const w = 200;
+export const h = 100;
+
 export function addButtonTexture(scene: Phaser.Scene) {
     const buttonTexture = scene.textures.get("button");
-
-    buttonTexture.add("submit_card_button_shiyou", 0, 0, 0, 200, 100);
+    variationOrder.forEach((variation, i) => {
+        buttonTexture.add(`button_${variation}`, 0, 0, h * i, w, h);
+    });
 }

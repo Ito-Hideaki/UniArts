@@ -9,7 +9,7 @@ import { InstStreamManager } from "./inst/instexecutor";
 import { isMemoryNumber, type Memory } from "./inst/instdecoder";
 import type { InstStream, MemoryKey } from "./inst/inst";
 import type { CardVisualEffectEntity } from "#effects/cardvisualeffect";
-import type { ExoObject } from "#exolistener";
+import { ExoObject } from "#exolistener";
 
 type PlayerPiles = { [k: string]: Pile };
 
@@ -21,6 +21,9 @@ export const Run = {
     progress: function (run: Run) {
         const instStreamManager = run.get.instStreamManager();
         instStreamManager.progress();
+    },
+    update: function (run: Run) {
+        run.exoListener.update();
     },
     getNumberState: function (run: Run, key: MemoryKey) {
         return isMemoryNumber(run.state.get(key));
@@ -80,9 +83,7 @@ export function startRun(scene: GameScene): Run {
                 return getFrom.effectExecutor;
             },
         },
-        exoListener: {
-            submitCards: undefined,
-        },
+        exoListener: new ExoObject(),
         getUI: scene.getUI.bind(scene),
         state,
         scene,

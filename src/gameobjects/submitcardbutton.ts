@@ -4,22 +4,16 @@ import { ClickNotifier } from "./clickdetector";
 import { RENDERING_DEPTH } from "./depth";
 import { LAYOUT } from "./layout";
 import type { Run } from "#run";
-import { ExoObject } from "#exolistener";
-
-const ButtonJobType = {
-    None: "none",
-    Shiyou: "shiyou",
-} as const;
-type ButtonJob = (typeof ButtonJobType)[keyof typeof ButtonJobType];
 
 export class SubmitCardButton extends Phaser.GameObjects.Image {
-    job: ButtonJob = "none";
     clickNotifier: ClickNotifier;
+    player;
     run;
 
-    constructor(scene: GameScene, run: Run, y: number) {
+    constructor(scene: GameScene, run: Run, y: number, player: number) {
         super(scene, LAYOUT.CANVAS_WIDTH - 200, y, "button");
         this.run = run;
+        this.player = player;
         this.setDepth(RENDERING_DEPTH.UI);
         scene.events.on("update", this.update, this);
         this.setInteractive();
@@ -34,19 +28,18 @@ export class SubmitCardButton extends Phaser.GameObjects.Image {
     }
 
     update() {
-        if (this.job === "none") {
-            this.setVisible(false);
-        } else {
+        if (
+            this.run.exoListener.selectCardsJob &&
+            this.run.exoListener.selectCardsJob.player === this.player
+        ) {
             this.setVisible(true);
-            this.setFrame(
-                {
-                    shiyou: "submit_card_button_shiyou",
-                }[this.job],
-            );
+            this.setFrame("button_submit");
+        } else {
+            this.setVisible(false);
         }
     }
 
     onClick() {
-        ExoObject.activateSubmitCard(this.run.exoListener);
+        this.run.exoListener.selectCardsJob?.submitListener();
     }
 }

@@ -1,15 +1,20 @@
 import type { ImageFunctionExport } from "#imggen/type";
+import { variationOrder, w, h } from "#texture/buttontexture";
 
-const w = 200;
-const h = 100;
+interface ButtonVariation {
+    color: string;
+    backgroundColor: string;
+    text: string;
+}
 
-async function generate(ctx: CanvasRenderingContext2D, _: string) {
-    const bg = ctx.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, "#739abb");
-    bg.addColorStop(0.05, "#6a92b6");
-    bg.addColorStop(0.2, "#1d4f77");
-    bg.addColorStop(1, "#063a65");
-    ctx.fillStyle = bg;
+function generateButton(ctx: CanvasRenderingContext2D, data: ButtonVariation) {
+    ctx.save();
+
+    ctx.beginPath();
+    ctx.roundRect(0, 0, w, h, 20);
+    ctx.clip();
+
+    ctx.fillStyle = data.backgroundColor;
     ctx.fillRect(0, 0, w, h);
 
     const horizontal = ctx.createLinearGradient(0, 0, w, 0);
@@ -22,20 +27,42 @@ async function generate(ctx: CanvasRenderingContext2D, _: string) {
     ctx.fillRect(0, 0, w, h);
 
     ctx.globalCompositeOperation = "source-over";
-    ctx.fillStyle = "#fff";
+    ctx.fillStyle = data.color;
     ctx.font = "bold 60px 'UD デジタル 教科書体 N'";
     ctx.textAlign = "center";
-    ctx.fillText("使用", w / 2, h / 2 + 20);
+    ctx.fillText(data.text, w / 2, h / 2 + 20);
 
-    ctx.globalCompositeOperation = "destination-in";
-    ctx.beginPath();
-    ctx.roundRect(0, 0, w, h, 20);
-    ctx.fill();
+    ctx.restore();
+}
+
+const variationData: { [k: string]: ButtonVariation } = {
+    submit: {
+        text: "選択",
+        color: "#ffffff",
+        backgroundColor: "#0049e7",
+    },
+    finish: {
+        text: "終了",
+        color: "#ffffff",
+        backgroundColor: "#ab0000",
+    },
+};
+
+export function generateWithVariation(
+    ctx: CanvasRenderingContext2D,
+    variation: string,
+) {
+    generateButton(ctx, variationData[variation]);
+}
+
+async function generate(ctx: CanvasRenderingContext2D, key: string) {
+    const variation = key.split("_")[1];
+    generateButton(ctx, variationData[variation]);
 }
 
 export default {
     width: w,
     height: h,
     generate,
-    getKeys: () => ["button"],
+    getKeys: () => variationOrder.map((key) => `button_${key}`),
 } satisfies ImageFunctionExport;

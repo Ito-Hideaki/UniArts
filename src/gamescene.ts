@@ -11,6 +11,7 @@ import { InfoSidePanel } from "#gameobjects/infosidepanel";
 import { commonStream } from "#gamedata/common.instdata";
 import { systemStream } from "#gamedata/system.instdata";
 import { Background } from "#gameobjects/background";
+import { FinishButton } from "#gameobjects/finishbutton";
 
 const MAX_PLAYER_NUM = 2;
 
@@ -22,6 +23,7 @@ export class GameScene extends Phaser.Scene {
     private run: Run | undefined;
     ui: {
         submitCardButtons?: SubmitCardButton[];
+        finishButtons?: FinishButton[];
     } = {};
 
     preload() {
@@ -69,7 +71,14 @@ export class GameScene extends Phaser.Scene {
             .fill(0)
             .map((_, pID) => {
                 return this.add.existing(
-                    new SubmitCardButton(this, run, [700, 400][pID]),
+                    new SubmitCardButton(this, run, [700, 200][pID], pID),
+                );
+            });
+        this.ui.finishButtons = new Array(MAX_PLAYER_NUM)
+            .fill(0)
+            .map((_, pID) => {
+                return this.add.existing(
+                    new FinishButton(this, run, [800, 300][pID], pID),
                 );
             });
 
@@ -125,7 +134,10 @@ export class GameScene extends Phaser.Scene {
     }
 
     update() {
-        if (this.run) Run.progress(this.run);
+        if (this.run) {
+            Run.progress(this.run);
+            Run.update(this.run);
+        }
     }
 
     getRun() {
