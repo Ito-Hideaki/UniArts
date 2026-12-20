@@ -18,7 +18,14 @@ function createPilesX(
     }
 
     const deck = new Pile(player);
-    const deckObject = new PileObject(scene, deck, X(700), Y(800), direction);
+    const deckObject = new PileObject(
+        scene,
+        deck,
+        X(700),
+        Y(800),
+        1,
+        direction,
+    );
     deckObject.cardGap.y = -5;
 
     const hands = new Pile(player);
@@ -27,13 +34,21 @@ function createPilesX(
         hands,
         X(1200),
         Y(900),
+        1.25,
         direction,
     );
     handsObject.cardGap.x = 100;
     handsObject.bottomAdjustment.x = 0.5;
 
     const used = new Pile(player);
-    const usedObject = new PileObject(scene, used, X(1700), Y(800), direction);
+    const usedObject = new PileObject(
+        scene,
+        used,
+        X(1700),
+        Y(800),
+        1,
+        direction,
+    );
     usedObject.cardGap.y = -5;
 
     const discarded = new Pile(player);
@@ -42,12 +57,20 @@ function createPilesX(
         discarded,
         X(500),
         Y(800),
+        1,
         direction,
     );
     discardedObject.cardGap.y = -5;
 
     const field = new Pile(player);
-    const fieldObject = new PileObject(scene, field, X(900), Y(700), direction);
+    const fieldObject = new PileObject(
+        scene,
+        field,
+        X(900),
+        Y(700),
+        1,
+        direction,
+    );
     fieldObject.cardGap.x = 200;
 
     return {

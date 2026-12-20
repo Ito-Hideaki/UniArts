@@ -1,7 +1,6 @@
 import Phaser from "phaser";
 import type { Card } from "#abstracts/card";
-import { findPileObject } from "./pileobject";
-import type { Pile } from "#abstracts/pile";
+import { findPileObject, PileObject } from "./pileobject";
 import type { Run } from "#run";
 import { ClickNotifier } from "./clickdetector";
 import { RENDERING_DEPTH } from "./depth";
@@ -9,10 +8,20 @@ import type { CardMoveEvent } from "#abstracts/board.ts";
 
 export type CardSelectionListener = (card: Card) => void;
 
+function calculateScaleIncrease(velocity: Phaser.Math.Vector2) {
+    const MAX_SPEED = 1000;
+    const MAX_SCALE_INCREASE = 0.25;
+    const speed = velocity.length();
+    const rangedSpeed = Math.min(1, speed / MAX_SPEED);
+    const scaleIncrease =
+        MAX_SCALE_INCREASE * Phaser.Math.Easing.Quadratic.Out(rangedSpeed);
+    return scaleIncrease;
+}
+
 function calcNextFramePosition(
-    pos: Phaser.Math.Vector3,
-    velocity: Phaser.Math.Vector3,
-    dest: Phaser.Math.Vector3,
+    pos: Phaser.Math.Vector4,
+    velocity: Phaser.Math.Vector4,
+    dest: Phaser.Math.Vector4,
     delta_ms: number,
 ) {
     const MIN_SPEED_SQ = 10;
@@ -53,8 +62,9 @@ function calcNextFramePosition(
 
 export class CardObject extends Phaser.GameObjects.Image {
     card;
-    velocity = new Phaser.Math.Vector3();
+    velocity = new Phaser.Math.Vector4();
     depthVelocity = 0;
+    stillScale = 1;
     isMoving = false;
     isMovingBetweenPile = false;
     selectable = false;
@@ -104,37 +114,21 @@ export class CardObject extends Phaser.GameObjects.Image {
 
         this.updateFrame();
 
-        if (this.card.pile) {
-            const pileObject = findPileObject(
-                this.card.pile,
-                this.run.pileObjects,
-            );
-            if (pileObject) {
-                this.direction = pileObject.direction;
-            }
+        const pileObject = this.getPileObject();
 
-            const baseDest = this.getDestinationFromPile(this.card.pile);
+        if (pileObject) {
+            this.direction = pileObject.direction;
+
+            const baseDest = this.getDestinationFromPile(pileObject);
             if (baseDest) {
-                const destVec = new Phaser.Math.Vector3(
+                const destVec = new Phaser.Math.Vector4(
                     baseDest.x,
                     baseDest.y + (this.selected ? -50 * this.direction : 0),
                     baseDest.relativeDepth,
+                    baseDest.stillScale,
                 );
                 this.updatePosition(delta_ms, destVec);
             }
-        }
-
-        if (this.isMovingBetweenPile) {
-            const MAX_SPEED = 1000;
-            const MAX_SCALE_INCREASE = 0.5;
-            const speed = new Phaser.Math.Vector2(this.velocity).length();
-            const rangedSpeed = Math.min(1, speed / MAX_SPEED);
-            const scaleIncrease =
-                MAX_SCALE_INCREASE *
-                Phaser.Math.Easing.Quadratic.Out(rangedSpeed);
-            this.setScale(2 + scaleIncrease);
-        } else {
-            this.setScale(2);
         }
 
         this.angle = this.direction === 1 ? 0 : 180;
@@ -146,14 +140,15 @@ export class CardObject extends Phaser.GameObjects.Image {
         } else this.setFrame("back");
     }
 
-    private updatePosition(delta_ms: number, destVec: Phaser.Math.Vector3) {
+    private updatePosition(delta_ms: number, destVec: Phaser.Math.Vector4) {
         const baseDepth = this.isMovingBetweenPile
             ? RENDERING_DEPTH.MOVING_CARD
             : RENDERING_DEPTH.CARD;
-        const posVec = new Phaser.Math.Vector3(
+        const posVec = new Phaser.Math.Vector4(
             this.x,
             this.y,
             this.relativeDepth,
+            this.stillScale,
         );
         calcNextFramePosition(posVec, this.velocity, destVec, delta_ms);
 
@@ -161,6 +156,11 @@ export class CardObject extends Phaser.GameObjects.Image {
         this.y = posVec.y;
         this.relativeDepth = posVec.z;
         this.depth = baseDepth + this.relativeDepth;
+        this.stillScale = posVec.w;
+        const velocityScaleFactor = this.isMovingBetweenPile
+            ? 1 + calculateScaleIncrease(new Phaser.Math.Vector2(this.velocity))
+            : 1;
+        this.scale = this.stillScale * velocityScaleFactor;
         if (posVec.distance(destVec) === 0 && this.velocity.lengthSq() === 0) {
             this.isMoving = false;
             this.isMovingBetweenPile = false;
@@ -169,18 +169,27 @@ export class CardObject extends Phaser.GameObjects.Image {
         }
     }
 
-    private getDestinationFromPile(pile: Pile) {
-        const pileObject = findPileObject(pile, this.run.pileObjects);
-        if (!pileObject) return;
-
+    private getDestinationFromPile(pileObject: PileObject) {
         const { x, y } = pileObject.getCardXY(this.card);
         const relativeDepth = pileObject.getCardRelativeDepth(this.card);
-        return { x, y, relativeDepth };
+        const stillBaseScale = 2;
+        const stillScale = pileObject
+            ? pileObject.getCardScale(stillBaseScale)
+            : stillBaseScale;
+        return { x, y, relativeDepth, stillScale };
     }
 
-    warpToDestination() {
-        if (!this.card.pile) return;
-        const dest = this.getDestinationFromPile(this.card.pile);
+    getPileObject(): PileObject | undefined {
+        return this.card.pile
+            ? findPileObject(this.card.pile, this.run.pileObjects)
+            : undefined;
+    }
+
+    warpToDestination(
+        pileObject: PileObject | undefined = this.getPileObject(),
+    ) {
+        if (!pileObject) return;
+        const dest = this.getDestinationFromPile(pileObject);
         if (!dest) return;
         this.x = dest.x;
         this.y = dest.y;

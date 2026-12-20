@@ -13,10 +13,12 @@ export class PileObject extends Phaser.GameObjects.Image {
         pile: Pile,
         x: number,
         y: number,
+        cardScale: number,
         direction: 1 | -1,
     ) {
         super(scene, x, y, "__DEFAULT");
         this.pile = pile;
+        this.scale = cardScale;
         this.direction = direction;
     }
 
@@ -48,6 +50,10 @@ export class PileObject extends Phaser.GameObjects.Image {
         const index = this.pile.cards.indexOf(card);
         if (index === -1) throw "the card was not in the pile";
         return index;
+    }
+
+    getCardScale(baseScale: number = 1) {
+        return this.scale * baseScale;
     }
 }
 
