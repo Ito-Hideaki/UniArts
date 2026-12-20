@@ -7,11 +7,7 @@ import { DoneEffect } from "#effects/done";
 import { RunningEffect } from "#effects/effect";
 import { executeMoveEffect } from "#effects/move";
 import { RunningShuffleEffect } from "#effects/shuffle";
-import {
-    executeStartAttackingVisualCardEffect,
-    executeStartDefendingVisualCardEffect,
-    executeStopVisualCardEffect,
-} from "#effects/cardvisualeffect";
+import { executeStopVisualCardEffect } from "#effects/cardvisualeffect";
 import { executeTimeoutEffect } from "#effects/timeout";
 import { ExhaustiveError } from "#util";
 import type { CardSelectorEntry, Effect } from "#inst/inst";
@@ -132,37 +128,6 @@ export class EffectExecutor {
                 }
                 return new DoneEffect();
             }
-            case "start_card_visual_effect": {
-                const cards = getCardsFromSelector(
-                    effect.target,
-                    fullMemory,
-                    run.board,
-                );
-                switch (effect.effect) {
-                    case "attacking": {
-                        const damage = getNumber(effect.damage, fullMemory);
-                        const power = getNumber(effect.power, fullMemory);
-                        executeStartAttackingVisualCardEffect(
-                            run,
-                            effect,
-                            cards,
-                            power,
-                            damage,
-                        );
-                        break;
-                    }
-                    case "defending":
-                        const power = getNumber(effect.power, fullMemory);
-                        executeStartDefendingVisualCardEffect(
-                            run,
-                            effect,
-                            cards,
-                            power,
-                        );
-                        break;
-                }
-                return new DoneEffect();
-            }
             case "stop_card_visual_effect": {
                 const cards = getCardsFromSelector(
                     effect.target,
@@ -170,6 +135,31 @@ export class EffectExecutor {
                     run.board,
                 );
                 executeStopVisualCardEffect(run, effect, cards);
+                return new DoneEffect();
+            }
+            case "show_attack_info": {
+                const player = getNumber(effect.player, fullMemory);
+                run.getUI("attackInfo")[player].job = {
+                    damage: getNumber(effect.damage, fullMemory),
+                    power: getNumber(effect.power, fullMemory),
+                };
+                return new DoneEffect();
+            }
+            case "hide_attack_info": {
+                const player = getNumber(effect.player, fullMemory);
+                run.getUI("attackInfo")[player].job = undefined;
+                return new DoneEffect();
+            }
+            case "show_defense_info": {
+                const player = getNumber(effect.player, fullMemory);
+                run.getUI("defenseInfo")[player].job = {
+                    power: getNumber(effect.power, fullMemory),
+                };
+                return new DoneEffect();
+            }
+            case "hide_defense_info": {
+                const player = getNumber(effect.player, fullMemory);
+                run.getUI("defenseInfo")[player].job = undefined;
                 return new DoneEffect();
             }
             case "save_card":

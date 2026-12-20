@@ -180,6 +180,25 @@ export type EffectType = {
         target: CardEntry;
         effect: keyof CardVisualEffectData;
     };
+    ShowAttackInfo: {
+        type: "show_attack_info";
+        player: NumberEntry;
+        power: NumberEntry;
+        damage: NumberEntry;
+    };
+    HideAttackInfo: {
+        type: "hide_attack_info";
+        player: NumberEntry;
+    };
+    ShowDefenseInfo: {
+        type: "show_defense_info";
+        player: NumberEntry;
+        power: NumberEntry;
+    };
+    HideDefenseInfo: {
+        type: "hide_defense_info";
+        player: NumberEntry;
+    };
     SaveCard: {
         type: "save_card";
         value: CardSelectorEntry;
@@ -267,8 +286,11 @@ export function CategorizeInst(
         case "save_numbers":
         case "set_card_state":
         case "shuffle":
-        case "start_card_visual_effect":
         case "stop_card_visual_effect":
+        case "show_attack_info":
+        case "hide_attack_info":
+        case "hide_defense_info":
+        case "show_defense_info":
         case "test":
         case "timeout":
             return { category: "effect", inst: inst };

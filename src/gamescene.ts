@@ -12,6 +12,7 @@ import { commonStream } from "#gamedata/common.instdata";
 import { systemStream } from "#gamedata/system.instdata";
 import { Background } from "#gameobjects/background";
 import { FinishButton } from "#gameobjects/finishbutton";
+import { AttackInfo, DefenseInfo } from "#gameobjects/attackinfo";
 
 const MAX_PLAYER_NUM = 2;
 
@@ -24,6 +25,8 @@ export class GameScene extends Phaser.Scene {
     ui: {
         submitCardButtons?: SubmitCardButton[];
         finishButtons?: FinishButton[];
+        attackInfo?: AttackInfo[];
+        defenseInfo?: DefenseInfo[];
     } = {};
 
     preload() {
@@ -80,6 +83,14 @@ export class GameScene extends Phaser.Scene {
                 return this.add.existing(
                     new FinishButton(this, run, [800, 300][pID], pID),
                 );
+            });
+        this.ui.attackInfo = new Array(MAX_PLAYER_NUM).fill(0).map((_, pID) => {
+            return this.add.existing(new AttackInfo(this, run, pID));
+        });
+        this.ui.defenseInfo = new Array(MAX_PLAYER_NUM)
+            .fill(0)
+            .map((_, pID) => {
+                return this.add.existing(new DefenseInfo(this, run, pID));
             });
 
         for (const key in commonStream) {

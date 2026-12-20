@@ -22,6 +22,16 @@ export class PileObject extends Phaser.GameObjects.Image {
         this.direction = direction;
     }
 
+    getTopCardXY() {
+        const { x: bottomX, y: bottomY } = this.getBottomCardXY();
+        return {
+            x:
+                bottomX +
+                this.cardGap.x * this.pile.cards.length * this.direction,
+            y: bottomY + this.cardGap.y * this.pile.cards.length,
+        };
+    }
+
     getBottomCardXY() {
         return {
             x:
