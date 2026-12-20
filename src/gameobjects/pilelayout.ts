@@ -21,8 +21,8 @@ function createPilesX(
     const deckObject = new PileObject(
         scene,
         deck,
-        X(700),
-        Y(800),
+        X(600),
+        Y(900),
         1,
         direction,
     );
@@ -33,7 +33,7 @@ function createPilesX(
         scene,
         hands,
         X(1200),
-        Y(900),
+        Y(1000),
         1.25,
         direction,
     );
@@ -44,8 +44,8 @@ function createPilesX(
     const usedObject = new PileObject(
         scene,
         used,
-        X(1700),
-        Y(800),
+        X(1650),
+        Y(900),
         1,
         direction,
     );
@@ -55,8 +55,8 @@ function createPilesX(
     const discardedObject = new PileObject(
         scene,
         discarded,
-        X(500),
-        Y(800),
+        X(600),
+        Y(675),
         1,
         direction,
     );
@@ -67,7 +67,7 @@ function createPilesX(
         scene,
         field,
         X(900),
-        Y(700),
+        Y(650),
         1,
         direction,
     );
