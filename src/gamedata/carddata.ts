@@ -23,12 +23,10 @@ export const CARD_DATA: { [k: string]: CardData } = {
                         value: { type: "!", v: "r.current_player" },
                         key: "enemy_p",
                     },
-                    { type: "save_num", value: 1, key: "damage_num" },
-                    { type: "save_num", value: 30, key: "power_num" },
                     {
                         type: "call",
                         stream: "common.attack",
-                        params: ["enemy_p", "power_num", "damage_num"],
+                        params: ["enemy_p", 30, 1],
                     },
                 ],
             },
@@ -50,11 +48,10 @@ export const CARD_DATA: { [k: string]: CardData } = {
         stream: {
             onUse: {
                 body: [
-                    { type: "save_num", key: "damage", value: 1 },
                     {
                         type: "call",
                         stream: "common.damage",
-                        params: ["r.current_player", "damage"],
+                        params: ["r.current_player", 1],
                     },
                 ],
             },

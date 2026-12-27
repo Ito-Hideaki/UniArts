@@ -102,6 +102,8 @@ export type CardSelectorEntry =
       };
 export type CardEntry = MemoryKey;
 
+export type UnknownEntry = MemoryKey | number | number[];
+
 export type MemoryKey = string;
 export type MemoryValue = Card[] | number[] | number;
 
@@ -220,7 +222,7 @@ export type EffectType = {
     Call: {
         type: "call";
         stream: StreamEntry;
-        params: MemoryKey[];
+        params: UnknownEntry[];
         saveTo?: MemoryEntry;
     };
 };

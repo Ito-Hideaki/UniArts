@@ -7,6 +7,7 @@ import type {
     NumberEntry,
     NumbersEntry,
     StreamEntry,
+    UnknownEntry,
 } from "./inst";
 
 export type Memory = Map<MemoryKey, MemoryValue>;
@@ -151,6 +152,19 @@ export function getNumber(entry: NumberEntry, memory: FullMemory): number {
         case "var":
             const key = FullMemory.getKeyFromEntry(memory, entry.key);
             return fetchNumber(key, memory);
+    }
+}
+
+export function getUnknown(
+    entry: UnknownEntry,
+    memory: FullMemory,
+): MemoryValue | undefined {
+    switch (typeof entry) {
+        case "number":
+        case "object":
+            return entry;
+        case "string":
+            return FullMemory.get(memory, entry);
     }
 }
 

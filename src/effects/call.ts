@@ -2,7 +2,12 @@ import { RunningEffect } from "./effect";
 import { Run } from "#run";
 import type { EffectType, InstStream, MemoryValue } from "#inst/inst";
 import { RunningInstStream, type CallInfo } from "#inst/instexecutor";
-import { FullMemory, getStreamKey, Memory } from "#inst/instdecoder";
+import {
+    FullMemory,
+    getStreamKey,
+    getUnknown,
+    Memory,
+} from "#inst/instdecoder";
 import { DoneEffect } from "./done";
 
 class RunningCallEffect extends RunningEffect {
@@ -31,10 +36,10 @@ class RunningCallEffect extends RunningEffect {
         };
 
         const callInfo: CallInfo = {
-            params: effect.params.map((key) => {
-                const value = FullMemory.get(context.fullMemory, key);
+            params: effect.params.map((entry) => {
+                const value = getUnknown(entry, context.fullMemory);
                 if (value === undefined)
-                    throw `there was no param value at ${key}`;
+                    throw `there was no param value at ${entry}`;
                 return value;
             }),
             return: this.returnFunction,
