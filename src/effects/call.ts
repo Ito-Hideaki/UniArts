@@ -4,6 +4,7 @@ import type { EffectType, InstStream, MemoryValue } from "#inst/inst";
 import { RunningInstStream, type CallInfo } from "#inst/instexecutor";
 import {
     FullMemory,
+    getNumber,
     getStreamKey,
     getUnknown,
     Memory,
@@ -34,7 +35,6 @@ class RunningCallEffect extends RunningEffect {
                     Memory.set(this.parentMemory, saveTo, value);
             }
         };
-
         const callInfo: CallInfo = {
             params: effect.params.map((entry) => {
                 const value = getUnknown(entry, context.fullMemory);
@@ -44,6 +44,17 @@ class RunningCallEffect extends RunningEffect {
             }),
             return: this.returnFunction,
         };
+        if (effect.callingPlayer !== undefined) {
+            callInfo.callingPlayer = getNumber(
+                effect.callingPlayer,
+                context.fullMemory,
+            );
+        } else {
+            const fetched = FullMemory.get(context.fullMemory, "c.player");
+            if (typeof fetched === "number") {
+                callInfo.callingPlayer = fetched;
+            }
+        }
         this.subRunning = new RunningInstStream(this.run, stream, callInfo);
     }
 

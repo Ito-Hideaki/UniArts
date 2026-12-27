@@ -224,6 +224,7 @@ export type EffectType = {
         stream: StreamEntry;
         params: UnknownEntry[];
         saveTo?: MemoryEntry;
+        callingPlayer?: NumberEntry;
     };
 };
 

@@ -20,7 +20,7 @@ export const CARD_DATA: { [k: string]: CardData } = {
                 body: [
                     {
                         type: "save_num",
-                        value: { type: "!", v: "r.current_player" },
+                        value: { type: "!", v: "c.player" },
                         key: "enemy_p",
                     },
                     {
@@ -51,7 +51,7 @@ export const CARD_DATA: { [k: string]: CardData } = {
                     {
                         type: "call",
                         stream: "common.damage",
-                        params: ["r.current_player", 1],
+                        params: ["c.player", 1],
                     },
                 ],
             },

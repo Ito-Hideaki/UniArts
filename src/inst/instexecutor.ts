@@ -8,12 +8,13 @@ import {
     type MemoryValue,
 } from "./inst";
 import { getNumber, getStreamKey } from "./instdecoder";
-import { type Memory, FullMemory } from "./instdecoder";
+import { FullMemory, Memory } from "./instdecoder";
 import type { Run } from "#run";
 
 export type CallInfo = {
     params: MemoryValue[];
     return: (value?: MemoryValue) => void;
+    callingPlayer?: number;
 };
 
 function findBeginningOfWrap(
@@ -94,7 +95,11 @@ export class RunningInstStream {
         this.callInfo = callInfo;
         this.run = run;
         this.fullMemory = { local: this.localMemory, run: run.state };
-        if (callInfo) this.getParams(callInfo);
+        if (callInfo) {
+            this.getParams(callInfo);
+        }
+
+        this.setCVariables();
     }
 
     getParams(callInfo: CallInfo) {
@@ -105,6 +110,15 @@ export class RunningInstStream {
                 this.localMemory.set(aliases[i], param);
             }
         });
+    }
+
+    setCVariables() {
+        const callingPlayer = this.callInfo
+            ? this.callInfo.callingPlayer
+            : this.callInfo;
+        if (callingPlayer !== undefined) {
+            Memory.set(this.localMemory, "c.player", callingPlayer);
+        }
     }
 
     /**

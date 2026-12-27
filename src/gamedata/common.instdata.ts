@@ -14,13 +14,13 @@ export const commonStream: { [k: string]: InstStream } = {
                     type: "pile",
                     pile: {
                         key: "field",
-                        player: "r.current_player",
+                        player: "c.player",
                     },
                 },
             },
             {
                 type: "show_attack_info",
-                player: "r.current_player",
+                player: "c.player",
                 power: "power_num",
                 damage: "damage_num",
             },
@@ -121,7 +121,7 @@ export const commonStream: { [k: string]: InstStream } = {
             },
             {
                 type: "hide_attack_info",
-                player: "r.current_player",
+                player: "c.player",
             },
         ],
     },
@@ -138,7 +138,7 @@ export const commonStream: { [k: string]: InstStream } = {
             {
                 type: "call",
                 stream: "common.pick_one_from_deck",
-                params: ["target_p"],
+                params: [],
                 saveTo: "target",
             },
             {
@@ -157,12 +157,11 @@ export const commonStream: { [k: string]: InstStream } = {
         ],
     },
     draw: {
-        paramAliases: ["player"],
         body: [
             {
                 type: "call",
                 stream: "common.pick_one_from_deck",
-                params: ["player"],
+                params: [],
                 saveTo: "drawn",
             },
             {
@@ -174,7 +173,7 @@ export const commonStream: { [k: string]: InstStream } = {
             {
                 type: "move",
                 target: "drawn",
-                to: { key: "hands", player: "player" },
+                to: { key: "hands", player: "c.player" },
             },
             { type: "timeout", duration: 300 },
         ],
@@ -231,7 +230,6 @@ export const commonStream: { [k: string]: InstStream } = {
         ],
     },
     pick_one_from_deck: {
-        paramAliases: ["player"],
         body: [
             {
                 type: "save_card",
@@ -240,7 +238,7 @@ export const commonStream: { [k: string]: InstStream } = {
                     type: "pile",
                     pile: {
                         key: "deck",
-                        player: "player",
+                        player: "c.player",
                     },
                 },
             },
@@ -255,7 +253,7 @@ export const commonStream: { [k: string]: InstStream } = {
             {
                 type: "call",
                 stream: "system.replenish_deck",
-                params: ["player"],
+                params: [],
             },
             {
                 type: "save_card",
@@ -264,7 +262,7 @@ export const commonStream: { [k: string]: InstStream } = {
                     type: "pile",
                     pile: {
                         key: "deck",
-                        player: "player",
+                        player: "c.player",
                     },
                 },
             },

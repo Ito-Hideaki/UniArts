@@ -13,10 +13,20 @@ export const systemStream: { [k: string]: InstStream } = {
                 initAs: 0,
                 until: 2,
             },
-            { type: "call", stream: "system.begin_turn", params: [] },
+            {
+                type: "call",
+                stream: "system.begin_turn",
+                params: [],
+                callingPlayer: "r.current_player",
+            },
             { type: "loop" },
             { type: "break", if: "r.end_turn" },
-            { type: "call", stream: "system.play_from_hands", params: [] },
+            {
+                type: "call",
+                stream: "system.play_from_hands",
+                params: [],
+                callingPlayer: "r.current_player",
+            },
             { type: "end_loop" },
             { type: "end_loop" },
             { type: "end_loop" },
@@ -24,7 +34,6 @@ export const systemStream: { [k: string]: InstStream } = {
     },
     begin_turn: {
         body: [
-            { type: "save_num", key: "player", value: "r.current_player" },
             { type: "save_num", key: "r.end_turn", value: 0 },
             {
                 type: "save_card",
@@ -33,11 +42,11 @@ export const systemStream: { [k: string]: InstStream } = {
                     type: "pile",
                     pile: {
                         key: "deck",
-                        player: "player",
+                        player: "c.player",
                     },
                 },
             },
-            { type: "call", stream: "common.draw", params: ["player"] },
+            { type: "call", stream: "common.draw", params: [] },
         ],
     },
     create_decks: {
@@ -77,7 +86,12 @@ export const systemStream: { [k: string]: InstStream } = {
             { type: "state_iteration", var: "pi", initAs: 0, until: 2 },
             { type: "loop" },
             { type: "state_iteration", var: "i", initAs: 0, until: 3 },
-            { type: "call", stream: "common.draw", params: ["pi"] },
+            {
+                type: "call",
+                stream: "common.draw",
+                params: [],
+                callingPlayer: "pi",
+            },
             { type: "end_loop" },
             { type: "end_loop" },
         ],
@@ -94,13 +108,13 @@ export const systemStream: { [k: string]: InstStream } = {
                     type: "pile",
                     pile: {
                         key: "hands",
-                        player: "r.current_player",
+                        player: "c.player",
                     },
                 },
             },
             {
                 type: "choose_card",
-                chooser: "r.current_player",
+                chooser: "c.player",
                 saveTo: "picked",
                 max: 1,
                 target: "hands",
@@ -112,7 +126,7 @@ export const systemStream: { [k: string]: InstStream } = {
             {
                 type: "move",
                 target: "picked",
-                to: { player: "r.current_player", key: "field" },
+                to: { player: "c.player", key: "field" },
             },
             { type: "timeout", duration: 500 },
             {
@@ -128,7 +142,7 @@ export const systemStream: { [k: string]: InstStream } = {
             {
                 type: "move",
                 target: "picked",
-                to: { player: "r.current_player", key: "used" },
+                to: { player: "c.player", key: "used" },
             },
             { type: "timeout", duration: 500 },
             { type: "else" },
@@ -137,7 +151,6 @@ export const systemStream: { [k: string]: InstStream } = {
         ],
     },
     replenish_deck: {
-        paramAliases: ["player"],
         body: [
             {
                 type: "save_card",
@@ -146,7 +159,7 @@ export const systemStream: { [k: string]: InstStream } = {
                     type: "pile",
                     pile: {
                         key: "used",
-                        player: "player",
+                        player: "c.player",
                     },
                 },
             },
