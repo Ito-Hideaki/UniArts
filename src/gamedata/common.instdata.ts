@@ -125,6 +125,21 @@ export const commonStream: { [k: string]: InstStream } = {
             },
         ],
     },
+    attack_to_next: {
+        paramAliases: ["power_num", "damage_num"],
+        body: [
+            {
+                type: "save_num",
+                value: { type: "!", v: "c.player" },
+                key: "enemy_p",
+            },
+            {
+                type: "call",
+                stream: "common.attack",
+                params: ["enemy_p", "power_num", "damage_num"],
+            },
+        ],
+    },
     damage: {
         paramAliases: ["target_p", "amount_num"],
         body: [

@@ -19,14 +19,9 @@ export const CARD_DATA: { [k: string]: CardData } = {
             onUse: {
                 body: [
                     {
-                        type: "save_num",
-                        value: { type: "!", v: "c.player" },
-                        key: "enemy_p",
-                    },
-                    {
                         type: "call",
-                        stream: "common.attack",
-                        params: ["enemy_p", 30, 1],
+                        stream: "common.attack_to_next",
+                        params: [30, 1],
                     },
                 ],
             },
