@@ -17,28 +17,27 @@ export type StreamEntry =
           stream: string;
       };
 
-export type BinaryExpressionType = "+" | "==";
-type BinaryExpression = {
-    type: BinaryExpressionType;
-    v1: NumberEntry;
-    v2: NumberEntry;
-};
-export type UnaryExpressionType = "!";
-type UnaryExpression =
+export type CalculationEntry =
+    | {
+          type: "!";
+          v: NumberEntry;
+      }
+    | {
+          type: "+" | "==";
+          v1: NumberEntry;
+          v2: NumberEntry;
+      };
+type Expression =
     | {
           type: "cards_length";
           source: CardEntry;
       }
-    | {
-          type: UnaryExpressionType;
-          v: NumberEntry;
-      }
+    | CalculationEntry
     | {
           type: "at";
           source: NumbersEntry;
           index: NumberEntry;
       };
-type Expression = UnaryExpression | BinaryExpression;
 
 export type NumberEntry =
     | number

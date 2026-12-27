@@ -1,13 +1,12 @@
 import type { Card } from "#abstracts/card";
 import type {
-    BinaryExpressionType,
+    CalculationEntry,
     MemoryEntry,
     MemoryKey,
     MemoryValue,
     NumberEntry,
     NumbersEntry,
     StreamEntry,
-    UnaryExpressionType,
 } from "./inst";
 
 export type Memory = Map<MemoryKey, MemoryValue>;
@@ -116,22 +115,16 @@ export function getNumArray(entry: NumbersEntry, memory: FullMemory): number[] {
     }
 }
 
-function doUnaryOperation(type: UnaryExpressionType, v: number): number {
-    switch (type) {
+function doOperation(entry: CalculationEntry, memory: FullMemory): number {
+    switch (entry.type) {
         case "!":
-            return v ? 0 : 1;
-    }
-}
-function dobinaryOperation(
-    type: BinaryExpressionType,
-    v1: number,
-    v2: number,
-): number {
-    switch (type) {
+            return getNumber(entry.v, memory) ? 0 : 1;
         case "+":
-            return v1 + v2;
+            return getNumber(entry.v1, memory) + getNumber(entry.v2, memory);
         case "==":
-            return v1 == v2 ? 1 : 0;
+            return getNumber(entry.v1, memory) == getNumber(entry.v2, memory)
+                ? 1
+                : 0;
     }
 }
 export function getNumber(entry: NumberEntry, memory: FullMemory): number {
@@ -148,15 +141,10 @@ export function getNumber(entry: NumberEntry, memory: FullMemory): number {
             if (result === undefined) throw "index is not valid";
             return result;
         }
-        case "!":
-            return doUnaryOperation(entry.type, getNumber(entry.v, memory));
         case "+":
         case "==":
-            return dobinaryOperation(
-                entry.type,
-                getNumber(entry.v1, memory),
-                getNumber(entry.v2, memory),
-            );
+        case "!":
+            return doOperation(entry, memory);
         case "var":
             const key = FullMemory.getKeyFromEntry(memory, entry.key);
             return fetchNumber(key, memory);
