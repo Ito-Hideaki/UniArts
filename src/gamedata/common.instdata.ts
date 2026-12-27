@@ -5,7 +5,7 @@ const NULL_STREAM: InstStream = { body: [] };
 export const commonStream: { [k: string]: InstStream } = {
     null: NULL_STREAM,
     attack: {
-        paramAliases: ["target_p", "damage_num"],
+        paramAliases: ["target_p", "power_num", "damage_num"],
         body: [
             {
                 type: "save_card",
@@ -21,7 +21,7 @@ export const commonStream: { [k: string]: InstStream } = {
             {
                 type: "show_attack_info",
                 player: "r.current_player",
-                power: 0,
+                power: "power_num",
                 damage: "damage_num",
             },
             {
@@ -29,6 +29,7 @@ export const commonStream: { [k: string]: InstStream } = {
                 value: { type: "or", source: [] },
                 key: "defense",
             },
+            { type: "save_num", value: 0, key: "total_defense_power" },
             { type: "loop" },
             {
                 type: "save_card",
@@ -71,14 +72,46 @@ export const commonStream: { [k: string]: InstStream } = {
                 target: "picked_defense",
                 to: { player: "target_p", key: "field" },
             },
-            { type: "show_defense_info", power: 0, player: "target_p" },
+            {
+                type: "call",
+                stream: {
+                    type: "card_stream",
+                    card: "picked_defense",
+                    stream: "defensePower",
+                },
+                params: [],
+                saveTo: "defense_power",
+            },
+            {
+                type: "save_num",
+                value: {
+                    type: "+",
+                    v2: "total_defense_power",
+                    v1: "defense_power",
+                },
+                key: "total_defense_power",
+            },
+            {
+                type: "show_defense_info",
+                power: "total_defense_power",
+                player: "target_p",
+            },
             { type: "end_loop" },
             { type: "timeout", duration: 300 },
+            {
+                type: "if",
+                condition: {
+                    type: ">",
+                    v1: "power_num",
+                    v2: "total_defense_power",
+                },
+            },
             {
                 type: "call",
                 stream: "common.damage",
                 params: ["target_p", "damage_num"],
             },
+            { type: "end_if" },
             { type: "timeout", duration: 300 },
             { type: "hide_defense_info", player: "target_p" },
             {

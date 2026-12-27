@@ -23,7 +23,7 @@ export type CalculationEntry =
           v: NumberEntry;
       }
     | {
-          type: "+" | "==";
+          type: "+" | "==" | ">";
           v1: NumberEntry;
           v2: NumberEntry;
       };

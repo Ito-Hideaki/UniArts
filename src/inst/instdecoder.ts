@@ -125,6 +125,8 @@ function doOperation(entry: CalculationEntry, memory: FullMemory): number {
             return getNumber(entry.v1, memory) == getNumber(entry.v2, memory)
                 ? 1
                 : 0;
+        case ">":
+            return +(getNumber(entry.v1, memory) > getNumber(entry.v2, memory));
     }
 }
 export function getNumber(entry: NumberEntry, memory: FullMemory): number {
@@ -143,6 +145,7 @@ export function getNumber(entry: NumberEntry, memory: FullMemory): number {
         }
         case "+":
         case "==":
+        case ">":
         case "!":
             return doOperation(entry, memory);
         case "var":

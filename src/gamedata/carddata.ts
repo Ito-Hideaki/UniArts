@@ -23,15 +23,19 @@ export const CARD_DATA: { [k: string]: CardData } = {
                         key: "enemy_p",
                     },
                     { type: "save_num", value: 1, key: "damage_num" },
+                    { type: "save_num", value: 30, key: "power_num" },
                     {
                         type: "call",
                         stream: "common.attack",
-                        params: ["enemy_p", "damage_num"],
+                        params: ["enemy_p", "power_num", "damage_num"],
                     },
                 ],
             },
             defendable: {
                 body: [{ type: "return", value: 1 }],
+            },
+            defensePower: {
+                body: [{ type: "return", value: 20 }],
             },
         },
     },
