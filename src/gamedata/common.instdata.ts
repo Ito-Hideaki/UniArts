@@ -154,6 +154,7 @@ export const commonStream: { [k: string]: InstStream } = {
                 type: "call",
                 stream: "common.pick_one_from_deck",
                 params: [],
+                callingPlayer: "target_p",
                 saveTo: "target",
             },
             {
