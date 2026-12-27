@@ -81,7 +81,6 @@ export class CardObject extends Phaser.GameObjects.Image {
         this.run = run;
 
         this.setOrigin(0.5, 0.5);
-        this.setScale(2);
         this.enableFilters();
         this.darkenColorMatrix = this.filters?.internal.addColorMatrix();
         this.darkenColorMatrix?.colorMatrix.brightness(0.75);
@@ -182,7 +181,7 @@ export class CardObject extends Phaser.GameObjects.Image {
     private getDestinationFromPile(pileObject: PileObject) {
         const { x, y } = pileObject.getCardXY(this.card);
         const relativeDepth = pileObject.getCardRelativeDepth(this.card);
-        const stillBaseScale = 2;
+        const stillBaseScale = 1;
         const stillScale = pileObject
             ? pileObject.getCardScale(stillBaseScale)
             : stillBaseScale;

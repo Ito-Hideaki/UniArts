@@ -11,8 +11,8 @@ export const trumpcardKeys = (() => {
 export const imagecardKeys = ["back", "sword", "shuriken", "light_kick"];
 
 export const CARD_TEXTURE_DATA = {
-    cardWidth: 70,
-    cardHeight: 100,
+    cardWidth: 140,
+    cardHeight: 200,
     cardsPerRow: 10,
     keys: [...imagecardKeys, ...trumpcardKeys],
 };

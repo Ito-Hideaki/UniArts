@@ -22,6 +22,13 @@ const suitColor: { [s in Suit]: string } = {
     d: COLOR.yellow,
 };
 
+/** Suit Area Width */
+const saw = h / 5;
+const padding = saw / 10;
+
+/** Suit Width */
+const sw = saw - padding;
+
 function drawVerticalText(
     ctx: CanvasRenderingContext2D,
     text: string,
@@ -31,11 +38,15 @@ function drawVerticalText(
     const splitted = text.split("\n");
     ctx.save();
     ctx.fillStyle = color;
-    ctx.font = "20px Arial";
+    ctx.font = `${saw}px Arial`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     for (let i = 0; i < splitted.length; i++) {
-        ctx.fillText(splitted[i], (20 + 2) / 2, startY + 20 * i + 20 / 2);
+        ctx.fillText(
+            splitted[i],
+            (saw + padding) / 2,
+            startY + saw * i + saw / 2,
+        );
     }
     ctx.restore();
 }
@@ -46,15 +57,15 @@ async function drawSuitAndRank(
     rank: string,
 ) {
     ctx.drawImage(
-        await loadImage(18, 18, `assets/suit_${suit}.svg`),
-        2,
-        2,
-        18,
-        18,
+        await loadImage(sw, sw, `assets/suit_${suit}.svg`),
+        padding,
+        padding,
+        sw,
+        sw,
     );
 
     const color = suitColor[suit];
-    drawVerticalText(ctx, rank, color, 20 + 2);
+    drawVerticalText(ctx, rank, color, saw + padding);
 }
 
 async function generate(ctx: CanvasRenderingContext2D, key: string) {
