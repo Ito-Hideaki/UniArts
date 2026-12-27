@@ -1,10 +1,5 @@
 import type { CardInfo } from "#abstracts/card";
-import type { InstStream } from "#inst/inst";
-
-interface CardData {
-    info: CardInfo;
-    stream: { [k: string]: InstStream };
-}
+import type { CardData } from "./carddata";
 
 const suits = [
     { id: "s", name: "スペード" },
@@ -37,6 +32,7 @@ const cardInfos: CardInfo[] = [
             return {
                 id,
                 name: `${suit.name}の${rank.name}`,
+                description: "",
                 imageFrame: id,
                 stream: {},
             };
@@ -45,6 +41,7 @@ const cardInfos: CardInfo[] = [
     ...["joker1", "joker2"].map((id) => ({
         id,
         name: "ジョーカー",
+        description: "",
         imageFrame: id,
         stream: {},
     })),

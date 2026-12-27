@@ -2,7 +2,7 @@ import type { CardInfo } from "#abstracts/card";
 import type { InstStream } from "#inst/inst";
 import { TRUMP_CARD_DATA } from "./trump.carddata";
 
-interface CardData {
+export interface CardData {
     info: CardInfo;
     stream: { [k: string]: InstStream };
 }
@@ -12,6 +12,7 @@ export const CARD_DATA: { [k: string]: CardData } = {
         info: {
             id: "sample",
             name: "サンプル",
+            description: "",
             imageFrame: "sword",
         },
         stream: {
@@ -43,6 +44,7 @@ export const CARD_DATA: { [k: string]: CardData } = {
         info: {
             id: "sample2",
             name: "サンプル2",
+            description: "",
             imageFrame: "shuriken",
         },
         stream: {

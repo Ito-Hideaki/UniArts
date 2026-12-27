@@ -4,6 +4,7 @@ import type { Pile } from "./pile";
 export interface CardInfo {
     id: string;
     name: string;
+    description: string;
     imageFrame: string;
 }
 
