@@ -103,24 +103,16 @@ export const commonStream: { [k: string]: InstStream } = {
                 until: "amount_num",
             },
             {
-                type: "save_card",
-                key: "used_cards",
-                value: {
-                    type: "pile",
-                    pile: {
-                        key: "used",
-                        player: "target_p",
-                    },
-                },
+                type: "call",
+                stream: "common.pick_one_from_deck",
+                params: ["target_p"],
+                saveTo: "target",
             },
             {
-                type: "save_card",
-                key: "target",
-                value: {
-                    type: "top",
-                    max: 1,
-                    source: "used_cards",
-                },
+                type: "set_card_state",
+                target: "target",
+                key: "isFront",
+                value: 1,
             },
             {
                 type: "move",
@@ -135,24 +127,10 @@ export const commonStream: { [k: string]: InstStream } = {
         paramAliases: ["player"],
         body: [
             {
-                type: "save_card",
-                key: "deck_cards",
-                value: {
-                    type: "pile",
-                    pile: {
-                        key: "deck",
-                        player: "player",
-                    },
-                },
-            },
-            {
-                type: "save_card",
-                value: {
-                    type: "top",
-                    max: 1,
-                    source: "deck_cards",
-                },
-                key: "drawn",
+                type: "call",
+                stream: "common.pick_one_from_deck",
+                params: ["player"],
+                saveTo: "drawn",
             },
             {
                 type: "set_card_state",
@@ -217,6 +195,57 @@ export const commonStream: { [k: string]: InstStream } = {
                 key: "defendable_enemy_hands",
             },
             { type: "return", value: "defendable_enemy_hands" },
+        ],
+    },
+    pick_one_from_deck: {
+        paramAliases: ["player"],
+        body: [
+            {
+                type: "save_card",
+                key: "deck_cards",
+                value: {
+                    type: "pile",
+                    pile: {
+                        key: "deck",
+                        player: "player",
+                    },
+                },
+            },
+            {
+                type: "if",
+                condition: {
+                    type: "==",
+                    v1: { type: "cards_length", source: "deck_cards" },
+                    v2: 0,
+                },
+            },
+            {
+                type: "call",
+                stream: "system.replenish_deck",
+                params: ["player"],
+            },
+            {
+                type: "save_card",
+                key: "deck_cards",
+                value: {
+                    type: "pile",
+                    pile: {
+                        key: "deck",
+                        player: "player",
+                    },
+                },
+            },
+            { type: "end_if" },
+            {
+                type: "save_card",
+                key: "picked",
+                value: {
+                    type: "top",
+                    source: "deck_cards",
+                    max: 1,
+                },
+            },
+            { type: "return", value: "picked" },
         ],
     },
 };
