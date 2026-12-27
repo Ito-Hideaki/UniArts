@@ -8,7 +8,7 @@ export const trumpcardKeys = (() => {
     return keys;
 })();
 
-export const imagecardKeys = ["back", "sword", "shuriken"];
+export const imagecardKeys = ["back", "sword", "shuriken", "light_kick"];
 
 export const CARD_TEXTURE_DATA = {
     cardWidth: 70,

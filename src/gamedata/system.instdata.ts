@@ -59,7 +59,7 @@ export const systemStream: { [k: string]: InstStream } = {
             {
                 type: "create_card",
                 saveTo: "card",
-                id: "sample2",
+                id: "light_kick",
                 pile: { key: "deck", player: "pi" },
             },
             { type: "else" },
