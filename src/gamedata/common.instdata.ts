@@ -252,7 +252,7 @@ export const commonStream: { [k: string]: InstStream } = {
             },
             {
                 type: "call",
-                stream: "system.replenish_deck",
+                stream: "common.replenish_deck",
                 params: [],
             },
             {
@@ -277,6 +277,36 @@ export const commonStream: { [k: string]: InstStream } = {
                 },
             },
             { type: "return", value: "picked" },
+        ],
+    },
+
+    replenish_deck: {
+        body: [
+            {
+                type: "save_card",
+                key: "used_cards",
+                value: {
+                    type: "pile",
+                    pile: {
+                        key: "used",
+                        player: "c.player",
+                    },
+                },
+            },
+            {
+                type: "move",
+                target: "used_cards",
+                to: { key: "deck", player: "player" },
+            },
+            {
+                type: "set_card_state",
+                target: "used_cards",
+                key: "isFront",
+                value: 0,
+            },
+            { type: "timeout", duration: 500 },
+            { type: "shuffle", pile: { player: "player", key: "deck" } },
+            { type: "timeout", duration: 500 },
         ],
     },
 };
