@@ -312,7 +312,7 @@ export const commonStream: { [k: string]: InstStream } = {
             {
                 type: "move",
                 target: "used_cards",
-                to: { key: "deck", player: "player" },
+                to: { key: "deck", player: "c.player" },
             },
             {
                 type: "set_card_state",
@@ -321,7 +321,7 @@ export const commonStream: { [k: string]: InstStream } = {
                 value: 0,
             },
             { type: "timeout", duration: 500 },
-            { type: "shuffle", pile: { player: "player", key: "deck" } },
+            { type: "shuffle", pile: { player: "c.player", key: "deck" } },
             { type: "timeout", duration: 500 },
         ],
     },
