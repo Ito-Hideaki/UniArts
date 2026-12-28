@@ -1,6 +1,5 @@
 import Phaser from "phaser";
 import { createPiles } from "./gameobjects/pilelayout";
-import { addCardTextureFrames } from "#texture/cardtexture";
 import { vPath } from "./util";
 import { TurnDisplay } from "#gameobjects/turndisplay";
 import { Run, startRun } from "./run";
@@ -13,6 +12,7 @@ import { systemStream } from "#gamedata/system.instdata";
 import { Background } from "#gameobjects/background";
 import { FinishButton } from "#gameobjects/finishbutton";
 import { AttackInfo, DefenseInfo } from "#gameobjects/attackinfo";
+import { loadAndCreateCardTexture } from "#texture/cardtexture";
 
 const MAX_PLAYER_NUM = 2;
 
@@ -32,11 +32,7 @@ export class GameScene extends Phaser.Scene {
     preload() {
         this.load.image("grid_rb", vPath("/image/grid_rb.png"));
         this.load.image("grid_gray", vPath("/image/grid_gray.png"));
-        this.load.image("card", vPath("/image/card.png"));
-        this.load.once("complete", () => {
-            const cardTexture = this.textures.get("card");
-            addCardTextureFrames(cardTexture);
-        });
+        loadAndCreateCardTexture(this);
         this.load.image("turn_display", vPath("/image/turn_display.png"));
         this.load.once("complete", () => {
             const texture = this.textures.get("turn_display");

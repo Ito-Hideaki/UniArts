@@ -18,3 +18,13 @@ export function loadImage(width: number, height: number, filePath: string) {
         );
     });
 }
+
+export function getTypedKeys<T extends object>(
+    obj: T,
+): Extract<keyof T, string>[] {
+    const keys: Extract<keyof T, string>[] = [];
+    for (const key in obj) {
+        keys.push(key);
+    }
+    return keys;
+}

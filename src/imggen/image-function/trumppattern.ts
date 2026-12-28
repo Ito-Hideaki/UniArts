@@ -1,5 +1,5 @@
 import type { ImageFunctionExport } from "#imggen/type";
-import { CARD_TEXTURE_DATA, trumpcardKeys } from "#imggen/data/cardtexture";
+import { CARD_TEXTURE_DATA, cardsheetKeys } from "#imggen/data/cardtexture";
 import { loadImage } from "#imggen/util";
 import { type Suit } from "#gamedata/trump.carddata";
 import {
@@ -99,5 +99,5 @@ export default {
     width: w,
     height: h,
     generate,
-    getKeys: () => trumpcardKeys.map(getPatternKeyFromFrameKey),
+    getKeys: () => cardsheetKeys.trump.map(getPatternKeyFromFrameKey),
 } satisfies ImageFunctionExport;

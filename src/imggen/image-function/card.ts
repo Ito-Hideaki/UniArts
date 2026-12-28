@@ -1,5 +1,5 @@
 import type { Context, ImageFunctionExport } from "#imggen/type";
-import { CARD_TEXTURE_DATA } from "#imggen/data/cardtexture";
+import { allCardKeys, CARD_TEXTURE_DATA } from "#imggen/data/cardtexture";
 import { getPatternKeyFromFrameKey } from "./imagecardpattern";
 
 const w = CARD_TEXTURE_DATA.cardWidth;
@@ -36,5 +36,5 @@ export default {
     width: w,
     height: h,
     generate,
-    getKeys: () => CARD_TEXTURE_DATA.keys.map(getCardKeyFromFrameKey),
+    getKeys: () => allCardKeys.map(getCardKeyFromFrameKey),
 } satisfies ImageFunctionExport;
