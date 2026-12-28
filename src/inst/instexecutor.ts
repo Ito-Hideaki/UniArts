@@ -162,145 +162,165 @@ export class RunningInstStream {
 
     /** @return stream that the manager will run after this control */
     private executeControl(control: Control): RunningInstStream | undefined {
-        switch (control.type) {
-            case "jump":
-                const streamKey = getStreamKey(control.stream, this.fullMemory);
-                const stream = this.run.registeredStream.get(streamKey);
-                if (stream) {
-                    return new RunningInstStream(this.run, stream);
-                } else {
-                    console.error(`stream ${control.stream} was not found`);
+        try {
+            switch (control.type) {
+                case "jump":
+                    const streamKey = getStreamKey(
+                        control.stream,
+                        this.fullMemory,
+                    );
+                    const stream = this.run.registeredStream.get(streamKey);
+                    if (stream) {
+                        return new RunningInstStream(this.run, stream);
+                    } else {
+                        console.error(`stream ${control.stream} was not found`);
+                        return this;
+                    }
+                case "return":
+                    if (this.callInfo) {
+                        const returnValue: MemoryValue | undefined =
+                            typeof control.value === "string"
+                                ? FullMemory.get(this.fullMemory, control.value)
+                                : control.value;
+                        this.callInfo.return(returnValue);
+                    }
+                    return undefined;
+                case "loop": {
+                    const nextInst = this.stream.body[this.runningIndex + 1];
+                    if (nextInst.type === "state_iteration") {
+                        const statement = nextInst;
+                        const varKey = FullMemory.getKeyFromEntry(
+                            this.fullMemory,
+                            statement.var,
+                        );
+                        FullMemory.set(
+                            this.fullMemory,
+                            varKey,
+                            getNumber(statement.initAs, this.fullMemory),
+                        );
+                    }
+                    this.runningIndex++;
                     return this;
                 }
-            case "return":
-                if (this.callInfo) {
-                    const returnValue: MemoryValue | undefined =
-                        typeof control.value === "string"
-                            ? FullMemory.get(this.fullMemory, control.value)
-                            : control.value;
-                    this.callInfo.return(returnValue);
-                }
-                return undefined;
-            case "loop": {
-                const nextInst = this.stream.body[this.runningIndex + 1];
-                if (nextInst.type === "state_iteration") {
-                    const statement = nextInst;
-                    const varKey = FullMemory.getKeyFromEntry(
-                        this.fullMemory,
-                        statement.var,
-                    );
-                    FullMemory.set(
-                        this.fullMemory,
-                        varKey,
-                        getNumber(statement.initAs, this.fullMemory),
-                    );
-                }
-                this.runningIndex++;
-                return this;
-            }
-            case "state_iteration": {
-                const loopIndex = this.runningIndex - 1;
-                const loop = this.stream.body[loopIndex];
-                if (loop.type !== "loop")
-                    throw "statement position is invalid; previous instruction is not loop";
-                const endloopIndex = findEndOfWrap(
-                    this.runningIndex,
-                    "end_loop",
-                    this.stream,
-                );
-                if (!endloopIndex) throw "unable to find the end of the loop";
-
-                const varKey = FullMemory.getKeyFromEntry(
-                    this.fullMemory,
-                    control.var,
-                );
-                if (
-                    getNumber(varKey, this.fullMemory) >=
-                    getNumber(control.until, this.fullMemory)
-                ) {
-                    this.runningIndex = endloopIndex + 1;
-                } else {
-                    this.runningIndex++;
-                }
-                return this;
-            }
-            case "end_loop":
-                const beginningIndex = findBeginningOfWrap(
-                    this.runningIndex,
-                    "loop",
-                    this.stream,
-                );
-                if (beginningIndex === undefined)
-                    throw "unable to find the beginning of the loop";
-                const mayStatement = this.stream.body[beginningIndex + 1];
-                if (mayStatement.type === "state_iteration") {
-                    const statement = mayStatement;
-                    const varKey = FullMemory.getKeyFromEntry(
-                        this.fullMemory,
-                        statement.var,
-                    );
-                    FullMemory.set(
-                        this.fullMemory,
-                        varKey,
-                        getNumber(varKey, this.fullMemory) + 1,
-                    );
-                }
-                this.runningIndex = beginningIndex + 1;
-                return this;
-            case "break":
-                if (
-                    control.if !== undefined &&
-                    !getNumber(control.if, this.fullMemory)
-                ) {
-                    this.runningIndex++;
-                } else {
-                    const endIndex = findEndOfWrap(
+                case "state_iteration": {
+                    const loopIndex = this.runningIndex - 1;
+                    const loop = this.stream.body[loopIndex];
+                    if (loop.type !== "loop")
+                        throw "statement position is invalid; previous instruction is not loop";
+                    const endloopIndex = findEndOfWrap(
                         this.runningIndex,
                         "end_loop",
                         this.stream,
                     );
-                    if (endIndex === undefined)
+                    if (!endloopIndex)
                         throw "unable to find the end of the loop";
-                    this.runningIndex = endIndex + 1;
-                }
-                return this;
-            case "if":
-                if (getNumber(control.condition, this.fullMemory)) {
-                    this.runningIndex++;
-                    return this;
-                } else {
-                    let stopAtElseIf = false;
-                    while (1) {
-                        const elseIfIndex = findEndOfWrap(
-                            this.runningIndex,
-                            "else_if",
-                            this.stream,
-                        );
-                        if (elseIfIndex === undefined) break;
-                        this.runningIndex = elseIfIndex;
-                        const elseIf = this.stream.body[
-                            elseIfIndex
-                        ] as ControlType["ElseIf"];
-                        if (getNumber(elseIf.condition, this.fullMemory)) {
-                            stopAtElseIf = true;
-                            break;
-                        }
-                    }
-                    if (stopAtElseIf) {
-                        this.runningIndex++;
-                        return this;
-                    }
 
-                    const elseIndex = findEndOfWrap(
+                    const varKey = FullMemory.getKeyFromEntry(
+                        this.fullMemory,
+                        control.var,
+                    );
+                    if (
+                        getNumber(varKey, this.fullMemory) >=
+                        getNumber(control.until, this.fullMemory)
+                    ) {
+                        this.runningIndex = endloopIndex + 1;
+                    } else {
+                        this.runningIndex++;
+                    }
+                    return this;
+                }
+                case "end_loop":
+                    const beginningIndex = findBeginningOfWrap(
                         this.runningIndex,
-                        "else",
+                        "loop",
                         this.stream,
                     );
-                    if (elseIndex !== undefined) {
-                        this.runningIndex = elseIndex + 1;
-                        return this;
+                    if (beginningIndex === undefined)
+                        throw "unable to find the beginning of the loop";
+                    const mayStatement = this.stream.body[beginningIndex + 1];
+                    if (mayStatement.type === "state_iteration") {
+                        const statement = mayStatement;
+                        const varKey = FullMemory.getKeyFromEntry(
+                            this.fullMemory,
+                            statement.var,
+                        );
+                        FullMemory.set(
+                            this.fullMemory,
+                            varKey,
+                            getNumber(varKey, this.fullMemory) + 1,
+                        );
                     }
+                    this.runningIndex = beginningIndex + 1;
+                    return this;
+                case "break":
+                    if (
+                        control.if !== undefined &&
+                        !getNumber(control.if, this.fullMemory)
+                    ) {
+                        this.runningIndex++;
+                    } else {
+                        const endIndex = findEndOfWrap(
+                            this.runningIndex,
+                            "end_loop",
+                            this.stream,
+                        );
+                        if (endIndex === undefined)
+                            throw "unable to find the end of the loop";
+                        this.runningIndex = endIndex + 1;
+                    }
+                    return this;
+                case "if":
+                    if (getNumber(control.condition, this.fullMemory)) {
+                        this.runningIndex++;
+                        return this;
+                    } else {
+                        let stopAtElseIf = false;
+                        while (1) {
+                            const elseIfIndex = findEndOfWrap(
+                                this.runningIndex,
+                                "else_if",
+                                this.stream,
+                            );
+                            if (elseIfIndex === undefined) break;
+                            this.runningIndex = elseIfIndex;
+                            const elseIf = this.stream.body[
+                                elseIfIndex
+                            ] as ControlType["ElseIf"];
+                            if (getNumber(elseIf.condition, this.fullMemory)) {
+                                stopAtElseIf = true;
+                                break;
+                            }
+                        }
+                        if (stopAtElseIf) {
+                            this.runningIndex++;
+                            return this;
+                        }
 
+                        const elseIndex = findEndOfWrap(
+                            this.runningIndex,
+                            "else",
+                            this.stream,
+                        );
+                        if (elseIndex !== undefined) {
+                            this.runningIndex = elseIndex + 1;
+                            return this;
+                        }
+
+                        const endIndex = findEndOfWrap(
+                            this.runningIndex,
+                            "end_if",
+                            this.stream,
+                        );
+                        if (endIndex === undefined) {
+                            throw "unable to find the end of the if";
+                        } else {
+                            this.runningIndex = endIndex + 1;
+                            return this;
+                        }
+                    }
+                    throw "unreachable";
+                case "else":
+                case "else_if":
                     const endIndex = findEndOfWrap(
                         this.runningIndex,
                         "end_if",
@@ -310,26 +330,16 @@ export class RunningInstStream {
                         throw "unable to find the end of the if";
                     } else {
                         this.runningIndex = endIndex + 1;
-                        return this;
                     }
-                }
-                throw "unreachable";
-            case "else":
-            case "else_if":
-                const endIndex = findEndOfWrap(
-                    this.runningIndex,
-                    "end_if",
-                    this.stream,
-                );
-                if (endIndex === undefined) {
-                    throw "unable to find the end of the if";
-                } else {
-                    this.runningIndex = endIndex + 1;
-                }
-                return this;
-            case "end_if":
-                this.runningIndex++;
-                return this;
+                    return this;
+                case "end_if":
+                    this.runningIndex++;
+                    return this;
+            }
+        } catch (e) {
+            throw new Error(
+                `${String(e)}\nat control ${JSON.stringify(control)}`,
+            );
         }
     }
 }

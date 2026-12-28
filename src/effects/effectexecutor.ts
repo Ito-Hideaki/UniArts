@@ -100,108 +100,114 @@ export class EffectExecutor {
             run: this.run.state,
             local: context.localMemory,
         };
-
-        switch (effect.type) {
-            case "test":
-                return new DoneEffect();
-            case "get_card_state": {
-                const cards = fetchCards(effect.source, fullMemory);
-                const states = cards.map((card) => {
-                    const value = card.state[effect.key];
-                    const parsed = typeof value === "boolean" ? +value : value;
-                    return parsed;
-                });
-                FullMemory.set(fullMemory, effect.saveTo, states);
-                return new DoneEffect();
-            }
-            case "set_card_state": {
-                const cards = fetchCards(effect.target, fullMemory);
-                for (const card of cards) {
-                    switch (effect.key) {
-                        case "isFront":
-                            card.state[effect.key] = !!getNumber(
-                                effect.value,
-                                context.fullMemory,
-                            );
-                            break;
-                    }
+        try {
+            switch (effect.type) {
+                case "test":
+                    return new DoneEffect();
+                case "get_card_state": {
+                    const cards = fetchCards(effect.source, fullMemory);
+                    const states = cards.map((card) => {
+                        const value = card.state[effect.key];
+                        const parsed =
+                            typeof value === "boolean" ? +value : value;
+                        return parsed;
+                    });
+                    FullMemory.set(fullMemory, effect.saveTo, states);
+                    return new DoneEffect();
                 }
-                return new DoneEffect();
+                case "set_card_state": {
+                    const cards = fetchCards(effect.target, fullMemory);
+                    for (const card of cards) {
+                        switch (effect.key) {
+                            case "isFront":
+                                card.state[effect.key] = !!getNumber(
+                                    effect.value,
+                                    context.fullMemory,
+                                );
+                                break;
+                        }
+                    }
+                    return new DoneEffect();
+                }
+                case "stop_card_visual_effect": {
+                    const cards = getCardsFromSelector(
+                        effect.target,
+                        fullMemory,
+                        run.board,
+                    );
+                    executeStopVisualCardEffect(run, effect, cards);
+                    return new DoneEffect();
+                }
+                case "show_attack_info": {
+                    const player = getNumber(effect.player, fullMemory);
+                    run.getUI("attackInfo")[player].job = {
+                        damage: getNumber(effect.damage, fullMemory),
+                        power: getNumber(effect.power, fullMemory),
+                    };
+                    return new DoneEffect();
+                }
+                case "hide_attack_info": {
+                    const player = getNumber(effect.player, fullMemory);
+                    run.getUI("attackInfo")[player].job = undefined;
+                    return new DoneEffect();
+                }
+                case "show_defense_info": {
+                    const player = getNumber(effect.player, fullMemory);
+                    run.getUI("defenseInfo")[player].job = {
+                        power: getNumber(effect.power, fullMemory),
+                    };
+                    return new DoneEffect();
+                }
+                case "hide_defense_info": {
+                    const player = getNumber(effect.player, fullMemory);
+                    run.getUI("defenseInfo")[player].job = undefined;
+                    return new DoneEffect();
+                }
+                case "save_card":
+                    const cardsToSave = getCardsFromSelector(
+                        effect.value,
+                        fullMemory,
+                        run.board,
+                    );
+                    FullMemory.set(fullMemory, effect.key, cardsToSave);
+                    return new DoneEffect();
+                case "save_numbers":
+                    const numbers = getNumArray(effect.value, fullMemory);
+                    FullMemory.set(fullMemory, effect.key, numbers);
+                    return new DoneEffect();
+                case "save_num":
+                    FullMemory.set(
+                        fullMemory,
+                        effect.key,
+                        getNumber(effect.value, fullMemory),
+                    );
+                    return new DoneEffect();
+                case "move": {
+                    return executeMoveEffect(this.run, effect, context);
+                }
+                case "shuffle": {
+                    return new RunningShuffleEffect(effect, this.run, context);
+                }
+                case "choose_card":
+                    return executeChooseCardEffect(
+                        this.run,
+                        effect,
+                        context,
+                        fetchCards(effect.target, fullMemory),
+                    );
+                case "create_card":
+                    return executeCreateCardEffect(this.run, effect, context);
+                case "timeout":
+                    return executeTimeoutEffect(this.run, effect, context);
+                case "call":
+                    return executeCallEffect(this.run, effect, context);
+                default:
+                    throw new ExhaustiveError(effect);
             }
-            case "stop_card_visual_effect": {
-                const cards = getCardsFromSelector(
-                    effect.target,
-                    fullMemory,
-                    run.board,
-                );
-                executeStopVisualCardEffect(run, effect, cards);
-                return new DoneEffect();
-            }
-            case "show_attack_info": {
-                const player = getNumber(effect.player, fullMemory);
-                run.getUI("attackInfo")[player].job = {
-                    damage: getNumber(effect.damage, fullMemory),
-                    power: getNumber(effect.power, fullMemory),
-                };
-                return new DoneEffect();
-            }
-            case "hide_attack_info": {
-                const player = getNumber(effect.player, fullMemory);
-                run.getUI("attackInfo")[player].job = undefined;
-                return new DoneEffect();
-            }
-            case "show_defense_info": {
-                const player = getNumber(effect.player, fullMemory);
-                run.getUI("defenseInfo")[player].job = {
-                    power: getNumber(effect.power, fullMemory),
-                };
-                return new DoneEffect();
-            }
-            case "hide_defense_info": {
-                const player = getNumber(effect.player, fullMemory);
-                run.getUI("defenseInfo")[player].job = undefined;
-                return new DoneEffect();
-            }
-            case "save_card":
-                const cardsToSave = getCardsFromSelector(
-                    effect.value,
-                    fullMemory,
-                    run.board,
-                );
-                FullMemory.set(fullMemory, effect.key, cardsToSave);
-                return new DoneEffect();
-            case "save_numbers":
-                const numbers = getNumArray(effect.value, fullMemory);
-                FullMemory.set(fullMemory, effect.key, numbers);
-                return new DoneEffect();
-            case "save_num":
-                FullMemory.set(
-                    fullMemory,
-                    effect.key,
-                    getNumber(effect.value, fullMemory),
-                );
-                return new DoneEffect();
-            case "move": {
-                return executeMoveEffect(this.run, effect, context);
-            }
-            case "shuffle": {
-                return new RunningShuffleEffect(effect, this.run, context);
-            }
-            case "choose_card":
-                return executeChooseCardEffect(
-                    this.run,
-                    effect,
-                    context,
-                    fetchCards(effect.target, fullMemory),
-                );
-            case "create_card":
-                return executeCreateCardEffect(this.run, effect, context);
-            case "timeout":
-                return executeTimeoutEffect(this.run, effect, context);
-            case "call":
-                return executeCallEffect(this.run, effect, context);
-            default:
-                throw new ExhaustiveError(effect);
+        } catch (e) {
+            throw new Error(
+                `${String(e)}\nat effect ${JSON.stringify(effect)}`,
+            );
         }
     }
 }
