@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="18"
+   height="18"
+   viewBox="0 0 4.7624999 4.7624999"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="suit_h.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="px"
+     inkscape:zoom="22.627417"
+     inkscape:cx="11.291611"
+     inkscape:cy="7.4909125"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer2" />
+  <defs
+     id="defs1">
+    <inkscape:path-effect
+       effect="mirror_symmetry"
+       start_point="2.3812499,0"
+       end_point="2.3812499,4.7624999"
+       center_point="2.3812499,2.3812499"
+       id="path-effect2"
+       is_visible="true"
+       lpeversion="1.2"
+       lpesatellites=""
+       mode="vertical"
+       discard_orig_path="false"
+       fuse_paths="true"
+       oposite_fuse="true"
+       split_items="false"
+       split_open="false"
+       link_styles="false" />
+  </defs>
+  <g
+     inkscape:groupmode="layer"
+     id="layer2"
+     inkscape:label="Layer 2">
+    <path
+       style="fill:#d70048;fill-opacity:1;stroke-width:0.268919"
+       d="M 2.38125,0.85383581 C 3.108587,-0.39598832 4.5122307,-0.0327853 4.7364601,1.16198 4.9612672,2.3598237 2.9902881,3.7382955 2.38125,4.6972654 1.7722118,3.7382955 -0.19876726,2.3598237 0.0260398,1.16198 0.25026922,-0.0327853 1.6539129,-0.39598832 2.38125,0.85383581 Z"
+       id="path2"
+       sodipodi:nodetypes="czc"
+       inkscape:path-effect="#path-effect2"
+       inkscape:original-d="M 2.3729818,0.86816405 C 3.0978946,-0.39873862 4.511378,-0.03732867 4.7364601,1.16198 4.9615421,2.3612887 2.9854638,3.7416675 2.3790215,4.700782" />
+  </g>
+</svg>

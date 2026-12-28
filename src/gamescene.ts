@@ -1,6 +1,6 @@
 import Phaser from "phaser";
 import { createPiles } from "./gameobjects/pilelayout";
-import { vPath } from "./util";
+import { storagePath } from "./util";
 import { TurnDisplay } from "#gameobjects/turndisplay";
 import { Run, startRun } from "./run";
 import { addButtonTexture } from "#texture/buttontexture";
@@ -30,20 +30,20 @@ export class GameScene extends Phaser.Scene {
     } = {};
 
     preload() {
-        this.load.image("grid_rb", vPath("/image/grid_rb.png"));
-        this.load.image("grid_gray", vPath("/image/grid_gray.png"));
+        this.load.image("grid_rb", storagePath("/image/grid_rb.png"));
+        this.load.image("grid_gray", storagePath("/image/grid_gray.png"));
         loadAndCreateCardTexture(this);
-        this.load.image("turn_display", vPath("/image/turn_display.png"));
+        this.load.image("turn_display", storagePath("/image/turn_display.png"));
         this.load.once("complete", () => {
             const texture = this.textures.get("turn_display");
             texture.add("opponent", 0, 0, 0, 300, 100);
             texture.add("you", 0, 0, 100, 300, 100);
         });
-        this.load.image("button", vPath("/image/button.png"));
+        this.load.image("button", storagePath("/image/button.png"));
         this.load.once("complete", () => addButtonTexture(this));
         this.load.image(
             "info_side_panel_bg",
-            vPath("/image/info_side_panel_bg.svg"),
+            storagePath("/image/info_side_panel_bg.svg"),
         );
     }
 

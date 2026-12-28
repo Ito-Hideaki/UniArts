@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import { CARD_TEXTURE_DATA, cardsheetKeys } from "#imggen/data/cardtexture";
 import { getCardXY } from "#imggen/image-function/cardsheet";
-import { vPath } from "#util";
+import { storagePath } from "#util";
 
 export function loadAndCreateCardTexture(scene: Phaser.Scene) {
     const cardsheetIdList: (keyof typeof cardsheetKeys)[] = [
@@ -11,7 +11,7 @@ export function loadAndCreateCardTexture(scene: Phaser.Scene) {
     ];
     const cardsheetImageKeys = cardsheetIdList.map((id) => `card_${id}`);
     cardsheetImageKeys.forEach((key) => {
-        scene.load.image(key, vPath(`image/${key}.png`));
+        scene.load.image(key, storagePath(`image/${key}.png`));
     });
     scene.load.once("complete", () => {
         const sourceTextures = cardsheetImageKeys.map((key) => {
