@@ -76,6 +76,9 @@ export const systemStream: { [k: string]: InstStream } = {
             { type: "end_loop" },
         ],
     },
+    finish: {
+        body: [{ type: "finish", winner: "r.winner" }],
+    },
     init: {
         body: [{ type: "save_num", key: "r.current_player", value: 0 }],
     },

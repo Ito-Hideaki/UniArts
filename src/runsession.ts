@@ -24,7 +24,7 @@ function prepareDeck(player: number, cards: string[]): Inst[] {
 
 export class RunSession {
     run;
-    state: "not_started" | "playing";
+    state: "not_started" | "playing" | "finished";
     constructor(run: Run) {
         this.run = run;
         this.state = "not_started";
@@ -65,5 +65,15 @@ export class RunSession {
         this.run.get.instStreamManager().executeStream({
             body: array,
         });
+    }
+
+    finishGame(winner: number) {
+        if (this.state !== "playing") {
+            throw new Error(`game is finished or not started yet`);
+        }
+        this.state = "finished";
+
+        const win = winner === 0;
+        this.run.getUI("syouhaiDisplay").emerge(win);
     }
 }

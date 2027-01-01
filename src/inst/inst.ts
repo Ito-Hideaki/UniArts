@@ -172,6 +172,10 @@ export type EffectType = {
         key: keyof CardState;
         saveTo: MemoryEntry;
     };
+    Finish: {
+        type: "finish";
+        winner: NumberEntry;
+    };
     SetCardState: SetCardStateEffect<keyof CardState>;
     StartCardVisualEffect: StartCardVisualEffectEffect<
         keyof CardVisualEffectData
@@ -284,6 +288,7 @@ export function CategorizeInst(
         case "choose_card":
         case "create_card":
         case "get_card_state":
+        case "finish":
         case "move":
         case "save_card":
         case "save_num":

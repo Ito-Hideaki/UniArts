@@ -13,6 +13,7 @@ import { Background } from "#gameobjects/background";
 import { FinishButton } from "#gameobjects/finishbutton";
 import { AttackInfo, DefenseInfo } from "#gameobjects/attackinfo";
 import { loadAndCreateCardTexture } from "#texture/cardtexture";
+import { SyouhaiDisplay } from "#gameobjects/syouhaidisplay";
 
 const MAX_PLAYER_NUM = 2;
 
@@ -27,6 +28,7 @@ export class GameScene extends Phaser.Scene {
         finishButtons?: FinishButton[];
         attackInfo?: AttackInfo[];
         defenseInfo?: DefenseInfo[];
+        syouhaiDisplay?: SyouhaiDisplay;
     } = {};
 
     preload() {
@@ -94,6 +96,7 @@ export class GameScene extends Phaser.Scene {
             .map((_, pID) => {
                 return this.add.existing(new DefenseInfo(this, run, pID));
             });
+        this.ui.syouhaiDisplay = new SyouhaiDisplay(this);
 
         for (const key in commonStream) {
             run.registeredStream.set("common." + key, commonStream[key]);

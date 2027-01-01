@@ -412,6 +412,16 @@ export const commonStream: { [k: string]: InstStream } = {
             { type: "return", value: "usable_cards" },
         ],
     },
+    lose: {
+        body: [
+            {
+                type: "save_num",
+                key: "r.winner",
+                value: { type: "!", v: "c.player" },
+            },
+            { type: "jump", stream: "system.finish" },
+        ],
+    },
     pick_one_from_deck: {
         body: [
             {
@@ -449,6 +459,16 @@ export const commonStream: { [k: string]: InstStream } = {
                     },
                 },
             },
+            { type: "end_if" },
+            {
+                type: "if",
+                condition: {
+                    type: "==",
+                    v1: { type: "cards_length", source: "deck_cards" },
+                    v2: 0,
+                },
+            },
+            { type: "call", stream: "common.lose", params: [] },
             { type: "end_if" },
             {
                 type: "save_card",

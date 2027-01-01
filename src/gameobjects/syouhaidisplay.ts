@@ -2,18 +2,12 @@ import Phaser from "phaser";
 import { LAYOUT } from "./layout";
 import { RENDERING_DEPTH } from "./depth";
 
+const SCALE = 2;
 export class SyouhaiDisplay extends Phaser.GameObjects.Image {
     curtain;
-    constructor(scene: Phaser.Scene, win: boolean) {
-        super(
-            scene,
-            LAYOUT.CANVAS_WIDTH / 2,
-            300,
-            "syouhai",
-            win ? "win" : "lose",
-        );
+    constructor(scene: Phaser.Scene) {
+        super(scene, LAYOUT.CANVAS_WIDTH / 2, 300, "syouhai");
         this.setOrigin(0.5);
-        const SCALE = 2;
         this.setScale(SCALE);
         this.setDepth(RENDERING_DEPTH.UI);
         this.alpha = 0;
@@ -31,7 +25,10 @@ export class SyouhaiDisplay extends Phaser.GameObjects.Image {
                 LAYOUT.CANVAS_HEIGHT,
             );
         });
+    }
 
+    emerge(win: boolean) {
+        this.setFrame(win ? "win" : "lose");
         const emergingTweenConfig = win
             ? {
                   targets: this,
@@ -46,8 +43,7 @@ export class SyouhaiDisplay extends Phaser.GameObjects.Image {
                   ease: "Linear",
                   duration: 1000,
               };
-
-        scene.tweens.chain({
+        this.scene.tweens.chain({
             tweens: [
                 {
                     targets: this.curtain,
@@ -56,6 +52,9 @@ export class SyouhaiDisplay extends Phaser.GameObjects.Image {
                     duration: 1000,
                 },
                 emergingTweenConfig,
+                {
+                    onActive: () => console.log("aaa"),
+                },
             ],
         });
     }

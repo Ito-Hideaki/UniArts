@@ -138,6 +138,11 @@ export class EffectExecutor {
                     executeStopVisualCardEffect(run, effect, cards);
                     return new DoneEffect();
                 }
+                case "finish": {
+                    const winner = getNumber(effect.winner, fullMemory);
+                    run.get.session().finishGame(winner);
+                    return new DoneEffect();
+                }
                 case "show_attack_info": {
                     const player = getNumber(effect.player, fullMemory);
                     run.getUI("attackInfo")[player].job = {
