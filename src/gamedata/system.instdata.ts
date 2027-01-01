@@ -3,6 +3,18 @@ import type { InstStream } from "#inst/inst";
 export const systemStream: { [k: string]: InstStream } = {
     start: {
         body: [
+            { type: "loop" },
+            {
+                type: "state_iteration",
+                var: "r.current_player",
+                initAs: 0,
+                until: 2,
+            },
+            {
+                type: "shuffle",
+                pile: { key: "deck", player: "r.current_player" },
+            },
+            { type: "end_loop" },
             { type: "call", stream: "system.deal_hands", params: [] },
             { type: "loop" },
             { type: "loop" },
