@@ -236,9 +236,8 @@ export type EffectType = {
 
 export type Effect = EffectType[keyof EffectType];
 export type ControlType = {
-    Jump: {
-        type: "jump";
-        stream: StreamEntry;
+    Interrupt: {
+        type: "interrupt";
     };
     Return: {
         type: "return";
@@ -309,7 +308,7 @@ export function CategorizeInst(
         case "end_if":
         case "end_loop":
         case "if":
-        case "jump":
+        case "interrupt":
         case "loop":
         case "state_iteration":
         case "return":

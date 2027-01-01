@@ -419,7 +419,7 @@ export const commonStream: { [k: string]: InstStream } = {
                 key: "r.winner",
                 value: { type: "!", v: "c.player" },
             },
-            { type: "jump", stream: "system.finish" },
+            { type: "interrupt" },
         ],
     },
     pick_one_from_deck: {

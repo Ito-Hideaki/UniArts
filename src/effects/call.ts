@@ -43,6 +43,12 @@ class RunningCallEffect extends RunningEffect {
                 return value;
             }),
             return: this.returnFunction,
+            interrupt: () => {
+                context.interrupt();
+                if (context.callInfo) {
+                    context.callInfo.interrupt();
+                }
+            },
         };
         if (effect.callingPlayer !== undefined) {
             callInfo.callingPlayer = getNumber(

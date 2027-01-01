@@ -14,6 +14,7 @@ import type { Run } from "#run";
 export type CallInfo = {
     params: MemoryValue[];
     return: (value?: MemoryValue) => void;
+    interrupt: () => void;
     callingPlayer?: number;
 };
 
@@ -146,6 +147,10 @@ export class RunningInstStream {
         }
     }
 
+    interrupt() {
+        this.runningIndex = this.stream.body.length;
+    }
+
     private executeNewInst(): 1 | 2 | RunningInstStream | undefined {
         const { category, inst } = CategorizeInst(
             this.stream.body[this.runningIndex],
@@ -164,18 +169,10 @@ export class RunningInstStream {
     private executeControl(control: Control): RunningInstStream | undefined {
         try {
             switch (control.type) {
-                case "jump":
-                    const streamKey = getStreamKey(
-                        control.stream,
-                        this.fullMemory,
-                    );
-                    const stream = this.run.registeredStream.get(streamKey);
-                    if (stream) {
-                        return new RunningInstStream(this.run, stream);
-                    } else {
-                        console.error(`stream ${control.stream} was not found`);
-                        return this;
-                    }
+                case "interrupt":
+                    this.interrupt();
+                    this.callInfo?.interrupt();
+                    return;
                 case "return":
                     if (this.callInfo) {
                         const returnValue: MemoryValue | undefined =
@@ -346,6 +343,7 @@ export class RunningInstStream {
 
 export class InstStreamManager {
     running: RunningInstStream | undefined;
+    queue: InstStream[] = [];
     private run;
 
     constructor(run: Run) {
@@ -353,8 +351,11 @@ export class InstStreamManager {
     }
 
     executeStream(stream: InstStream) {
-        if (this.running) throw "not finished previous stream yet";
-        this.running = new RunningInstStream(this.run, stream);
+        if (this.running) {
+            this.queue.push(stream);
+        } else {
+            this.running = new RunningInstStream(this.run, stream);
+        }
     }
 
     /** @return if it's completed or not (running) */
@@ -367,6 +368,14 @@ export class InstStreamManager {
                     break;
                 case 2:
                     return false;
+                case undefined:
+                    const next = this.queue.shift();
+                    if (next) {
+                        this.running = new RunningInstStream(this.run, next);
+                    } else {
+                        this.running = undefined;
+                    }
+                    break;
                 default:
                     this.running = result;
             }

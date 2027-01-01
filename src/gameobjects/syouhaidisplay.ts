@@ -52,9 +52,6 @@ export class SyouhaiDisplay extends Phaser.GameObjects.Image {
                     duration: 1000,
                 },
                 emergingTweenConfig,
-                {
-                    onActive: () => console.log("aaa"),
-                },
             ],
         });
     }

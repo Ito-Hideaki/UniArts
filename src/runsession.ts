@@ -65,6 +65,15 @@ export class RunSession {
         this.run.get.instStreamManager().executeStream({
             body: array,
         });
+        this.run.get.instStreamManager().executeStream({
+            body: [
+                {
+                    type: "call",
+                    stream: "system.finish",
+                    params: [],
+                },
+            ],
+        });
     }
 
     finishGame(winner: number) {
