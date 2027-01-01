@@ -45,6 +45,12 @@ export class GameScene extends Phaser.Scene {
             "info_side_panel_bg",
             storagePath("/image/info_side_panel_bg.svg"),
         );
+        this.load.image("syouhai", storagePath("/image/syouhai_display.png"));
+        this.load.once("complete", () => {
+            const texture = this.textures.get("syouhai");
+            texture.add("lose", 0, 0, 0, 420, 140);
+            texture.add("win", 0, 0, 140, 420, 140);
+        });
     }
 
     create() {

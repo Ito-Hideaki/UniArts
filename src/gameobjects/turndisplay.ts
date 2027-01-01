@@ -8,7 +8,7 @@ export class TurnDisplay extends Phaser.GameObjects.Image {
     scene: GameScene;
     constructor(scene: GameScene) {
         super(scene, 200, LAYOUT.CANVAS_HEIGHT / 2, "turn_display", "you");
-        this.setDepth(RENDERING_DEPTH.UI);
+        this.setDepth(RENDERING_DEPTH.PANEL + 1);
         scene.events.on("update", this.update, this);
         this.scene = scene;
     }
