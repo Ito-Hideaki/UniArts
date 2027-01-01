@@ -37,10 +37,21 @@ export class RunSession {
         this.state = "playing";
 
         const array: Inst[] = [];
-        const cards = [
-            ["sample", "sample_shield"],
-            ["sample", "sample_shield"],
+        const sampleDeckCards = [
+            "sample_shield",
+            "sample_shield",
+            "sample_shield",
+            "sample_shield",
+            "sample_punch",
+            "sample_punch",
+            "sample_punch",
+            "sample_punch",
+            "sample_katana",
+            "sample_katana",
+            "sample_bomb",
+            "sample_bomb",
         ];
+        const cards = [sampleDeckCards, sampleDeckCards];
         for (let player = 0; player < this.run.info.playerNum; player++) {
             array.push(...prepareDeck(player, cards[player]));
         }

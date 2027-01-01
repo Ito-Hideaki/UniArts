@@ -87,6 +87,84 @@ export const CARD_DATA: { [k: string]: CardData } = {
             },
         },
     },
+    sample_bomb: {
+        info: {
+            id: "sample_bomb",
+            name: "サンプル爆弾",
+            description: "",
+            imageFrame: "bomb",
+        },
+        stream: {
+            usable: {
+                body: [{ type: "return", value: 1 }],
+            },
+            onUse: {
+                body: [
+                    {
+                        type: "call",
+                        stream: "common.attack_to_next",
+                        params: [30, 3],
+                    },
+                ],
+            },
+        },
+    },
+    sample_punch: {
+        info: {
+            id: "sample_punch",
+            name: "サンプルパンチ",
+            description: "",
+            imageFrame: "fist",
+        },
+        stream: {
+            usable: {
+                body: [{ type: "return", value: 1 }],
+            },
+            onUse: {
+                body: [
+                    {
+                        type: "call",
+                        stream: "common.attack_to_next",
+                        params: [60, 1],
+                    },
+                ],
+            },
+        },
+    },
+    sample_katana: {
+        info: {
+            id: "sample_katana",
+            name: "サンプル刀",
+            description: "",
+            imageFrame: "katana",
+        },
+        stream: {
+            usable: {
+                body: [{ type: "return", value: 1 }],
+            },
+            onUse: {
+                body: [
+                    {
+                        type: "call",
+                        stream: "common.attack_to_next",
+                        params: [70, 1],
+                    },
+                ],
+            },
+            defendable: {
+                body: [{ type: "return", value: 1 }],
+            },
+            defense: {
+                body: [
+                    {
+                        type: "call",
+                        stream: "common.apply_defense",
+                        params: [30, 1],
+                    },
+                ],
+            },
+        },
+    },
     ...TRUMP_CARD_DATA,
     ...MUKIMUKI_CARD_DATA,
 };
