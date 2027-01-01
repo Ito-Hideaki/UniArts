@@ -4,6 +4,32 @@ const NULL_STREAM: InstStream = { body: [] };
 
 export const commonStream: { [k: string]: InstStream } = {
     null: NULL_STREAM,
+    apply_defense: {
+        paramAliases: ["power"],
+        body: [
+            {
+                type: "save_num",
+                key: "current_power",
+                value: {
+                    type: "var",
+                    key: {
+                        type: "nest",
+                        head: "r.defense_power",
+                        keys: ["c.player"],
+                    },
+                },
+            },
+            {
+                type: "save_num",
+                key: {
+                    type: "nest",
+                    head: "r.defense_power",
+                    keys: ["c.player"],
+                },
+                value: { type: "+", v1: "current_power", v2: "power" },
+            },
+        ],
+    },
     attack: {
         paramAliases: ["target_p", "power_num", "damage_num"],
         body: [
@@ -29,7 +55,15 @@ export const commonStream: { [k: string]: InstStream } = {
                 value: { type: "or", source: [] },
                 key: "defense",
             },
-            { type: "save_num", value: 0, key: "total_defense_power" },
+            {
+                type: "save_num",
+                value: 0,
+                key: {
+                    type: "nest",
+                    head: "r.defense_power",
+                    keys: ["c.player"],
+                },
+            },
             { type: "loop" },
             {
                 type: "save_card",
@@ -77,27 +111,36 @@ export const commonStream: { [k: string]: InstStream } = {
                 stream: {
                     type: "card_stream",
                     card: "picked_defense",
-                    stream: "defensePower",
+                    stream: "defense",
                 },
                 params: [],
-                saveTo: "defense_power",
-            },
-            {
-                type: "save_num",
-                value: {
-                    type: "+",
-                    v2: "total_defense_power",
-                    v1: "defense_power",
-                },
-                key: "total_defense_power",
             },
             {
                 type: "show_defense_info",
-                power: "total_defense_power",
+                power: {
+                    type: "var",
+                    key: {
+                        type: "nest",
+                        head: "r.defense_power",
+                        keys: ["c.player"],
+                    },
+                },
                 player: "target_p",
             },
             { type: "end_loop" },
             { type: "timeout", duration: 300 },
+            {
+                type: "save_num",
+                key: "total_defense_power",
+                value: {
+                    type: "var",
+                    key: {
+                        type: "nest",
+                        head: "r.defense_power",
+                        keys: ["c.player"],
+                    },
+                },
+            },
             {
                 type: "if",
                 condition: {

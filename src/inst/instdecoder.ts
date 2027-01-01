@@ -128,6 +128,11 @@ function doOperation(entry: CalculationEntry, memory: FullMemory): number {
                 : 0;
         case ">":
             return +(getNumber(entry.v1, memory) > getNumber(entry.v2, memory));
+        case "max":
+            return Math.max(
+                getNumber(entry.v1, memory),
+                getNumber(entry.v2, memory),
+            );
     }
 }
 export function getNumber(entry: NumberEntry, memory: FullMemory): number {
@@ -148,6 +153,7 @@ export function getNumber(entry: NumberEntry, memory: FullMemory): number {
         case "==":
         case ">":
         case "!":
+        case "max":
             return doOperation(entry, memory);
         case "var":
             const key = FullMemory.getKeyFromEntry(memory, entry.key);

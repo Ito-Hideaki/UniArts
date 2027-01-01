@@ -29,8 +29,14 @@ export const CARD_DATA: { [k: string]: CardData } = {
             defendable: {
                 body: [{ type: "return", value: 1 }],
             },
-            defensePower: {
-                body: [{ type: "return", value: 20 }],
+            defense: {
+                body: [
+                    {
+                        type: "call",
+                        stream: "common.apply_defense",
+                        params: [20],
+                    },
+                ],
             },
         },
     },
