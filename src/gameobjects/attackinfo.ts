@@ -9,6 +9,7 @@ interface AttackInfoJob {
 
 interface DefenseInfoJob {
     power: number;
+    damage: number;
 }
 
 class InfoObject<T extends {}> extends Phaser.GameObjects.Text {
@@ -72,7 +73,7 @@ export class DefenseInfo extends InfoObject<DefenseInfoJob> {
 
     getText(): string {
         if (this.job) {
-            return `PW: ${this.job.power}`;
+            return `PW: ${this.job.power}\nDM: ${this.job.damage}`;
         } else return "";
     }
 }

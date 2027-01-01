@@ -34,7 +34,7 @@ export const CARD_DATA: { [k: string]: CardData } = {
                     {
                         type: "call",
                         stream: "common.apply_defense",
-                        params: [20],
+                        params: [20, 1],
                     },
                 ],
             },

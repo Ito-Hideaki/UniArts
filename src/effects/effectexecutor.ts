@@ -155,6 +155,7 @@ export class EffectExecutor {
                     const player = getNumber(effect.player, fullMemory);
                     run.getUI("defenseInfo")[player].job = {
                         power: getNumber(effect.power, fullMemory),
+                        damage: getNumber(effect.damage, fullMemory),
                     };
                     return new DoneEffect();
                 }

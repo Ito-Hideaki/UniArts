@@ -5,7 +5,7 @@ const NULL_STREAM: InstStream = { body: [] };
 export const commonStream: { [k: string]: InstStream } = {
     null: NULL_STREAM,
     apply_defense: {
-        paramAliases: ["power"],
+        paramAliases: ["power", "damage"],
         body: [
             {
                 type: "save_num",
@@ -21,12 +21,33 @@ export const commonStream: { [k: string]: InstStream } = {
             },
             {
                 type: "save_num",
+                key: "current_damage",
+                value: {
+                    type: "var",
+                    key: {
+                        type: "nest",
+                        head: "r.defense_damage",
+                        keys: ["c.player"],
+                    },
+                },
+            },
+            {
+                type: "save_num",
                 key: {
                     type: "nest",
                     head: "r.defense_power",
                     keys: ["c.player"],
                 },
                 value: { type: "+", v1: "current_power", v2: "power" },
+            },
+            {
+                type: "save_num",
+                key: {
+                    type: "nest",
+                    head: "r.defense_damage",
+                    keys: ["c.player"],
+                },
+                value: { type: "max", v1: "current_damage", v2: "damage" },
             },
         ],
     },
@@ -61,6 +82,15 @@ export const commonStream: { [k: string]: InstStream } = {
                 key: {
                     type: "nest",
                     head: "r.defense_power",
+                    keys: ["c.player"],
+                },
+            },
+            {
+                type: "save_num",
+                value: 0,
+                key: {
+                    type: "nest",
+                    head: "r.defense_damage",
                     keys: ["c.player"],
                 },
             },
@@ -125,6 +155,14 @@ export const commonStream: { [k: string]: InstStream } = {
                         keys: ["c.player"],
                     },
                 },
+                damage: {
+                    type: "var",
+                    key: {
+                        type: "nest",
+                        head: "r.defense_damage",
+                        keys: ["c.player"],
+                    },
+                },
                 player: "target_p",
             },
             { type: "end_loop" },
@@ -142,6 +180,18 @@ export const commonStream: { [k: string]: InstStream } = {
                 },
             },
             {
+                type: "save_num",
+                key: "final_defense_damage",
+                value: {
+                    type: "var",
+                    key: {
+                        type: "nest",
+                        head: "r.defense_damage",
+                        keys: ["c.player"],
+                    },
+                },
+            },
+            {
                 type: "if",
                 condition: {
                     type: ">",
@@ -150,11 +200,32 @@ export const commonStream: { [k: string]: InstStream } = {
                 },
             },
             {
+                type: "save_num",
+                key: "damage_remained",
+                value: "damage_num",
+            },
+
+            { type: "else" },
+            {
+                type: "save_num",
+                key: "damage_remained",
+                value: {
+                    type: "max",
+                    v1: 0,
+                    v2: {
+                        type: "-",
+                        v1: "damage_num",
+                        v2: "final_defense_damage",
+                    },
+                },
+            },
+            { type: "end_if" },
+
+            {
                 type: "call",
                 stream: "common.damage",
                 params: ["target_p", "damage_num"],
             },
-            { type: "end_if" },
             { type: "timeout", duration: 300 },
             { type: "hide_defense_info", player: "target_p" },
             {

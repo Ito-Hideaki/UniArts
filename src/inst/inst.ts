@@ -23,7 +23,7 @@ export type CalculationEntry =
           v: NumberEntry;
       }
     | {
-          type: "+" | "==" | ">" | "max";
+          type: "+" | "-" | "==" | ">" | "max";
           v1: NumberEntry;
           v2: NumberEntry;
       };
@@ -195,6 +195,7 @@ export type EffectType = {
         type: "show_defense_info";
         player: NumberEntry;
         power: NumberEntry;
+        damage: NumberEntry;
     };
     HideDefenseInfo: {
         type: "hide_defense_info";
