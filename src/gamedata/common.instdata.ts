@@ -224,7 +224,7 @@ export const commonStream: { [k: string]: InstStream } = {
             {
                 type: "call",
                 stream: "common.damage",
-                params: ["target_p", "damage_num"],
+                params: ["target_p", "damage_remained"],
             },
             { type: "timeout", duration: 300 },
             { type: "hide_defense_info", player: "target_p" },
