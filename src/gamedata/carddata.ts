@@ -60,8 +60,30 @@ export const CARD_DATA: { [k: string]: CardData } = {
                     },
                 ],
             },
+            usable: {
+                body: [{ type: "return", value: 1 }],
+            },
+        },
+    },
+    sample_shield: {
+        info: {
+            id: "sample_shield",
+            name: "サンプル盾",
+            description: "",
+            imageFrame: "shield",
+        },
+        stream: {
             defendable: {
-                body: [{ type: "return", value: 0 }],
+                body: [{ type: "return", value: 1 }],
+            },
+            defense: {
+                body: [
+                    {
+                        type: "call",
+                        stream: "common.apply_defense",
+                        params: [50, 2],
+                    },
+                ],
             },
         },
     },
