@@ -7,7 +7,7 @@ import {
     type MemoryKey,
     type MemoryValue,
 } from "./inst";
-import { getNumber, getStreamKey } from "./instdecoder";
+import { getNumber } from "./instdecoder";
 import { FullMemory, Memory } from "./instdecoder";
 import type { Run } from "#run";
 
