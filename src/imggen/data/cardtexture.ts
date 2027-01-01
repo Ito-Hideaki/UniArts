@@ -9,7 +9,16 @@ const trumpcardKeys = (() => {
     return keys;
 })();
 
-const fundamentalcardKeys = ["back", "sword", "shuriken"];
+const fundamentalcardKeys = [
+    "back",
+    "sword",
+    "shuriken",
+    "bomb",
+    "fist",
+    "katana",
+    "long_sword",
+    "shield",
+];
 const mukimukicardKeys = ["light_kick"];
 
 export const cardsheetKeys = {
