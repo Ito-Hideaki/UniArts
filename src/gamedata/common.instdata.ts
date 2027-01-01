@@ -337,6 +337,7 @@ export const commonStream: { [k: string]: InstStream } = {
                     stream: "defendable",
                 },
                 saveTo: "defendable",
+                defaultValue: 0,
             },
             {
                 type: "save_numbers",
@@ -357,6 +358,58 @@ export const commonStream: { [k: string]: InstStream } = {
                 key: "defendable_enemy_hands",
             },
             { type: "return", value: "defendable_enemy_hands" },
+        ],
+    },
+    filter_usable: {
+        paramAliases: ["source"],
+        body: [
+            {
+                type: "save_numbers",
+                value: [],
+                key: "evaluation_numbers",
+            },
+            { type: "loop" },
+            {
+                type: "state_iteration",
+                var: "i",
+                initAs: 0,
+                until: { type: "cards_length", source: "source" },
+            },
+            {
+                type: "save_card",
+                value: { type: "at", source: "source", index: "i" },
+                key: "target_card",
+            },
+            {
+                type: "call",
+                params: [],
+                stream: {
+                    type: "card_stream",
+                    card: "target_card",
+                    stream: "usable",
+                },
+                saveTo: "usable",
+                defaultValue: 0,
+            },
+            {
+                type: "save_numbers",
+                value: {
+                    type: "flat",
+                    source: ["evaluation_numbers", ["usable"]],
+                },
+                key: "evaluation_numbers",
+            },
+            { type: "end_loop" },
+            {
+                type: "save_card",
+                value: {
+                    type: "filter",
+                    source: "source",
+                    evaluator: "evaluation_numbers",
+                },
+                key: "usable_cards",
+            },
+            { type: "return", value: "usable_cards" },
         ],
     },
     pick_one_from_deck: {

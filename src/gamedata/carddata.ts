@@ -17,6 +17,9 @@ export const CARD_DATA: { [k: string]: CardData } = {
             imageFrame: "sword",
         },
         stream: {
+            usable: {
+                body: [{ type: "return", value: 1 }],
+            },
             onUse: {
                 body: [
                     {

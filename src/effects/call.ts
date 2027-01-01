@@ -89,7 +89,15 @@ export function executeCallEffect(
             context.fullMemory,
             effect.saveTo,
         );
-        context.localMemory.delete(key);
+        const defaultValue =
+            effect.defaultValue !== undefined
+                ? getUnknown(effect.defaultValue, context.fullMemory)
+                : undefined;
+        if (defaultValue !== undefined) {
+            FullMemory.set(context.fullMemory, key, defaultValue);
+        } else {
+            context.localMemory.delete(key);
+        }
     }
     if (stream) {
         return new RunningCallEffect(effect, stream, context, run);

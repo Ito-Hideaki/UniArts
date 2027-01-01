@@ -9,6 +9,9 @@ export const MUKIMUKI_CARD_DATA: { [k: string]: CardData } = {
             imageFrame: "light_kick",
         },
         stream: {
+            usable: {
+                body: [{ type: "return", value: 1 }],
+            },
             onUse: {
                 body: [
                     {
@@ -17,9 +20,6 @@ export const MUKIMUKI_CARD_DATA: { [k: string]: CardData } = {
                         params: [30, 2],
                     },
                 ],
-            },
-            defendable: {
-                body: [{ type: "return", value: 0 }],
             },
         },
     },

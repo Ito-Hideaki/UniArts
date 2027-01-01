@@ -226,6 +226,7 @@ export type EffectType = {
         params: UnknownEntry[];
         saveTo?: MemoryEntry;
         callingPlayer?: NumberEntry;
+        defaultValue?: UnknownEntry;
     };
 };
 
