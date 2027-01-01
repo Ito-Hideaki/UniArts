@@ -10,6 +10,7 @@ import { isMemoryNumber, type Memory } from "./inst/instdecoder";
 import type { InstStream, MemoryKey } from "./inst/inst";
 import type { CardVisualEffectEntity } from "#effects/cardvisualeffect";
 import { ExoObject } from "#exolistener";
+import { RunSession } from "#runsession";
 
 type PlayerPiles = { [k: string]: Pile };
 
@@ -39,6 +40,7 @@ export interface Run {
     get: {
         instStreamManager: () => InstStreamManager;
         effectExecutor: () => EffectExecutor;
+        session: () => RunSession;
     };
     getUI: GameScene["getUI"];
     /** Explicit One and Only Listener */
@@ -52,6 +54,7 @@ export function startRun(scene: GameScene): Run {
     const getFrom: {
         instStreamManager?: InstStreamManager;
         effectExecutor?: EffectExecutor;
+        session?: RunSession;
     } = {};
     const info: GameInfo = {
         playerNum: 2,
@@ -72,6 +75,10 @@ export function startRun(scene: GameScene): Run {
         board,
         registeredStream,
         get: {
+            session: () => {
+                if (!getFrom.session) throw "getFrom.session is not set";
+                return getFrom.session;
+            },
             instStreamManager: () => {
                 if (!getFrom.instStreamManager)
                     throw "getFrom.instStreamManager is not initialized";
@@ -91,5 +98,6 @@ export function startRun(scene: GameScene): Run {
 
     getFrom.effectExecutor = new EffectExecutor(run);
     getFrom.instStreamManager = new InstStreamManager(run);
+    getFrom.session = new RunSession(run);
     return run;
 }

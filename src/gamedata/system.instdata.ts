@@ -3,7 +3,6 @@ import type { InstStream } from "#inst/inst";
 export const systemStream: { [k: string]: InstStream } = {
     start: {
         body: [
-            { type: "call", stream: "system.create_decks", params: [] },
             { type: "call", stream: "system.deal_hands", params: [] },
             { type: "loop" },
             { type: "loop" },
@@ -49,37 +48,6 @@ export const systemStream: { [k: string]: InstStream } = {
             { type: "call", stream: "common.draw", params: [] },
         ],
     },
-    create_decks: {
-        body: [
-            { type: "loop" },
-            { type: "state_iteration", var: "pi", initAs: 0, until: 2 },
-            { type: "loop" },
-            { type: "state_iteration", var: "i", initAs: 0, until: 10 },
-            { type: "if", condition: { type: "==", v1: "i", v2: 9 } },
-            {
-                type: "create_card",
-                saveTo: "card",
-                id: "light_kick",
-                pile: { key: "deck", player: "pi" },
-            },
-            { type: "else" },
-            {
-                type: "create_card",
-                saveTo: "card",
-                id: "sample",
-                pile: { key: "deck", player: "pi" },
-            },
-            { type: "end_if" },
-            {
-                type: "set_card_state",
-                target: "card",
-                key: "isFront",
-                value: 0,
-            },
-            { type: "end_loop" },
-            { type: "end_loop" },
-        ],
-    },
     deal_hands: {
         body: [
             { type: "loop" },
@@ -113,11 +81,17 @@ export const systemStream: { [k: string]: InstStream } = {
                 },
             },
             {
+                type: "call",
+                stream: "common.filter_usable",
+                params: ["hands"],
+                saveTo: "usable_cards",
+            },
+            {
                 type: "choose_card",
                 chooser: "c.player",
                 saveTo: "picked",
                 max: 1,
-                target: "hands",
+                target: "usable_cards",
             },
             {
                 type: "if",
