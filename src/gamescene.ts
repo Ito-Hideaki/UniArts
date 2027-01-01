@@ -96,7 +96,7 @@ export class GameScene extends Phaser.Scene {
             .map((_, pID) => {
                 return this.add.existing(new DefenseInfo(this, run, pID));
             });
-        this.ui.syouhaiDisplay = new SyouhaiDisplay(this);
+        this.ui.syouhaiDisplay = this.add.existing(new SyouhaiDisplay(this));
 
         for (const key in commonStream) {
             run.registeredStream.set("common." + key, commonStream[key]);
