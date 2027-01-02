@@ -1,6 +1,5 @@
 import Phaser from "phaser";
 import type { CardObject } from "./cardobject";
-import { HoverDetector } from "./clickdetector";
 import { LAYOUT } from "./layout";
 import type { Card } from "#abstracts/card";
 
@@ -24,7 +23,6 @@ function addText(elm: HTMLElement, card: Card) {
 
 export class CardDescriptionTooltip extends Phaser.GameObjects.DOMElement {
     cardObject;
-    hoverDetector;
 
     lastHovered = false;
     constructor(scene: Phaser.Scene, cardObject: CardObject) {
@@ -40,10 +38,9 @@ export class CardDescriptionTooltip extends Phaser.GameObjects.DOMElement {
         });
         addText(elm, cardObject.card);
         this.cardObject = cardObject;
-        this.hoverDetector = new HoverDetector(this.cardObject);
         this.addListener("mousemove");
         this.on("mousemove", () => {
-            this.hoverDetector.onOut();
+            cardObject.hoverDetector.onOut();
         });
         this.setOrigin(0, 0.5);
         scene.events.on(Phaser.Scenes.Events.UPDATE, this.update, this);
@@ -53,7 +50,7 @@ export class CardDescriptionTooltip extends Phaser.GameObjects.DOMElement {
     }
 
     update() {
-        const hovered = this.hoverDetector.hovered;
+        const hovered = this.cardObject.hoverDetector.hovered;
         if (hovered) {
             this.setVisible(true);
             if (!this.lastHovered) {
