@@ -47,7 +47,7 @@ export const commonStream: { [k: string]: InstStream } = {
                     head: "r.defense_damage",
                     keys: ["c.player"],
                 },
-                value: { type: "max", v1: "current_damage", v2: "damage" },
+                value: { type: "+", v1: "current_damage", v2: "damage" },
             },
         ],
     },
