@@ -159,6 +159,7 @@ export type EffectType = {
         target: CardEntry;
         max?: NumberEntry;
         saveTo: MemoryEntry;
+        chooseOne: boolean;
     };
     CreateCard: {
         type: "create_card";

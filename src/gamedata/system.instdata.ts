@@ -107,6 +107,7 @@ export const systemStream: { [k: string]: InstStream } = {
                 saveTo: "picked",
                 max: 1,
                 target: "usable_cards",
+                chooseOne: true,
             },
             {
                 type: "if",

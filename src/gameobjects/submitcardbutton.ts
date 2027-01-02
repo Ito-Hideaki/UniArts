@@ -30,6 +30,7 @@ export class SubmitCardButton extends Phaser.GameObjects.Image {
     update() {
         if (
             this.run.exoListener.selectCardsJob &&
+            this.run.exoListener.selectCardsJob.showButton &&
             this.run.exoListener.selectCardsJob.player === this.player
         ) {
             this.setVisible(true);

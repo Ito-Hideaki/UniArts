@@ -73,7 +73,10 @@ export class DefenseInfo extends InfoObject<DefenseInfoJob> {
 
     getText(): string {
         if (this.job) {
-            return `PW: ${this.job.power}\nDM: ${this.job.damage}`;
+            const powerText = this.job.power ? `PW: ${this.job.power}` : "";
+            const damageText = this.job.damage ? `DM: ${this.job.damage}` : "";
+            const lineBreak = powerText.length && damageText.length ? "\n" : "";
+            return powerText + lineBreak + damageText;
         } else return "";
     }
 }

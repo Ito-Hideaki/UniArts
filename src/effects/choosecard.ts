@@ -53,6 +53,7 @@ class RunningChooseCardEffect extends RunningEffect {
             submitListener: this.onSubmit.bind(this),
             destroyed: false,
             player: chooser,
+            showButton: true,
         };
         run.exoListener.selectCardsJob = this.selectCardsJob;
         this.finishJob = {
@@ -98,7 +99,7 @@ class RunningChooseCardEffect extends RunningEffect {
         this.submitAndTerminate([]);
     }
 
-    private submitAndTerminate(cardsToSubmit: Card[]) {
+    submitAndTerminate(cardsToSubmit: Card[]) {
         this.submitted = true;
         this.finishJob.destroyed = true;
         this.selectCardsJob.destroyed = true;
@@ -125,17 +126,46 @@ class RunningChooseCardEffect extends RunningEffect {
     }
 }
 
+class RunningChooseOneCardEffect extends RunningChooseCardEffect {
+    constructor(
+        run: Run,
+        effect: EffectType["ChooseCard"],
+        context: RunningInstStream,
+        cardObjects: CardObject[],
+    ) {
+        super(run, effect, context, cardObjects);
+        this.selectCardsJob.showButton = false;
+    }
+
+    onCardClick(cardObject: CardObject): void {
+        if (cardObject.selected) {
+            this.submitAndTerminate([cardObject.card]);
+        } else {
+            super.onCardClick(cardObject);
+        }
+    }
+}
+
 export function executeChooseCardEffect(
     run: Run,
     effect: EffectType["ChooseCard"],
     context: RunningInstStream,
     cards: Card[],
-): RunningChooseCardEffect {
+): RunningEffect {
     const cardObjects = cards
         .map((card) => {
             return findCardObject(card, run.cardObjects);
         })
         .filter((obj) => obj !== undefined);
 
-    return new RunningChooseCardEffect(run, effect, context, cardObjects);
+    if (effect.chooseOne) {
+        return new RunningChooseOneCardEffect(
+            run,
+            effect,
+            context,
+            cardObjects,
+        );
+    } else {
+        return new RunningChooseCardEffect(run, effect, context, cardObjects);
+    }
 }

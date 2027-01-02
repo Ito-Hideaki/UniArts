@@ -118,6 +118,7 @@ export const commonStream: { [k: string]: InstStream } = {
                 target: "defendable_enemy_hands",
                 max: 1,
                 saveTo: "picked_defense",
+                chooseOne: true,
             },
             {
                 type: "break",
@@ -199,13 +200,7 @@ export const commonStream: { [k: string]: InstStream } = {
                     v2: "total_defense_power",
                 },
             },
-            {
-                type: "save_num",
-                key: "damage_remained",
-                value: "damage_num",
-            },
 
-            { type: "else" },
             {
                 type: "save_num",
                 key: "damage_remained",
@@ -219,13 +214,14 @@ export const commonStream: { [k: string]: InstStream } = {
                     },
                 },
             },
-            { type: "end_if" },
 
             {
                 type: "call",
                 stream: "common.damage",
                 params: ["target_p", "damage_remained"],
             },
+            { type: "end_if" },
+
             { type: "timeout", duration: 300 },
             { type: "hide_defense_info", player: "target_p" },
             {

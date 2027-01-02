@@ -2,6 +2,7 @@ interface SelectCardsJob {
     submitListener: () => void;
     player: number;
     destroyed: boolean;
+    showButton: boolean;
 }
 interface FinishJob {
     listener: () => void;
