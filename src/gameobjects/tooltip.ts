@@ -8,9 +8,17 @@ function addText(elm: HTMLElement, card: Card) {
     const nameE = document.createElement("div");
     nameE.textContent = card.info.name;
     nameE.style.marginBottom = "20px";
+    nameE.style.fontSize = "40px";
     elm.appendChild(nameE);
     const descriptionE = document.createElement("div");
-    descriptionE.textContent = card.info.description;
+    descriptionE.style.fontSize = "30px";
+    const sentences = card.info.description.split("\n");
+    sentences.forEach((sentence) => {
+        const sentenceE = document.createElement("div");
+        sentenceE.style.marginBottom = "10px";
+        sentenceE.textContent = sentence;
+        descriptionE.appendChild(sentenceE);
+    });
     elm.appendChild(descriptionE);
 }
 
@@ -27,8 +35,8 @@ export class CardDescriptionTooltip extends Phaser.GameObjects.DOMElement {
             padding: "10px",
             width: "300px",
             height: "300px",
-            font: "40px sans-serif",
             color: "#ffffff",
+            fontFamily: "serif",
         });
         addText(elm, cardObject.card);
         this.cardObject = cardObject;
