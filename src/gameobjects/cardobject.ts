@@ -135,7 +135,10 @@ export class CardObject extends Phaser.GameObjects.Image {
         if (this.darkenColorMatrix) {
             this.darkenColorMatrix.active = isDarkened;
         }
-        const isHighlighted = !isDarkened && this.hoverDetector.hovered;
+        const isHighlighted =
+            !isDarkened &&
+            !this.isMovingBetweenPile &&
+            this.hoverDetector.hovered;
         if (this.highlightBlend) {
             this.highlightBlend.active = isHighlighted;
         }
