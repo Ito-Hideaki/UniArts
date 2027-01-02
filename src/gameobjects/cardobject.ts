@@ -147,7 +147,8 @@ export class CardObject extends Phaser.GameObjects.Image {
                 const destVec = new Phaser.Math.Vector4(
                     baseDest.x,
                     baseDest.y +
-                        (this.highlighted() || this.selected
+                        ((this.highlighted() && this.selectable) ||
+                        this.selected
                             ? -50 * this.direction
                             : 0),
                     baseDest.relativeDepth,
