@@ -42,7 +42,7 @@ export class CardDescriptionTooltip extends Phaser.GameObjects.DOMElement {
         this.on("mousemove", () => {
             cardObject.hoverDetector.onOut();
         });
-        this.setOrigin(0, 0.5);
+        this.setOrigin(1, 0.5);
         scene.events.on(Phaser.Scenes.Events.UPDATE, this.update, this);
         this.on(Phaser.Input.Events.DESTROY, () => {
             scene.events.off(Phaser.Scenes.Events.UPDATE, this.update, this);
@@ -55,7 +55,7 @@ export class CardDescriptionTooltip extends Phaser.GameObjects.DOMElement {
             this.setVisible(true);
             if (!this.lastHovered) {
                 const idealX =
-                    this.cardObject.x + this.cardObject.displayWidth / 2;
+                    this.cardObject.x - this.cardObject.displayWidth / 2;
                 const idealY = this.cardObject.y;
                 const inX = Math.max(
                     this.displayWidth * this.originX,
