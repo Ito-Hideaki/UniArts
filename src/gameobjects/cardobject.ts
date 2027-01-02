@@ -130,17 +130,11 @@ export class CardObject extends Phaser.GameObjects.Image {
 
         this.updateFrame();
 
-        const isDarkened =
-            !!this.run.exoListener.selectCardsJob && !this.selectable;
         if (this.darkenColorMatrix) {
-            this.darkenColorMatrix.active = isDarkened;
+            this.darkenColorMatrix.active = this.darkened();
         }
-        const isHighlighted =
-            !isDarkened &&
-            !this.isMovingBetweenPile &&
-            this.hoverDetector.hovered;
         if (this.highlightBlend) {
-            this.highlightBlend.active = isHighlighted;
+            this.highlightBlend.active = this.highlighted();
         }
 
         const pileObject = this.getPileObject();
@@ -152,7 +146,10 @@ export class CardObject extends Phaser.GameObjects.Image {
             if (baseDest) {
                 const destVec = new Phaser.Math.Vector4(
                     baseDest.x,
-                    baseDest.y + (this.selected ? -50 * this.direction : 0),
+                    baseDest.y +
+                        (this.highlighted() || this.selected
+                            ? -50 * this.direction
+                            : 0),
                     baseDest.relativeDepth,
                     baseDest.stillScale,
                 );
@@ -224,6 +221,18 @@ export class CardObject extends Phaser.GameObjects.Image {
         this.y = dest.y;
         this.relativeDepth = dest.relativeDepth;
         this.update(0, 0);
+    }
+
+    darkened() {
+        return Boolean(this.run.exoListener.selectCardsJob && !this.selectable);
+    }
+
+    highlighted() {
+        return Boolean(
+            !this.darkened() &&
+            !this.isMovingBetweenPile &&
+            this.hoverDetector.hovered,
+        );
     }
 }
 
