@@ -2,9 +2,10 @@ import Phaser from "phaser";
 import type { Card } from "#abstracts/card";
 import { findPileObject, PileObject } from "./pileobject";
 import type { Run } from "#run";
-import { ClickNotifier } from "./clickdetector";
+import { ClickNotifier, HoverDetector } from "./clickdetector";
 import { RENDERING_DEPTH } from "./depth";
 import type { CardMoveEvent } from "#abstracts/board.ts";
+import { CardDescriptionTooltip } from "./tooltip";
 
 export type CardSelectionListener = (card: Card) => void;
 
@@ -72,6 +73,7 @@ export class CardObject extends Phaser.GameObjects.Image {
     direction: 1 | -1 = 1;
     relativeDepth = 0;
     clickNotifier;
+    tooltip;
     darkenColorMatrix;
     run: Run;
 
@@ -84,6 +86,9 @@ export class CardObject extends Phaser.GameObjects.Image {
         this.enableFilters();
         this.darkenColorMatrix = this.filters?.internal.addColorMatrix();
         this.darkenColorMatrix?.colorMatrix.brightness(0.75);
+        this.tooltip = new CardDescriptionTooltip(run.scene, this);
+        run.scene.add.existing(this.tooltip);
+        this.once(Phaser.Input.Events.DESTROY, () => this.tooltip.destroy());
 
         run.scene.events.on("update", this.update, this);
 

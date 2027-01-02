@@ -11,6 +11,9 @@ addEventListener("DOMContentLoaded", () => {
         },
         parent: "game-box",
         scene: GameScene,
+        dom: {
+            createContainer: true,
+        },
     });
 });
 
