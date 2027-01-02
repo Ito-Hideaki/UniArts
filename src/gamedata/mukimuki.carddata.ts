@@ -5,7 +5,7 @@ export const MUKIMUKI_CARD_DATA: { [k: string]: CardData } = {
         info: {
             id: "light_kick",
             name: "軽キック",
-            description: "攻撃 (PW 30 DM 2) ",
+            description: "攻撃 (PW 30, 2 DM) ",
             imageFrame: "light_kick",
         },
         stream: {

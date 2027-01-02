@@ -13,7 +13,7 @@ export const CARD_DATA: { [k: string]: CardData } = {
         info: {
             id: "sample",
             name: "サンプル",
-            description: "",
+            description: "攻撃(PW 30, 1 DM)\n防御: PW 50",
             imageFrame: "sword",
         },
         stream: {
@@ -47,7 +47,7 @@ export const CARD_DATA: { [k: string]: CardData } = {
         info: {
             id: "sample2",
             name: "サンプル2",
-            description: "",
+            description: "自分に 1 DM",
             imageFrame: "shuriken",
         },
         stream: {
@@ -69,7 +69,7 @@ export const CARD_DATA: { [k: string]: CardData } = {
         info: {
             id: "sample_shield",
             name: "サンプル盾",
-            description: "",
+            description: "防御: PW 50",
             imageFrame: "shield",
         },
         stream: {
@@ -91,7 +91,7 @@ export const CARD_DATA: { [k: string]: CardData } = {
         info: {
             id: "sample_bomb",
             name: "サンプル爆弾",
-            description: "",
+            description: "攻撃(PW 30, 3 DM)",
             imageFrame: "bomb",
         },
         stream: {
@@ -113,7 +113,7 @@ export const CARD_DATA: { [k: string]: CardData } = {
         info: {
             id: "sample_punch",
             name: "サンプルパンチ",
-            description: "",
+            description: "攻撃 (PW 60, 1 DM)",
             imageFrame: "fist",
         },
         stream: {
@@ -135,7 +135,7 @@ export const CARD_DATA: { [k: string]: CardData } = {
         info: {
             id: "sample_katana",
             name: "サンプル刀",
-            description: "",
+            description: "攻撃 (PW 70, 1 DM)\n防御: 1 DM",
             imageFrame: "katana",
         },
         stream: {
