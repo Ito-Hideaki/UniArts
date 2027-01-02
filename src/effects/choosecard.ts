@@ -138,11 +138,7 @@ class RunningChooseOneCardEffect extends RunningChooseCardEffect {
     }
 
     onCardClick(cardObject: CardObject): void {
-        if (cardObject.selected) {
-            this.submitAndTerminate([cardObject.card]);
-        } else {
-            super.onCardClick(cardObject);
-        }
+        this.submitAndTerminate([cardObject.card]);
     }
 }
 
