@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import type { Card } from "#abstracts/card";
 import { findPileObject, PileObject } from "./pileobject";
 import type { Run } from "#run";
-import { ClickNotifier, HoverDetector } from "./clickdetector";
+import { ClickNotifier } from "./clickdetector";
 import { RENDERING_DEPTH } from "./depth";
 import type { CardMoveEvent } from "#abstracts/board.ts";
 import { CardDescriptionTooltip } from "./tooltip";
