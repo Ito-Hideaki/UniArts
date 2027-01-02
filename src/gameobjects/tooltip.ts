@@ -33,6 +33,10 @@ export class CardDescriptionTooltip extends Phaser.GameObjects.DOMElement {
         addText(elm, cardObject.card);
         this.cardObject = cardObject;
         this.hoverDetector = new HoverDetector(this.cardObject);
+        this.addListener("mousemove");
+        this.on("mousemove", () => {
+            this.hoverDetector.onOut();
+        });
         this.setOrigin(0, 0.5);
         scene.events.on(Phaser.Scenes.Events.UPDATE, this.update, this);
         this.on(Phaser.Input.Events.DESTROY, () => {
